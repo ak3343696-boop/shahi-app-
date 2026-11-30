@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چہل حدیث - ۴۰ احادیثِ نبوی ﷺ</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  a[href*="netlify.com"], div[class*="netlify"], iframe[src*="netlify"] { display: none !important; }
+  :root { --bg: #061c14; --card: #0d3023; --gold: #e5b84b; --text: #f3f7f4; --muted: #a3c2b5; --accent: #10b981; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Nastaliq Urdu', 'Noto Sans Devanagari', sans-serif; background: var(--bg); color: var(--text); padding: 12px; line-height: 2; }
+  body.ltr { direction: ltr; text-align: left; }
+  .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; flex-wrap: wrap; }
+  .home-btn { background: var(--gold); color: #051810; border: none; border-radius: 10px; padding: 5px 12px; font-weight: bold; cursor: pointer; font-family: inherit; }
+  .lang-bar { display: flex; gap: 6px; }
+  .lang-btn { background: var(--card); color: var(--gold); border: 1px solid var(--gold); border-radius: 16px; padding: 3px 11px; font-family: inherit; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+  .lang-btn.active { background: var(--gold); color: #051810; }
+  .panel { background: var(--card); border: 1px solid rgba(229,184,75,0.45); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+  h1 { color: var(--gold); font-size: 1.3rem; text-align: center; margin-bottom: 2px; }
+  .author { color: var(--muted); text-align: center; font-size: 0.85rem; margin-bottom: 8px; }
+  label { display: block; color: var(--gold); font-size: 0.88rem; margin-top: 8px; }
+  select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--gold); background: #051810; color: var(--text); font-family: inherit; margin-top: 4px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn { flex: 1; min-width: 110px; background: var(--accent); color: #04150e; border: none; border-radius: 10px; padding: 9px; font-weight: bold; cursor: pointer; font-family: inherit; }
+  .btn.red { background: #ef4444; color: #fff; }
+  .status { margin-top: 10px; background: rgba(16,185,129,0.15); border: 1px solid var(--accent); border-radius: 10px; padding: 8px; font-size: 0.9rem; text-align: center; font-weight: bold; }
+  .h-card { background: var(--card); border: 1px solid rgba(229,184,75,0.3); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+  .h-card.active { border: 2px solid var(--gold); background: #123e2e; }
+  .h-title { color: var(--gold); font-weight: bold; font-size: 1rem; margin-bottom: 4px; }
+  .ar { font-family: 'Amiri Quran', serif; font-size: 1.7rem; text-align: right; direction: rtl; color: #fff; line-height: 2.3; margin-bottom: 6px; }
+  .phon { color: #fde68a; font-size: 0.96rem; margin-bottom: 4px; font-weight: bold; }
+  .tr { color: var(--muted); font-size: 0.94rem; }
+  .mini-btn { margin-top: 8px; background: rgba(229,184,75,0.2); color: var(--gold); border: 1px solid var(--gold); border-radius: 8px; padding: 4px 12px; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="top-nav">
+  <button class="home-btn" id="homeBtn" onclick="location.href='index.html'">🏠 ہوم پیج</button>
+  <div class="lang-bar">
+    <button class="lang-btn" id="btn-ur" onclick="setLang('ur')">اردو</button>
+    <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h1 id="pageTitle">📜 چہل حدیث (۴۰ احادیثِ نبوی ﷺ)</h1>
+  <div class="author" id="authorText">از: حضرت مفتی اعظم حضرت مولانا محمد شفیع صاحب رحمۃ اللہ علیہ</div>
+  <label id="lblTurn">🔄 باری کی ترتیب (آپ کی آواز اور بچہ)</label>
+  <select id="turnSelect">
+    <option value="auto" id="optAuto">🎧 مسلسل خودکار تلاوت (۱ تا ۴۰ آٹو پلے)</option>
+    <option value="qariFirst" id="optQariFirst">👳 پہلے آپ کی آواز چلے ➔ پھر بچہ دہرائے</option>
+    <option value="kidFirst" id="optKidFirst">🗣️ پہلے بچہ پڑھے ➔ پھر آپ کی آواز آگے سنائے</option>
+  </select>
+  <label id="lblRepeat">🔁 تکرار (فی حدیث)</label>
+  <select id="repeatSelect">
+    <option value="1" selected>1 مرتبہ</option>
+    <option value="2">2 مرتبہ</option>
+    <option value="3">3 مرتبہ</option>
+  </select>
+  <label id="lblWait">⏳ بچے کے پڑھنے / دہرانے کا وقت</label>
+  <select id="waitSelect">
+    <option value="4">4 سیکنڈ</option>
+    <option value="6" selected>6 سیکنڈ</option>
+    <option value="8">8 سیکنڈ</option>
+  </select>
+  <label id="lblSpeed">⚡ آواز کی رفتار (Speed)</label>
+  <select id="speedSelect">
+    <option value="0.8">0.8x (آہستہ)</option>
+    <option value="1" selected>1.0x (نارمل)</option>
+    <option value="1.2">1.2x (تیز)</option>
+  </select>
+  <div class="btn-row">
+    <button class="btn" id="btnStart" onclick="startLoop(0)">▶ شروع کریں (۱ تا ۴۰)</button>
+    <button class="btn red" id="btnStop" onclick="stopAll()">⏹ روکیں</button>
+  </div>
+  <div class="status" id="statusBox">🟢 تیار — تمام ۴۰ کتابی احادیث اور آپ کی اصل آواز جڑ چکی ہے</div>
+</div>
+
+<div id="listBox"></div>
+<audio id="player"></audio>
+
+<script>
+const AUDIO_BASE = "https://raw.githubusercontent.com/ak3343696-boop/shahi-audio/main/";
+const hadiths = [
+  {
+    "id": "h1",
+    "ar": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
+    "hi": "इन्नमल अअमालु बिन्निय्यात",
+    "en": "Innamal a'malu binniyyat",
+    "ur": "سارے عمل نیت سے ہیں۔ (بخاری و مسلم)",
+    "tr_hi": "सारे अमल निय्यत से हैं। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Sare amal niyyat se hain. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h2",
+    "ar": "لَا يَرْحَمُ اللَّهُ مَنْ لَا يَرْحَمُ النَّاسَ",
+    "hi": "ला यरहमल्लाहु मन ला यरहमुन्नास",
+    "en": "La yarhamullahu man la yarhamun-nas",
+    "ur": "اللہ تعالیٰ اس شخص پر رحم نہیں کرتا جو لوگوں پر رحم نہ کرے۔ (بخاری و مسلم)",
+    "tr_hi": "अल्लाह तआला उस शख़्स पर रहम नहीं करता जो लोगों पर रहम न करे। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Allah Ta'ala us shakhs par raham nahi karta jo logon par raham na kare. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h3",
+    "ar": "لَا يَدْخُلُ الْجَنَّةَ قَتَّاتٌ",
+    "hi": "ला यदखुलुल जन्नता क़त्तात",
+    "en": "La yadkhulul jannata qattat",
+    "ur": "چغل خور جنت میں نہ جائیگا۔ (بخاری و مسلم)",
+    "tr_hi": "चुग़ल ख़ोर जन्नत में न जाएगा। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Chughal khor jannat mein na jayega. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h4",
+    "ar": "لَا يَدْخُلُ الْجَنَّةَ قَاطِعٌ",
+    "hi": "ला यदखुलुल जन्नता क़ातिअ",
+    "en": "La yadkhulul jannata qati'",
+    "ur": "رشتہ قطع کرنے والا جنت میں نہ جائیگا۔ (بخاری و مسلم)",
+    "tr_hi": "रिश्ता क़तअ करने वाला जन्नत में न जाएगा। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Rishta qata' karne wala jannat mein na jayega. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h5",
+    "ar": "الظُّلْمُ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ",
+    "hi": "अज़्ज़ुल्मु ज़ुलुमातुन यौमल क़ियामह",
+    "en": "Az-zulmu zulumatun yaumal qiyamah",
+    "ur": "ظلم قیامت کے روز اندھیرا دل میں ہوگا۔ (بخاری و مسلم)",
+    "tr_hi": "ज़ुल्म क़ियामत के रोज़ अंधेरा दिल में होगा। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Zulm qiyamat ke roz andhera dil mein hoga. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h6",
+    "ar": "مَا أَسْفَلَ مِنَ الْكَعْبَيْنِ مِنَ الْإِزَارِ فِي النَّارِ",
+    "hi": "मा अस्फ़ला मिनल कअबैनि मिनल इज़ारि फ़िन्नार",
+    "en": "Ma asfala minal ka'baini minal izari fin-nar",
+    "ur": "ٹخنوں کا جو حصہ پائجامہ کے نیچے رہیگا وہ جہنم میں جائیگا۔ (بخاری و مسلم)",
+    "tr_hi": "टखनों का जो हिस्सा पायजामा के नीचे रहेगा वो जहन्नम में जाएगा। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Takhnon ka jo hissa paijama ke neeche rahega woh jahannam mein jayega. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h7",
+    "ar": "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",
+    "hi": "अल-मुस्लिमु मन सलिमल मुस्लिमूना मिन लिसानिही व यदिही",
+    "en": "Al-muslimu man salimal muslimoona min lisanihi wa yadihi",
+    "ur": "مسلمان تو وہی ہے جسکی زبان اور ہاتھ کی ایذاء سے دوسرے مسلمان محفوظ رہیں۔ (بخاری و مسلم)",
+    "tr_hi": "मुसलमान तो वही है जिसकी ज़बान और हाथ की ईज़ा से दूसरे मुसलमान महफ़ूज़ रहें। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Musalman to wahi hai jiski zaban aur hath ki eedha se doosre musalman mahfooz rahein. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h8",
+    "ar": "مَنْ يُحْرَمِ الرِّفْقَ يُحْرَمِ الْخَيْرَ كُلَّهُ",
+    "hi": "मन युहरमिर रिफ़क़ा युहरमिल ख़ैरा कुल्लह",
+    "en": "Man yuhrimir rifqa yuhrimil khaira kullah",
+    "ur": "جو شخص نرم عادت سے محروم رہا وہ ساری بھلائی سے محروم رہا۔ (مسلم)",
+    "tr_hi": "जो शख़्स नर्म आदत से महरूम रहा वो सारी भलाई से महरूम रहा। (मुस्लिम)",
+    "tr_en": "Jo shakhs narm aadat se mahroom raha woh sari bhalai se mahroom raha. (Muslim)"
+  },
+  {
+    "id": "h9",
+    "ar": "إِذَا لَمْ تَسْتَحْيِ فَاصْنَعْ مَا شِئْتَ",
+    "hi": "इज़ा लम तस्तह्यि फ़स्नअ मा शिअत",
+    "en": "Idha lam tastahyi fasna' ma shi't",
+    "ur": "جب تم حیا نہ کرو تو جو چاہے کرو۔ (بخاری)",
+    "tr_hi": "जब तुम हया न करो तो जो चाहे करो। (बुख़ारी)",
+    "tr_en": "Jab tum haya na karo to jo chahe karo. (Bukhari)"
+  },
+  {
+    "id": "h10",
+    "ar": "لَا تَدْخُلُ الْمَلَائِكَةُ بَيْتًا فِيهِ كَلْبٌ أَوْ تَصَاوِيرُ",
+    "hi": "ला तदखुलुल मलाइकतु बैतन फ़ीहि कल्बुन औ तसावीर",
+    "en": "La tadkhulul mala'ikatu baitan feehi kalbun au tasaweer",
+    "ur": "اس گھر میں رحمت کے فرشتے نہیں آتے جس میں کتا یا تصویریں ہوں۔ (بخاری)",
+    "tr_hi": "उस घर में रहमत के फ़रिश्ते नहीं आते जिसमें कुत्ता या तस्वीरें हों। (बुख़ारी)",
+    "tr_en": "Us ghar mein rahmat ke farishte nahi aate jismein kutta ya tasweerein hon. (Bukhari)"
+  },
+  {
+    "id": "h11",
+    "ar": "أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",
+    "hi": "अहब्बुल अअमालि इलल्लाहि अद्वमुहा व इन क़ल्ल",
+    "en": "Ahabbul a'mali ilallahi adwamuha wa in qall",
+    "ur": "اللہ کے نزدیک سب عملوں میں زیادہ محبوب ہے جو دائمی ہو اگرچہ تھوڑا ہو۔ (بخاری)",
+    "tr_hi": "अल्लाह के नज़दीक सब अमलों में ज़्यादा महबूब है जो दाइमी हो अगरचे थोड़ा हो। (बुख़ारी)",
+    "tr_en": "Allah ke nazdeek sab amalon mein zyada mahboob hai jo daimi ho agarche thoda ho. (Bukhari)"
+  },
+  {
+    "id": "h12",
+    "ar": "إِنَّ مِنْ أَحَبِّكُمْ إِلَيَّ أَحْسَنَكُمْ أَخْلَاقًا",
+    "hi": "इन्ना मिन अहब्बिकुम इलैय्या अहसनकुम अख़लाक़न",
+    "en": "Inna min ahabbikum ilayya ahsanakum akhlaqan",
+    "ur": "تم میں وہ شخص میرے نزدیک زیادہ محبوب ہے جو زیادہ اخلاق والا ہے۔ (بخاری و مسلم)",
+    "tr_hi": "तुम में वो शख़्स मेरे नज़दीक ज़्यादा महबूब है जो ज़्यादा अख़लाक़ वाला है। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Tum mein woh shakhs mere nazdeek zyada mahboob hai jo zyada akhlaq wala hai. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h13",
+    "ar": "الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ",
+    "hi": "अद्दुनिया सिजनुल मुअमिनि व जन्नतुल काफ़िर",
+    "en": "Ad-dunya sijnul mu'mini wa jannatul kafir",
+    "ur": "دنیا مسلمان کیلئے قید خانہ اور کافر کیلئے جنت ہے۔ (بخاری و مسلم)",
+    "tr_hi": "दुनिया मुसलमान के लिए क़ैद ख़ाना और काफ़िर के लिए जन्नत है। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Duniya musalman ke liye qaid khana aur kafir ke liye jannat hai. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h14",
+    "ar": "لَا يَحِلُّ لِمُؤْمِنٍ أَنْ يَهْجُرَ أَخَاهُ فَوْقَ ثَلَاثِ لَيَالٍ",
+    "hi": "ला यहिल्लु लिमुअमिनिन अन यहजुरा अख़ाहु फ़ौक़ा सलासि लयाल",
+    "en": "La yahillu limu'minin an yahjura akhahu fauqa thalathi layal",
+    "ur": "مسلمانوں کیلئے حلال نہیں کہ تین دن سے زیادہ اپنے مسلمان بھائی سے قطع تعلق رکھے۔ (بخاری و مسلم)",
+    "tr_hi": "मुसलमानों के लिए हलाल नहीं कि तीन दिन से ज़्यादा अपने मुसलमान भाई से क़तअ ताल्लुक़ रखे। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Musalmanon ke liye halal nahi ke teen din se zyada apne musalman bhai se qata' ta'alluq rakhe. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h15",
+    "ar": "لَا يُلْدَغُ الْمَرْءُ مِنْ جُحْرٍ وَاحِدٍ مَرَّتَيْنِ",
+    "hi": "ला युल्दग़ुल मरउ मिन जुहरिन वाहिदिन मर्रतैन",
+    "en": "La yuldaghul mar'u min juhrin wahidin marratain",
+    "ur": "انسان کو ایک ہی سوراخ سے دو مرتبہ نہیں ڈسا جا سکتا۔ (بخاری و مسلم)",
+    "tr_hi": "इंसान को एक ही सूराख़ से दो मर्तबा नहीं डसा जा सकता। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Insan ko ek hi surakh se do martaba nahi dasa ja sakta. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h16",
+    "ar": "الْغِنَى غِنَى النَّفْسِ",
+    "hi": "अल-ग़िना ग़िनन नफ़्स",
+    "en": "Al-ghina ghinan nafs",
+    "ur": "حقیقی مالداری دل کی بے نیازی ہے۔ (بخاری و مسلم)",
+    "tr_hi": "हक़ीक़ी मालदारी दिल की बे-नियाज़ी है। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Haqeeqi maldari dil ki be-niyazi hai. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h17",
+    "ar": "كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ",
+    "hi": "कुन फ़िद्दुनिया कअन्नका ग़रीबुन औ आबिरु सबील",
+    "en": "Kun fid-dunya ka'annaka ghareebun au 'abiru sabeel",
+    "ur": "دنیا میں ایسے رہو جیسے کوئی مسافر یا راہ رو رہتا ہے۔ (بخاری و مسلم)",
+    "tr_hi": "दुनिया में ऐसे रहो जैसे कोई मुसाफ़िर या राह-रौ रहता है। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Duniya mein aise raho jaise koi musafir ya rah-rau rehta hai. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h18",
+    "ar": "كَفَى بِالْمَرْءِ كَذِبًا أَنْ يُحَدِّثَ بِكُلِّ مَا سَمِعَ",
+    "hi": "कफ़ा बिलमरइ कज़िबन अन युहद्दिसा बिकुल्लि मा समिअ",
+    "en": "Kafa bil-mar'i kadhiban an yuhadditha bikulli ma sami'",
+    "ur": "انسان کے جھوٹا ہونے کیلئے اتنا کافی ہے کہ جو بات سنے بغیر تحقیق کے لوگوں سے بیان کرنا شروع کر دے۔ (مشکوٰۃ و مسلم)",
+    "tr_hi": "इंसान के झूटा होने के लिए इतना काफ़ी है कि जो बात सुने बग़ैर तहक़ीक़ के लोगों से बयान करना शुरू कर दे। (मिश्कात व मुस्लिम)",
+    "tr_en": "Insan ke jhoota hone ke liye itna kafi hai ke jo baat sune baghair tahqeeq ke logon se bayan karna shuru kar de. (Mishkat wa Muslim)"
+  },
+  {
+    "id": "h19",
+    "ar": "عَمُّ الرَّجُلِ صِنْوُ أَبِيهِ",
+    "hi": "अम्मु र्रजुलि सिन्वु अबीह",
+    "en": "Ammur rajuli sinwu abeeh",
+    "ur": "آدمی کا چچا اسکے باپ کے مانند ہے۔ (بخاری و مسلم)",
+    "tr_hi": "आदमी का चचा उसके बाप के मानिंद है। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Aadmi ka chacha uske baap ke manind hai. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h20",
+    "ar": "مَنْ سَتَرَ مُسْلِمًا سَتَرَهُ اللَّهُ يَوْمَ الْقِيَامَةِ",
+    "hi": "मन सतरा मुस्लिमन सतरहुल्लाहु यौमल क़ियामह",
+    "en": "Man satara musliman satarahullahu yaumal qiyamah",
+    "ur": "جو کسی مسلمان کے عیب چھپائے گا اللہ تعالیٰ قیامت کے روز اسکے عیب چھپائے گا۔ (بخاری و مسلم)",
+    "tr_hi": "जो किसी मुसलमान के ऐब छुपाएगा अल्लाह तआला क़ियामत के रोज़ उसके ऐब छुपाएगा। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Jo kisi musalman ke aib chhupayega Allah Ta'ala qiyamat ke roz uske aib chhupayega. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h21",
+    "ar": "أَشَدُّ النَّاسِ عَذَابًا يَوْمَ الْقِيَامَةِ الْمُصَوِّرُونَ",
+    "hi": "अशद्दुन्नासि अज़ाबन यौमल क़ियामतिल मुसव्विरून",
+    "en": "Ashaddun-nasi 'adhaban yaumal qiyamatil musawwiroon",
+    "ur": "سب سے سخت عذاب میں قیامت کے روز تصویر بنانے والے ہوں گے۔ (بخاری و مسلم)",
+    "tr_hi": "सबसे सख़्त अज़ाब में क़ियामत के रोज़ तस्वीर बनाने वाले होंगे। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Sab se sakht adhab mein qiyamat ke roz tasweer banane wale honge. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h22",
+    "ar": "الْمُسْلِمُ أَخُو الْمُسْلِمِ",
+    "hi": "अल-मुस्लिमु अख़ुल मुस्लिम",
+    "en": "Al-muslimu akhul muslim",
+    "ur": "مسلمان مسلمان کا بھائی ہے۔ (مسلم)",
+    "tr_hi": "मुसलमान मुसलमान का भाई है। (मुस्लिम)",
+    "tr_en": "Musalman musalman ka bhai hai. (Muslim)"
+  },
+  {
+    "id": "h23",
+    "ar": "لَا يُؤْمِنُ عَبْدٌ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+    "hi": "ला युअमिनु अब्दुन हत्ता युहिब्बा लिअख़ीहि मा युहिब्बु लिनफ़्सिही",
+    "en": "La yu'minu 'abdun hatta yuhibba li'akheehi ma yuhibbu linafsihi",
+    "ur": "کوئی بندہ اسوقت تک مسلمان نہیں ہو سکتا جب تک کہ اپنے بھائی کیلئے وہی پسند نہ کرے جو اپنے لئے پسند کرتا ہے۔ (بخاری و مسلم)",
+    "tr_hi": "कोई बंदा उस वक़्त तक मुसलमान नहीं हो सकता जब तक कि अपने भाई के लिए वही पसंद न करे जो अपने लिए पसंद करता है। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Koi banda us waqt tak musalman nahi ho sakta jab tak ke apne bhai ke liye wahi pasand na kare jo apne liye pasand karta hai. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h24",
+    "ar": "لَا يَدْخُلُ الْجَنَّةَ مَنْ لَا يَأْمَنُ جَارُهُ بَوَائِقَهُ",
+    "hi": "ला यदखुलुल जन्नता मन ला यअमनु जारुहू बवाइक़ह",
+    "en": "La yadkhulul jannata man la ya'manu jaruhu bawa'iqah",
+    "ur": "وہ شخص جنت میں نہ جائیگا جس کا پڑوسی اس کی ایذاء سے محفوظ نہ رہے۔ (مسلم)",
+    "tr_hi": "वो शख़्स जन्नत में न जाएगा जिसका पड़ोसी उसकी ईज़ा से महफ़ूज़ न रहे। (मुस्लिम)",
+    "tr_en": "Woh shakhs jannat mein na jayega jiska padosi uski eedha se mahfooz na rahe. (Muslim)"
+  },
+  {
+    "id": "h25",
+    "ar": "قَدْ أَفْلَحَ مَنْ أَسْلَمَ وَرُزِقَ كَفَافًا وَقَنَّعَهُ اللَّهُ بِمَا آتَاهُ",
+    "hi": "क़द अफ़्लहा मन अस्लमा व रुज़िक़ा कफ़ाफ़न व क़न्नअहुल्लाहु बिमा आताह",
+    "en": "Qad aflaha man aslama wa ruziqa kafafan wa qanna'ahullahu bima atah",
+    "ur": "وہ شخص کامیاب ہے جو اسلام لایا اور جسکو ضرورت بھر روزی مل گئی اور اللہ تعالیٰ نے اسکو اپنی روزی پر قناعت دیدی۔ (مسلم)",
+    "tr_hi": "वो शख़्स कामयाब है जो इस्लाम लाया और जिसको ज़रूरत भर रोज़ी मिल गई और अल्लाह तआला ने उसको अपनी रोज़ी पर क़नाअत दे दी। (मुस्लिम)",
+    "tr_en": "Woh shakhs kamyab hai jo Islam laya aur jisko zaroorat bhar rozi mil gayi aur Allah Ta'ala ne usko apni rozi par qana'at de di. (Muslim)"
+  },
+  {
+    "id": "h26",
+    "ar": "أَنَا خَاتَمُ النَّبِيِّينَ لَا نَبِيَّ بَعْدِي",
+    "hi": "अना ख़ातमुन नबिय्यीना ला नबिय्या बअदी",
+    "en": "Ana khatamun nabiyyeena la nabiyya ba'di",
+    "ur": "میں آخری پیغمبر ہوں میرے بعد کوئی نبی پیدا نہ ہوگا۔ (بخاری و مسلم)",
+    "tr_hi": "मैं आख़िरी पैग़म्बर हूं मेरे बाद कोई नबी पैदा न होगा। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Main aakhiri paighambar hoon mere baad koi nabi paida na hoga. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h27",
+    "ar": "كُلُّ بِدْعَةٍ ضَلَالَةٌ",
+    "hi": "कुल्लु बिदअतिन ज़लालह",
+    "en": "Kullu bid'atin dalalah",
+    "ur": "ہر ایک بدعت گمراہی ہے۔ (مسلم)",
+    "tr_hi": "हर एक बिदअत गुमराही है। (मुस्लिम)",
+    "tr_en": "Har ek bid'at gumrahi hai. (Muslim)"
+  },
+  {
+    "id": "h28",
+    "ar": "أَبْغَضُ الرِّجَالِ إِلَى اللَّهِ الْأَلَدُّ الْخَصِمُ",
+    "hi": "अबग़ज़ुर रिजालि इलल्लाहिल अलद्दुल ख़सिम",
+    "en": "Abghadur rijali ilallahil aladdul khasim",
+    "ur": "اللہ کے نزدیک سب سے زیادہ مبغوض جھگڑالو آدمی ہے۔ (مسلم)",
+    "tr_hi": "अल्लाह के नज़दीक सबसे ज़्यादा मबग़ूज़ झगड़ालू आदमी है। (मुस्लिम)",
+    "tr_en": "Allah ke nazdeek sab se zyada mabghooz jhagralu aadmi hai. (Muslim)"
+  },
+  {
+    "id": "h29",
+    "ar": "الطُّهُورُ شَطْرُ الْإِيمَانِ",
+    "hi": "अत्तुहूरु शतरुल ईमान",
+    "en": "At-tuhooru shatrul eeman",
+    "ur": "پاکی آدھا ایمان ہے۔ (مسلم)",
+    "tr_hi": "पाकी आधा ईमान है। (मुस्लिम)",
+    "tr_en": "Paki aadha iman hai. (Muslim)"
+  },
+  {
+    "id": "h30",
+    "ar": "أَحَبُّ الْبِلَادِ إِلَى اللَّهِ مَسَاجِدُهَا",
+    "hi": "अहब्बुल बिलादि इलल्लाहि मसाजिदुहा",
+    "en": "Ahabbul biladi ilallahi masajiduha",
+    "ur": "اللہ کے نزدیک سب سے محبوب جگہیں مسجدیں ہیں۔ (مسلم)",
+    "tr_hi": "अल्लाह के नज़दीक सबसे महबूब जगहें मस्जिदें हैं। (मुस्लिम)",
+    "tr_en": "Allah ke nazdeek sab se mahboob jagahein masjidein hain. (Muslim)"
+  },
+  {
+    "id": "h31",
+    "ar": "لَا تَتَّخِذُوا الْقُبُورَ مَسَاجِدَ",
+    "hi": "ला तत्तख़िज़ुल क़ुबूरा मसाजिद",
+    "en": "La tattakhidhul quboora masajid",
+    "ur": "قبروں کو سجدہ گاہ مت بناؤ۔ (مسلم)",
+    "tr_hi": "क़ब्रों को सजदा गाह मत बनाओ। (मुस्लिम)",
+    "tr_en": "Qabron ko sajda gah mat banao. (Muslim)"
+  },
+  {
+    "id": "h32",
+    "ar": "لَتُسَوُّنَّ صُفُوفَكُمْ أَوْ لَيُخَالِفَنَّ اللَّهُ بَيْنَ وُجُوهِكُمْ",
+    "hi": "लतुसव्वुन्ना सुफ़ूफ़कुम औ लयुख़ालिफ़न्नल्लाहु बैना वुजूहिकुम",
+    "en": "Latusawwunna sufoofakum au layukhalifannallahu baina wujoohikum",
+    "ur": "نماز میں اپنی صفوں کو سیدھا کرو ورنہ اللہ تعالیٰ تمہارے قلوب میں اختلاف ڈال دے گا۔ (مسلم)",
+    "tr_hi": "नमाज़ में अपनी सफ़ों को सीधा करो वरना अल्लाह तआला तुम्हारे क़ुलूब में इख़्तिलाफ़ डाल देगा। (मुस्लिम)",
+    "tr_en": "Namaz mein apni safon ko seedha karo warna Allah Ta'ala tumhare quloob mein ikhtilaf daal dega. (Muslim)"
+  },
+  {
+    "id": "h33",
+    "ar": "الْكَبَائِرُ الْإِشْرَاكُ بِاللَّهِ وَعُقُوقُ الْوَالِدَيْنِ وَقَتْلُ النَّفْسِ وَشَهَادَةُ الزُّورِ",
+    "hi": "अल-कबाइरुल इश्राकु बिल्लाहि व उक़ूक़ुल वालिदैनि व क़त्लुन नफ़्सि व शहादतुज़ ज़ूर",
+    "en": "Al-kaba'irul ishraku billahi wa 'uqooqul walidaini wa qatlun nafsi wa shahadatuz-zoor",
+    "ur": "کبیرہ گناہ اللہ تعالیٰ کے ساتھ کسی کو شریک ٹھہرانا اور والدین کی نافرمانی کرنا اور کسی کو بے گناہ قتل کرنا اور جھوٹی شہادت دینا ہیں۔ (بخاری، مسلم، مشکوٰۃ)",
+    "tr_hi": "कबीरा गुनाह अल्लाह तआला के साथ किसी को शरीक ठहराना और वालिदैन की नाफ़रमानी करना और किसी को बे-गुनाह क़त्ल करना और झूटी शहादत देना हैं। (बुख़ारी, मुस्लिम, मिश्कात)",
+    "tr_en": "Kabeera gunah Allah Ta'ala ke sath kisi ko shareek thehrana aur walidain ki nafarmani karna aur kisi ko be-gunah qatl karna aur jhooti shahadat dena hain. (Bukhari, Muslim, Mishkat)"
+  },
+  {
+    "id": "h34",
+    "ar": "لَا تَقَاطَعُوا وَلَا تَدَابَرُوا وَلَا تَبَاغَضُوا وَلَا تَحَاسَدُوا وَكُونُوا عِبَادَ اللَّهِ إِخْوَانًا",
+    "hi": "ला तक़ातऊ व ला तदाबरू व ला तबाग़ज़ू व ला तहसदू व कूनू इबादल्लाहि इख़वाना",
+    "en": "La taqata'oo wa la tadabaroo wa la tabaghadoo wa la tahasadoo wa koonoo 'ibadallahi ikhwana",
+    "ur": "آپس میں قطع تعلق نہ کرو اور ایک دوسرے کے درپے نہ ہو اور آپس میں بغض نہ رکھو اور حسد نہ کرو اے اللہ کے بندو سب بھائی ہو کر رہو۔ (بخاری)",
+    "tr_hi": "आपस में क़तअ ताल्लुक़ न करो और एक दूसरे के दरपै न हो और आपस में बुग़्ज़ न रखो और हसद न करो ऐ अल्लाह के बंदो सब भाई हो कर रहो। (बुख़ारी)",
+    "tr_en": "Aapas mein qata' ta'alluq na karo aur ek doosre ke darpai na ho aur aapas mein bughz na rakho aur hasad na karo ai Allah ke bando sab bhai ho kar raho. (Bukhari)"
+  },
+  {
+    "id": "h35",
+    "ar": "إِنَّ الْإِسْلَامَ يَهْدِمُ مَا كَانَ قَبْلَهُ وَإِنَّ الْهِجْرَةَ تَهْدِمُ مَا كَانَ قَبْلَهَا",
+    "hi": "इन्नल इस्लामा यह्दिमु मा काना क़ब्लहू व इन्नल हिजरता तह्दिमु मा काना क़ब्लहा",
+    "en": "Innal Islama yahdimu ma kana qablahu wa innal hijrata tahdimu ma kana qablaha",
+    "ur": "اسلام ان تمام گناہوں کو ڈھا دیتا ہے جو پہلے کئے تھے اور ہجرت اور حج ان تمام گناہوں کو ڈھا دیتے ہیں جو اس سے پہلے کئے تھے۔ (مسلم و مشکوٰۃ)",
+    "tr_hi": "इस्लाम उन तमाम गुनाहों को ढा देता है जो पहले किए थे और हिजरत और हज उन तमाम गुनाहों को ढा देते हैं जो उससे पहले किए थे। (मुस्लिम व मिश्कात)",
+    "tr_en": "Islam un tamam gunahon ko dha deta hai jo pehle kiye the aur hijrat aur hajj un tamam gunahon ko dha dete hain jo us se pehle kiye the. (Muslim wa Mishkat)"
+  },
+  {
+    "id": "h36",
+    "ar": "مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا",
+    "hi": "मन सल्ला अलैय्या वाहिदतन सल्लल्लाहु अलैहि अश्रन",
+    "en": "Man salla 'alayya wahidatan sallallahu 'alaihi 'ashran",
+    "ur": "جو مجھ پر ایک مرتبہ درود بھیجتا ہے اللہ تعالیٰ اس پر دس مرتبہ رحمت بھیجتا ہے۔ (ابوداؤد)",
+    "tr_hi": "जो मुझ पर एक मर्तबा दुरूद भेजता है अल्लाह तआला उस पर दस मर्तबा रहमत भेजता है। (अबू दाऊद)",
+    "tr_en": "Jo mujh par ek martaba durood bhejta hai Allah Ta'ala us par das martaba rahmat bhejta hai. (Abu Dawood)"
+  },
+  {
+    "id": "h37",
+    "ar": "إِنَّمَا الْأَعْمَالُ بِالْخَوَاتِيمِ",
+    "hi": "इन्नमल अअमालु बिल-ख़वातीम",
+    "en": "Innamal a'malu bil-khawateem",
+    "ur": "سب اعمال کا اعتبار خاتمہ پر ہے۔ (بخاری)",
+    "tr_hi": "सब अअमाल का एतिबार ख़ातिमा पर है। (बुख़ारी)",
+    "tr_en": "Sab a'mal ka etibar khatima par hai. (Bukhari)"
+  },
+  {
+    "id": "h38",
+    "ar": "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
+    "hi": "लैसश शदीदु बिस्सुरअति इन्नमश शदीदुल लज़ी यमलिकु नफ़्सहू इंदल ग़ज़ब",
+    "en": "Laisash shadeedu bis-sura'ati innamash shadeedul ladhi yamliku nafsahu 'indal ghadab",
+    "ur": "پہلوان وہ شخص نہیں جو لوگوں کو پچھاڑے بلکہ پہلوان وہی شخص ہے جو غصہ کے وقت اپنے نفس پر قابو رکھے۔ (بخاری و مسلم)",
+    "tr_hi": "पहलवान वो शख़्स नहीं जो लोगों को पछाड़े बल्कि पहलवान वही शख़्स है जो ग़ुस्से के वक़्त अपने नफ़्स पर क़ाबू रखे। (बुख़ारी व मुस्लिम)",
+    "tr_en": "Pahalwan woh shakhs nahi jo logon ko pachhare balke pahalwan wahi shakhs hai jo ghusse ke waqt apne nafs par qaboo rakhe. (Bukhari wa Muslim)"
+  },
+  {
+    "id": "h39",
+    "ar": "الْعَيْنُ حَقٌّ",
+    "hi": "अल-ऐनु हक़्क़",
+    "en": "Al-'ainu haqq",
+    "ur": "آنکھ کا لگ جانا حق ہے۔ (بخاری)",
+    "tr_hi": "आंख का लग जाना हक़ है। (बुख़ारी)",
+    "tr_en": "Aankh ka lag jana haqq hai. (Bukhari)"
+  },
+  {
+    "id": "h40",
+    "ar": "إِنَّ فِي الْجُمُعَةِ لَسَاعَةً لَا يُوَافِقُهَا مُسْلِمٌ يَسْأَلُ اللَّهَ فِيهَا خَيْرًا إِلَّا أَعْطَاهُ",
+    "hi": "इन्ना फ़िल जुमुअति लसाअतन ला युआफ़िक़ुहा मुस्लिमুন यसअलुल्लाहा फ़ीहा ख़ैरन इल्ला अअताह",
+    "en": "Inna fil Jumu'ati lasa'atan la yuwafiquha muslimun yas'alullaha feeha khairan illa a'tah",
+    "ur": "جمعہ میں ایک ایسی ساعت ہے کہ کوئی مسلمان اسکو نہیں پاتا کہ اللہ سے اس میں خیر کی دعا کرے مگر اللہ اسکو دیتا ہے۔ (مسلم)",
+    "tr_hi": "जुमुआ में एक ऐसी साअत है कि कोई मुसलमान उसको नहीं पाता कि अल्लाह से उसमें ख़ैर की दुआ करे मगर अल्लाह उसको देता है। (मुस्लिम)",
+    "tr_en": "Jumu'ah mein ek aisi sa'at hai ke koi musalman usko nahi pata ke Allah se usmein khair ki dua kare magar Allah usko deta hai. (Muslim)"
+  }
+];
+
+const ui = {
+  ur: { dir:'rtl', home:'🏠 ہوم پیج', title:'📜 چہل حدیث (۴۰ احادیثِ نبوی ﷺ)', author:'از: حضرت مفتی اعظم حضرت مولانا محمد شفیع صاحب رحمۃ اللہ علیہ', turn:'🔄 باری کی ترتیب', auto:'🎧 مسلسل خودکار تلاوت (۱ تا ۴۰ آٹو پلے)', qFirst:'👳 پہلے آپ کی آواز چلے ➔ پھر بچہ دہرائے', kFirst:'🗣️ پہلے بچہ پڑھے ➔ پھر آپ کی آواز آگے سنائے', rep:'🔁 تکرار (فی حدیث)', wait:'⏳ بچے کے پڑھنے / دہرانے کا وقت', speed:'⚡ آواز کی رفتار (Speed)', start:'▶ شروع کریں (۱ تا ۴۰)', stop:'⏹ روکیں', ready:'🟢 تیار — تمام ۴۰ کتابی احادیث اور آپ کی اصل آواز جڑ چکی ہے', play:'▶ سنیں / مشق', hWord:'حدیث' },
+  hi: { dir:'ltr', home:'🏠 होम पेज', title:'📜 चहल हदीस (४० अहादीस-ए-नबवी ﷺ)', author:'अज़: हज़रत मुफ़्ती आज़म हज़रत मौलाना मुहम्मद शफ़ीअ साहब रहमतुल्लाह अलैह', turn:'🔄 बारी की तरतीब', auto:'🎧 मुसलसल ख़ुदकार तिलावत (१ ता ४० ऑटो प्ले)', qFirst:'👳 पहले आपकी आवाज़ चले ➔ फिर बच्चा दोहराए', kFirst:'🗣️ पहले बच्चा पढ़े ➔ फिर आपकी आवाज़ आगे सुनाए', rep:'🔁 तकरार (फ़ी हदीस)', wait:'⏳ बच्चे के पढ़ने / दोहराने का वक़्त', speed:'⚡ आवाज़ की रफ़्तार (Speed)', start:'▶ शुरू करें (१ ता ४०)', stop:'⏹ रोकें', ready:'🟢 तैयार — तमाम ४० किताबी अहादीस और आपकी असल आवाज़ जुड़ चुकी है', play:'▶ सुनें / मश्क़', hWord:'हदीस' },
+  en: { dir:'ltr', home:'🏠 Home Page', title:'📜 Chahal Hadith (40 Ahadith-e-Nabawi ﷺ)', author:'Az: Hazrat Mufti Azam Hazrat Maulana Muhammad Shafi Sahab Rahmatullah Alaih', turn:'🔄 Bari ki Tartib', auto:'🎧 Musalsal Khudkar Tilawat (1 ta 40 Auto Play)', qFirst:'👳 Pehle Aapki Awaz Chale ➔ Phir Bachcha Dohraye', kFirst:'🗣️ Pehle Bachcha Padhe ➔ Phir Aapki Awaz Aage Sunaye', rep:'🔁 Takrar (Fi Hadith)', wait:'⏳ Bachche ke Padhne / Dohrane ka Waqt', speed:'⚡ Awaz ki Raftar (Speed)', start:'▶ Shuru Karein (1 ta 40)', stop:'⏹ Rokein', ready:'🟢 Taiyar — Tamam 40 kitabi ahadith aur aapki asal awaz jud chuki hai', play:'▶ Sunein / Mashq', hWord:'Hadith' }
+};
+
+let curLang = localStorage.getItem('shahi_lang') || 'ur';
+let isRunning = false, timer = null;
+const player = document.getElementById('player');
+
+function setLang(l) {
+  curLang = l; localStorage.setItem('shahi_lang', l);
+  const t = ui[l] || ui.ur;
+  document.documentElement.dir = t.dir;
+  document.body.className = t.dir === 'ltr' ? 'ltr' : '';
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + l).classList.add('active');
+  document.getElementById('homeBtn').innerText = t.home;
+  document.getElementById('pageTitle').innerText = t.title;
+  document.getElementById('authorText').innerText = t.author;
+  document.getElementById('lblTurn').innerText = t.turn;
+  document.getElementById('optAuto').innerText = t.auto;
+  document.getElementById('optQariFirst').innerText = t.qFirst;
+  document.getElementById('optKidFirst').innerText = t.kFirst;
+  document.getElementById('lblRepeat').innerText = t.rep;
+  document.getElementById('lblWait').innerText = t.wait;
+  document.getElementById('lblSpeed').innerText = t.speed;
+  document.getElementById('btnStart').innerText = t.start;
+  document.getElementById('btnStop').innerText = t.stop;
+  document.getElementById('statusBox').innerText = t.ready;
+  render();
+}
+
+function render() {
+  const box = document.getElementById('listBox');
+  box.innerHTML = '';
+  const t = ui[curLang] || ui.ur;
+  hadiths.forEach((h, idx) => {
+    const div = document.createElement('div');
+    div.className = 'h-card'; div.id = 'h-' + idx;
+    const phon = curLang === 'hi' ? `<div class="phon">${h.hi}</div>` : (curLang === 'en' ? `<div class="phon">${h.en}</div>` : '');
+    const tr = curLang === 'hi' ? h.tr_hi : (curLang === 'en' ? h.tr_en : h.ur);
+    div.innerHTML = `<div class="h-title">${t.hWord} #${idx + 1}</div><div class="ar">${h.ar}</div>${phon}<div class="tr">${tr}</div>
+      <button class="mini-btn" onclick="startLoop(${idx})">${t.play}</button>`;
+    box.appendChild(div);
+  });
+}
+
+function stopAll() {
+  isRunning = false; clearTimeout(timer);
+  player.pause(); player.currentTime = 0;
+  document.querySelectorAll('.h-card').forEach(c => c.classList.remove('active'));
+}
+
+function startLoop(startIdx) {
+  stopAll(); isRunning = true;
+  let idx = startIdx;
+  const maxRep = parseInt(document.getElementById('repeatSelect').value);
+  const waitSec = parseInt(document.getElementById('waitSelect').value);
+  const turnOrder = document.getElementById('turnSelect').value;
+  const spd = parseFloat(document.getElementById('speedSelect').value);
+
+  function runItem() {
+    if (!isRunning || idx >= hadiths.length) { stopAll(); return; }
+    document.querySelectorAll('.h-card').forEach(c => c.classList.remove('active'));
+    const el = document.getElementById('h-' + idx);
+    if (el) { el.classList.add('active'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    let rep = 0;
+
+    function cycle() {
+      if (!isRunning) return;
+      if (rep >= maxRep) { idx++; runItem(); return; }
+      rep++;
+      const url = AUDIO_BASE + hadiths[idx].id + ".mp3";
+      if (turnOrder === 'kidFirst') {
+        document.getElementById('statusBox').innerText = `🗣️ پہلے بچہ حدیث #${idx + 1} پڑھے (${waitSec} سیکنڈ)...`;
+        timer = setTimeout(() => {
+          if (!isRunning) return;
+          document.getElementById('statusBox').innerText = `👳 اب آپ کی آواز چل رہی ہے — حدیث #${idx + 1}...`;
+          player.src = url; player.playbackRate = spd; player.play();
+          player.onended = () => { timer = setTimeout(cycle, 1000); };
+        }, waitSec * 1000);
+      } else if (turnOrder === 'qariFirst') {
+        document.getElementById('statusBox').innerText = `👳 آپ کی آواز چل رہی ہے — حدیث #${idx + 1} (${rep}/${maxRep})`;
+        player.src = url; player.playbackRate = spd; player.play();
+        player.onended = () => {
+          if (!isRunning) return;
+          document.getElementById('statusBox').innerText = `🗣️ اب بچہ دہرائے (${waitSec} سیکنڈ)...`;
+          timer = setTimeout(cycle, waitSec * 1000);
+        };
+      } else {
+        document.getElementById('statusBox').innerText = `🎧 آٹو پلے — حدیث #${idx + 1} / 40`;
+        player.src = url; player.playbackRate = spd; player.play();
+        player.onended = () => { idx++; runItem(); };
+      }
+    }
+    cycle();
+  }
+  runItem();
+}
+
+setLang(curLang);
+</script>
+</body>
+</html>

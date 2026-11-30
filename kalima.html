@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>۷ کلمات و ۳۰ مسنون دعائیں - شاہی محمد</title>
+<style>
+  a[href*="netlify.com"], div[class*="netlify"], iframe[src*="netlify"] { display: none !important; }
+  :root { --bg: #061c14; --card: #0d3023; --gold: #e5b84b; --text: #f3f7f4; --muted: #a3c2b5; --accent: #10b981; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, 'Noto Nastaliq Urdu', 'Noto Sans Devanagari', sans-serif; background: var(--bg); color: var(--text); padding: 12px; line-height: 2; }
+  body.ltr { direction: ltr; text-align: left; }
+  .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; flex-wrap: wrap; }
+  .home-btn { background: var(--gold); color: #051810; border: none; border-radius: 10px; padding: 6px 14px; font-weight: bold; cursor: pointer; font-family: inherit; }
+  .lang-bar { display: flex; gap: 6px; }
+  .lang-btn { background: var(--card); color: var(--gold); border: 1px solid var(--gold); border-radius: 16px; padding: 4px 12px; font-family: inherit; font-weight: bold; cursor: pointer; font-size: 0.88rem; }
+  .lang-btn.active { background: var(--gold); color: #051810; }
+  .panel { background: var(--card); border: 1px solid rgba(229,184,75,0.45); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+  h1 { color: var(--gold); font-size: 1.3rem; text-align: center; margin-bottom: 6px; }
+  label { display: block; color: var(--gold); font-size: 0.88rem; margin-top: 8px; }
+  select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--gold); background: #051810; color: var(--text); font-family: inherit; margin-top: 4px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn { flex: 1; min-width: 110px; background: var(--accent); color: #04150e; border: none; border-radius: 10px; padding: 9px; font-weight: bold; cursor: pointer; font-family: inherit; }
+  .btn.red { background: #ef4444; color: #fff; }
+  .status { margin-top: 10px; background: rgba(16,185,129,0.15); border: 1px solid var(--accent); border-radius: 10px; padding: 8px; font-size: 0.9rem; text-align: center; font-weight: bold; }
+  .item-card { background: var(--card); border: 1px solid rgba(229,184,75,0.3); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+  .item-card.active { border: 2px solid var(--gold); background: #123e2e; }
+  .item-title { color: var(--gold); font-weight: bold; font-size: 1.05rem; margin-bottom: 4px; }
+  .ar { font-size: 1.65rem; text-align: right; direction: rtl; color: #fff; line-height: 2.2; margin-bottom: 6px; }
+  .phon { color: #fde68a; font-size: 0.95rem; margin-bottom: 4px; }
+  .tr { color: var(--muted); font-size: 0.94rem; }
+  .mini-btn { margin-top: 8px; background: rgba(229,184,75,0.2); color: var(--gold); border: 1px solid var(--gold); border-radius: 8px; padding: 4px 12px; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="top-nav">
+  <button class="home-btn" id="homeBtn" onclick="location.href='index.html'">🏠 ہوم پیج</button>
+  <div class="lang-bar">
+    <button class="lang-btn" id="btn-ur" onclick="setLang('ur')">اردو</button>
+    <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h1 id="pageTitle">🤲 ۷ کلمات و ۳۰ مسنون دعائیں</h1>
+  <label id="lblTurn">🔄 باری کی ترتیب (آپ کی آواز اور بچہ)</label>
+  <select id="turnSelect">
+    <option value="auto" id="optAuto">🎧 مسلسل خودکار تلاوت (۱ تا ۳۷ آٹو پلے)</option>
+    <option value="qariFirst" id="optQariFirst">👳 پہلے آپ کی آواز چلے ➔ پھر بچہ دہرائے</option>
+    <option value="kidFirst" id="optKidFirst">🗣️ پہلے بچہ پڑھے ➔ پھر آپ کی آواز سنائے</option>
+  </select>
+  <label id="lblSpeed">⚡ آواز کی رفتار</label>
+  <select id="speedSelect">
+    <option value="0.8">آہستہ (0.8x)</option>
+    <option value="1" selected>نارمل (1.0x)</option>
+    <option value="1.2">تیز (1.2x)</option>
+  </select>
+  <label id="lblRepeat">🔁 تکرار (فی کلمہ / دعا)</label>
+  <select id="repeatSelect">
+    <option value="1" selected>1 مرتبہ</option>
+    <option value="2">2 مرتبہ</option>
+    <option value="3">3 مرتبہ</option>
+  </select>
+  <label id="lblWait">⏳ بچے کے پڑھنے / دہرانے کا وقت</label>
+  <select id="waitSelect">
+    <option value="4">4 سیکنڈ</option>
+    <option value="6" selected>6 سیکنڈ</option>
+    <option value="8">8 سیکنڈ</option>
+  </select>
+  <div class="btn-row">
+    <button class="btn" id="btnStart" onclick="startLoop(0)">▶ شروع کریں</button>
+    <button class="btn red" id="btnStop" onclick="stopAll()">⏹ روکیں</button>
+  </div>
+  <div class="status" id="statusBox">🟢 تیار — آپ کی اصل آواز (ak3343696-boop) جڑ چکی ہے</div>
+</div>
+
+<div id="listBox"></div>
+<audio id="player"></audio>
+
+<script>
+const AUDIO_BASE = "https://raw.githubusercontent.com/ak3343696-boop/shahi-audio/main/";
+const items = [
+  { id:"k1", title_ur:"۱) کلمہ طیب", title_hi:"१) कलिमा तय्यिब", title_en:"1) Kalima Tayyib", ar:"لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ", hi:"ला इलाहा इल्लल्लाहु मुहम्मदुर रसूलुल्लाह", en:"La ilaha illallahu Muhammadur Rasulullah", ur:"اللہ کے سوا کوئی عبادت کے لائق نہیں، محمد ﷺ اللہ کے رسول ہیں۔", tr_hi:"अल्लाह के सिवा कोई इबादत के लायक़ नहीं, मुहम्मद ﷺ अल्लाह के रसूल हैं।", tr_en:"Allah ke siwa koi ibadat ke laiq nahi, Muhammad ﷺ Allah ke Rasool hain." },
+  { id:"k2", title_ur:"۲) کلمہ شہادت", title_hi:"२) कलिमा शहादत", title_en:"2) Kalima Shahadat", ar:"أَشْهَدُ أَنْ لَّا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ", hi:"अशहदु अल्ला इलाहा इल्लल्लाहु वहदहू ला शरीका लहू व अशहदु अन्ना मुहम्मदन अब्दुहू व रसूलुहू", en:"Ashhadu alla ilaha illallahu wahdahu la sharika lahu wa ashhadu anna Muhammadan abduhu wa rasuluh", ur:"میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی عبادت کے لائق نہیں اور میں گواہی دیتا ہوں کہ حضرت محمد ﷺ اللہ کے بندے اور اس کے رسول ہیں۔", tr_hi:"मैं गवाही देता हूं कि अल्लाह के सिवा कोई इबादत के लायक़ नहीं और मैं गवाही देता हूं कि हज़रत मुहम्मद ﷺ अल्लाह के बंदे और उसके रसूल हैं।", tr_en:"Main gawahi deta hoon ke Allah ke siwa koi ibadat ke laiq nahi aur main gawahi deta hoon ke Hazrat Muhammad ﷺ Allah ke bande aur uske Rasool hain." },
+  { id:"k3", title_ur:"۳) کلمہ تمجید", title_hi:"३) कलिमा तमजीद", title_en:"3) Kalima Tamjeed", ar:"سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ", hi:"सुब्हानल्लाहि वल्हम्दु लिल्लाहि वला इलाहा इल्लल्लाहु वल्लाहु अकबर वला हौला वला क़ुव्वता इल्ला बिल्लाहिल अलिय्यिल अज़ीम", en:"Subhanallahi walhamdu lillahi wala ilaha illallahu wallahu akbar wala hawla wala quwwata illa billahil aliyyil azeem", ur:"اللہ کی ذات ہر عیب سے پاک ہے اور تمام تعریفیں اللہ ہی کے لیے ہیں اور اللہ کے سوا کوئی معبود نہیں اور اللہ سب سے بڑا ہے اور نہیں ہے گناہوں سے بچنے کی طاقت اور نیکی کرنے کی قوت مگر اللہ کی توفیق سے جو بلند عظمت والا ہے۔", tr_hi:"अल्लाह की ज़ात हर ऐब से पाक है और तमाम तारीफ़ें अल्लाह ही के लिए हैं और अल्लाह के सिवा कोई माबूद नहीं और अल्लाह सबसे बड़ा है और नहीं है गुनाहों से बचने की ताक़त और नेकी करने की क़ुव्वत मगर अल्लाह की तौफ़ीक़ से जो बुलंद अज़मत वाला है।", tr_en:"Allah ki zaat har aib se pak hai aur tamam tarifein Allah hi ke liye hain aur Allah ke siwa koi mabood nahi aur Allah sab se bada hai aur nahi hai gunahon se bachne ki taqat aur neki karne ki quwwat magar Allah ki taufiq se jo buland azmat wala hai." },
+  { id:"k4", title_ur:"۴) کلمہ توحید", title_hi:"४) कलिमा तौहीद", title_en:"4) Kalima Tawheed", ar:"لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ", hi:"ला इलाहा इल्लल्लाहु वहदहू ला शरीका लहू लहुल मुल्कु व लहुल हम्दु व हुवा अला कुल्लि शैइन क़दीर", en:"La ilaha illallahu wahdahu la sharika lahu lahul mulku wa lahul hamdu wa huwa ala kulli shai'in qadeer", ur:"نہیں ہے کوئی معبود سوائے اللہ کے ایک ہے وہ اور نہیں ہے کوئی شریک اس کا اسی کے لیے ملک اور سب تعریف ہے اور وہ ہر چیز پر قادر ہے۔", tr_hi:"नहीं है कोई माबूद सिवाए अल्लाह के एक है वो और नहीं है कोई शरीक उसका उसी के लिए मुल्क और सब तारीफ़ है और वो हर चीज़ पर क़ादिर है।", tr_en:"Nahi hai koi mabood siwaye Allah ke ek hai woh aur nahi hai koi shareek uska usi ke liye mulk aur sab tarif hai aur woh har cheez par qadir hai." },
+  { id:"k5", title_ur:"۵) کلمہ رد کفر", title_hi:"५) कलिमा रद्दे कुफ़्र", title_en:"5) Kalima Radde Kufr", ar:"اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَّأَنَا أَعْلَمُ بِهٖ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهٖ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْمَعَاصِيْ كُلِّهَا أَسْلَمْتُ وَآمَنْتُ وَأَقُوْلُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ", hi:"अल्लाहुम्मा इन्नी अऊज़ु बिका मिन अन उश्रिका बिका शैअंव व अना अअलमु बिही व अस्तग़फ़िरुका लिमा ला अअलमु बिही तुब्तु अन्हु व तबर्रअतु मिनल कुफ़्रि वश्शिर्कि वल्मआसी कुल्लिहा अस्लम्तु व आमन्तु व अक़ूलु ला इलाहा इल्लल्लाहु मुहम्मदुर रसूलुल्लाह", en:"Allahumma inni a'udhu bika min an ushrika bika shai'aw wa ana a'lamu bihi wa astaghfiruka lima la a'lamu bihi tubtu anhu wa tabarra'tu minal kufri wash-shirki wal-ma'asi kulliha aslamtu wa amantu wa aqulu la ilaha illallahu Muhammadur Rasulullah", ur:"اے اللہ میں بے شک پناہ مانگتا ہوں تیری اس بات سے کہ شریک ٹھہراؤں میں کسی کو تیرے ساتھ اور جانتا ہوں میں اس کو اور مغفرت چاہتا ہوں میں تجھ سے ان گناہوں کی جن کو میں نہیں جانتا ہوں توبہ کی میں نے ان سے اور بیزار آیا میں کفر اور شرک سے اور تمام گناہوں سے اور اسلام لایا میں اور کہتا ہوں میں نہیں کوئی معبود سوائے اللہ کے اور محمد ﷺ اللہ کے رسول ہیں۔", tr_hi:"ऐ अल्लाह मैं बेशक पनाह मांगता हूं तेरी इस बात से कि शरीक ठहराऊं मैं किसी को तेरे साथ और जानता हूं मैं उसको और मग़फ़िरत चाहता हूं मैं तुझसे उन गुनाहों की जिनको मैं नहीं जानता हूं तौबा की मैंने उनसे और बेज़ार आया मैं कुफ़्र और शिर्क से और तमाम गुनाहों से और इस्लाम लाया मैं और कहता हूं मैं नहीं कोई माबूद सिवाए अल्लाह के और मुहम्मद ﷺ अल्लाह के रसूल हैं।", tr_en:"Ae Allah main beshak panah mangta hoon teri is baat se ke shareek thehraun main kisi ko tere saath aur janta hoon main usko aur maghfirat chahta hoon main tujhse un gunahon ki jinko main nahi janta hoon tauba ki maine unse aur bezar aaya main kufr aur shirk se aur tamam gunahon se aur Islam laya main aur kehta hoon main nahi koi mabood siwaye Allah ke aur Muhammad ﷺ Allah ke Rasool hain." },
+  { id:"k6", title_ur:"۶) ایمانِ مجمل", title_hi:"६) ईमान-ए-मुजमल", title_en:"6) Iman-e-Mujmal", ar:"آمَنْتُ بِاللّٰهِ كَمَا هُوَ بِأَسْمَائِهٖ وَصِفَاتِهٖ وَقَبِلْتُ جَمِيْعَ أَحْكَامِهٖ", hi:"आमन्तु बिल्लाहि कमा हुवा बिअस्माइही व सिफ़ातिही व क़बिल्तु जमीअ अहकामिही", en:"Amantu billahi kama huwa bi-asma'ihi wa sifatihi wa qabiltu jami'a ahkamihi", ur:"ایمان لایا میں اللہ پر جیسا کہ وہ اپنے ناموں اور صفتوں کے ساتھ ہے اور میں نے اس کے تمام احکام قبول کیے۔", tr_hi:"ईमान लाया मैं अल्लाह पर जैसा कि वो अपने नामों और सिफ़तों के साथ है और मैंने उसके तमाम अहकाम क़बूल किए।", tr_en:"Iman laya main Allah par jaisa ke woh apne namon aur sifaton ke saath hai aur maine uske tamam ahkam qabool kiye." },
+  { id:"k7", title_ur:"۷) ایمانِ مفصل", title_hi:"७) ईमान-ए-मुफ़स्सल", title_en:"7) Iman-e-Mufassal", ar:"آمَنْتُ بِاللّٰهِ وَمَلَائِكَتِهٖ وَكُتُبِهٖ وَرُسُلِهٖ وَالْيَوْمِ الْآخِرِ وَالْقَدْرِ خَيْرِهٖ وَشَرِّهٖ مِنَ اللّٰهِ تَعَالٰى وَالْبَعْثِ بَعْدَ الْمَوْتِ", hi:"आमन्तु बिल्लाहि व मलाइकतिही व कुतुबिही व रुसुलिही वल्यौमिल आख़िरि वल्क़दरि ख़ैरिही व शर्रिही मिनल्लाहि तआला वल्बअसि बअदल मौत", en:"Amantu billahi wa mala'ikatihi wa kutubihi wa rusulihi wal-yawmil akhiri wal-qadri khairihi wa sharrihi minallahi ta'ala wal-ba'thi ba'dal mawt", ur:"ایمان لایا میں اللہ پر اور اس کے فرشتوں پر اور اس کی کتابوں پر اور اس کے رسولوں پر اور قیامت کے دن پر اور اس پر کہ اچھی اور بری تقدیر خدا تعالیٰ کی طرف سے ہوتی ہے اور موت کے بعد اٹھائے جانے پر۔", tr_hi:"ईमान लाया मैं अल्लाह पर और उसके फ़रिश्तों पर और उसकी किताबों पर और उसके रसूलों पर और क़ियामत के दिन पर और इस पर कि अच्छी और बुरी तक़दीर ख़ुदा तआला की तरफ़ से होती है और मौत के बाद उठाए जाने पर।", tr_en:"Iman laya main Allah par aur uske farishton par aur uski kitabon par aur uske rasoolon par aur qiyamat ke din par aur is par ke achchi aur buri taqdeer Khuda Ta'ala ki taraf se hoti hai aur maut ke baad uthaye jane par." },
+  { id:"k8", title_ur:"دعا ۱) کھانے سے پہلے کی دعا", title_hi:"दुआ १) खाने से पहले की दुआ", title_en:"Dua 1) Khane se Pehle ki Dua", ar:"بِسْمِ اللّٰهِ وَعَلٰى بَرَكَةِ اللّٰهِ", hi:"बिस्मिल्लाहि व अला बरकतिल्लाह", en:"Bismillahi wa ala barakatillah", ur:"میں نے اللہ کے نام سے اور اللہ کی برکت سے کھانا شروع کیا۔", tr_hi:"मैंने अल्लाह के नाम से और अल्लाह की बरकत से खाना शुरू किया।", tr_en:"Maine Allah ke naam se aur Allah ki barkat se khana shuru kiya." },
+  { id:"k9", title_ur:"دعا ۲) کھانے کے بعد کی دعا", title_hi:"दुआ २) खाने के बाद की दुआ", title_en:"Dua 2) Khane ke Baad ki Dua", ar:"اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِيْنَ", hi:"अल्हम्दु लिल्लाहिल्लज़ी अतअमना व सक़ाना व जअलना मिनल मुस्लिमीन", en:"Alhamdu lillahilladhi at'amana wa saqana wa ja'alana minal muslimin", ur:"سب تعریفیں اللہ کے لیے ہیں جس نے ہمیں کھلایا اور پلایا اور مسلمان بنایا۔", tr_hi:"सब तारीफ़ें अल्लाह के लिए हैं जिसने हमें खिलाया और पिलाया और मुसलमान बनाया।", tr_en:"Sab tarifein Allah ke liye hain jisne hamein khilaya aur pilaya aur Musalman banaya." },
+  { id:"k10", title_ur:"دعا ۳) کسی کے یہاں دعوت کھائے تو یہ پڑھے", title_hi:"दुआ ३) किसी के यहां दावत खाए तो ये पढ़े", title_en:"Dua 3) Kisi ke Yahan Dawat Khaye", ar:"اَللّٰهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِيْ وَاسْقِ مَنْ سَقَانِيْ", hi:"अल्लाहुम्मा अतइम मन अतअमनी वस्कि मन सक़ानी", en:"Allahumma at'im man at'amani wasqi man saqani", ur:"اے اللہ جس نے مجھے کھلایا تو اسے کھلا اور جس نے مجھے پلایا تو اسے پلا۔", tr_hi:"ऐ अल्लाह जिसने मुझे खिलाया तू उसे खिला और जिसने मुझे पिलाया तू उसे पिला।", tr_en:"Ae Allah jisne mujhe khilaya tu use khila aur jisne mujhe pilaya tu use pila." },
+  { id:"k11", title_ur:"دعا ۴) دودھ پی کر یہ دعا پڑھے", title_hi:"दुआ ४) दूध पी कर ये दुआ पढ़े", title_en:"Dua 4) Doodh Pi Kar ye Dua Padhe", ar:"اَللّٰهُمَّ بَارِكْ لَنَا فِيْهِ وَزِدْنَا مِنْهُ", hi:"अल्लाहुम्मा बारिक लना फ़ीहि व ज़िदना मिन्हु", en:"Allahumma barik lana fihi wa zidna minhu", ur:"اے اللہ تو اس میں ہمیں برکت دے اور ہم کو اور زیادہ دے۔", tr_hi:"ऐ अल्लाह तू इसमें हमें बरकत दे और हमको और ज़्यादा दे।", tr_en:"Ae Allah tu ismein hamein barkat de aur hamko aur zyada de." },
+  { id:"k12", title_ur:"دعا ۵) شروع میں بسم اللہ بھول گیا تو یاد آنے پر پڑھے", title_hi:"दुआ ५) शुरू में बिस्मिल्लाह भूल गया तो याद आने पर पढ़े", title_en:"Dua 5) Shuru mein Bismillah Bhool Gaya", ar:"بِسْمِ اللّٰهِ أَوَّلَهٗ وَآخِرَهٗ", hi:"बिस्मिल्लाहि अव्वलहू व आख़िरहू", en:"Bismillahi awwalahu wa akhirahu", ur:"میں نے اس کے اول اور آخر میں اللہ کا نام لیا۔", tr_hi:"मैंने इसके अव्वल और आख़िर में अल्लाह का नाम लिया।", tr_en:"Maine iske awwal aur akhir mein Allah ka naam liya." },
+  { id:"k13", title_ur:"دعا ۶) سوتے وقت پڑھنے کی دعا", title_hi:"दुआ ६) सोते वक़्त पढ़ने की दुआ", title_en:"Dua 6) Sote Waqt Padhne ki Dua", ar:"اَللّٰهُمَّ بِاسْمِكَ أَمُوْتُ وَأَحْيَا", hi:"अल्लाहुम्मा बिस्मिका अमूतु व अहया", en:"Allahumma bismika amutu wa ahya", ur:"اے اللہ تیرے نام لے کر میں مرتا اور جیتا ہوں۔", tr_hi:"ऐ अल्लाह तेरे नाम लेकर मैं मरता और जीता हूं।", tr_en:"Ae Allah tere naam lekar main marta aur jeeta hoon." },
+  { id:"k14", title_ur:"دعا ۷) جب سو کر اٹھے تو یہ دعا پڑھے", title_hi:"दुआ ७) जब सो कर उठे तो ये दुआ पढ़े", title_en:"Dua 7) Jab So Kar Uthe", ar:"اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ", hi:"अल्हम्दु लिल्लाहिल्लज़ी अहयाना बअदा मा अमातना व इलैहिन्नुशूर", en:"Alhamdu lillahilladhi ahyana ba'da ma amatana wa ilaihin-nushur", ur:"سب تعریفیں اللہ کے لیے ہیں جس نے ہمیں پھر زندگی بخشی اور ہم کو اسی کی طرف اٹھ کر جانا ہے۔", tr_hi:"सब तारीफ़ें अल्लाह के लिए हैं जिसने हमें फिर ज़िंदगी बख़्शी और हमको उसी की तरफ़ उठ कर जाना है।", tr_en:"Sab tarifein Allah ke liye hain jisne hamein phir zindagi bakhshi aur hamko usi ki taraf uth kar jana hai." },
+  { id:"k15", title_ur:"دعا ۸) بیت الخلاء میں جانے سے پہلے کی دعا", title_hi:"दुआ ८) बैतुल ख़ला में जाने से पहले की दुआ", title_en:"Dua 8) Baitul Khala mein Jane se Pehle", ar:"اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ", hi:"अल्लाहुम्मा इन्नी अऊज़ु बिका मिनल ख़ुबुसि वल्ख़बाइस", en:"Allahumma inni a'udhu bika minal khubuthi wal-khaba'ith", ur:"اے اللہ میں تیری پناہ چاہتا ہوں خبیث جنوں سے مرد ہو یا عورت۔", tr_hi:"ऐ अल्लाह मैं तेरी पनाह चाहता हूं ख़बीस जिन्नों से मर्द हो या औरत।", tr_en:"Ae Allah main teri panah chahta hoon khabees jinnon se mard ho ya aurat." },
+  { id:"k16", title_ur:"دعا ۹) بیت الخلاء سے نکلے تو غفرانک کہے اور پڑھے", title_hi:"दुआ ९) बैतुल ख़ला से निकले तो ग़ुफ़्रानका कहे और पढ़े", title_en:"Dua 9) Baitul Khala se Nikalne ki Dua", ar:"غُفْرَانَكَ اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَذْهَبَ عَنِّي الْأَذٰى وَعَافَانِيْ", hi:"ग़ुफ़्रानका अल्हम्दु लिल्लाहिल्लज़ी अज़हबा अन्निल अज़ा व आफ़ानी", en:"Ghufranaka alhamdu lillahilladhi adhhaba annil adha wa afani", ur:"سب تعریفیں اللہ کے لیے ہیں جس نے مجھ سے ایذا دینے والی چیز دور کی اور مجھے چنگا بنایا۔", tr_hi:"सब तारीफ़ें अल्लाह के लिए हैं जिसने मुझसे ईज़ा देने वाली चीज़ दूर की और मुझे चंगा बनाया।", tr_en:"Sab tarifein Allah ke liye hain jisne mujhse eeza dene wali cheez door ki aur mujhe changa banaya." },
+  { id:"k17", title_ur:"دعا ۱۰) جب وضو کرنا شروع کرے تو پڑھے", title_hi:"दुआ १०) जब वुज़ू करना शुरू करे तो पढ़े", title_en:"Dua 10) Wuzu Shuru Karne ki Dua", ar:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", hi:"बिस्मिल्लाहिर रहमानिर रहीम", en:"Bismillahir Rahmanir Raheem", ur:"شروع کرتا ہوں اللہ کے نام کے ساتھ جو بڑا مہربان نہایت رحم والا ہے۔", tr_hi:"शुरू करता हूं अल्लाह के नाम के साथ जो बड़ा मेहरबान निहायत रहम वाला है।", tr_en:"Shuru karta hoon Allah ke naam ke saath jo bada meherban nihayat reham wala hai." },
+  { id:"k18", title_ur:"دعا ۱۱) وضو کے درمیان یہ دعا پڑھے", title_hi:"दुआ ११) वुज़ू के दरमियान ये दुआ पढ़े", title_en:"Dua 11) Wuzu ke Darmiyan ki Dua", ar:"اَللّٰهُمَّ اغْفِرْ لِيْ ذَنْبِيْ وَوَسِّعْ لِيْ فِيْ دَارِيْ وَبَارِكْ لِيْ فِيْ رِزْقِيْ", hi:"अल्लाहुम्मग़फ़िर ली ज़म्बी व वस्सिअ ली फ़ी दारी व बारिक ली फ़ी रिज़्क़ी", en:"Allahummaghfir li dhanbi wa wassi' li fi dari wa barik li fi rizqi", ur:"اے اللہ میرے گناہ بخش دے اور میرے (قبر کے) گھر کو وسیع فرما اور میرے رزق میں برکت دے۔", tr_hi:"ऐ अल्लाह मेरे गुनाह बख़्श दे और मेरे (क़ब्र के) घर को वसीअ फ़रमा और मेरे रिज़्क़ में बरकत दे।", tr_en:"Ae Allah mere gunah bakhsh de aur mere (qabr ke) ghar ko wasee farma aur mere rizq mein barkat de." },
+  { id:"k19", title_ur:"دعا ۱۲) جب وضو کر چکے تو یہ دعا پڑھے", title_hi:"दुआ १२) जब वुज़ू कर चुके तो ये दुआ पढ़े", title_en:"Dua 12) Wuzu ke Baad ki Dua", ar:"أَشْهَدُ أَنْ لَّا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ", hi:"अशहदु अल्ला इलाहा इल्लल्लाहु वहदहू ला शरीका लहू व अशहदु अन्ना मुहम्मदन अब्दुहू व रसूलुहू अल्लाहुम्मजअलनी मिनत्तव्वाबीन वजअलनी मिनल मुततह्हिरीन", en:"Ashhadu alla ilaha illallahu wahdahu la sharika lahu wa ashhadu anna Muhammadan abduhu wa rasuluh Allahummaj'alni minat-tawwabina waj'alni minal mutatahhirin", ur:"میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں وہ تنہا ہے اس کا کوئی شریک نہیں اور میں گواہی دیتا ہوں کہ محمد ﷺ اللہ کے بندے اور اس کے رسول ہیں، اے اللہ مجھے بہت توبہ کرنے والوں اور بہت پاک رہنے والوں میں شامل فرما۔", tr_hi:"मैं गवाही देता हूं कि अल्लाह के सिवा कोई माबूद नहीं वो तन्हा है उसका कोई शरीक नहीं और मैं गवाही देता हूं कि मुहम्मद ﷺ अल्लाह के बंदे और उसके रसूल हैं, ऐ अल्लाह मुझे बहुत तौबा करने वालों और बहुत पाक रहने वालों में शामिल फ़रमा।", tr_en:"Main gawahi deta hoon ke Allah ke siwa koi mabood nahi woh tanha hai uska koi shareek nahi aur main gawahi deta hoon ke Muhammad ﷺ Allah ke bande aur uske Rasool hain, Ae Allah mujhe bahut tauba karne walon aur bahut pak rehne walon mein shamil farma." },
+  { id:"k20", title_ur:"دعا ۱۳) مسجد میں داخل ہو تو یہ دعا پڑھے", title_hi:"दुआ १३) मस्जिद में दाख़िल हो तो ये दुआ पढ़े", title_en:"Dua 13) Masjid mein Dakhil Hone ki Dua", ar:"اَللّٰهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ", hi:"अल्लाहुम्मफ़्तह ली अबवाबा रहमतिक", en:"Allahummaftah li abwaba rahmatik", ur:"اے اللہ میرے لیے اپنی رحمت کے دروازے کھول دے۔", tr_hi:"ऐ अल्लाह मेरे लिए अपनी रहमत के दरवाज़े खोल दे।", tr_en:"Ae Allah mere liye apni rehmat ke darwaze khol de." },
+  { id:"k21", title_ur:"دعا ۱۴) جب مسجد سے نکلے تو یہ دعا پڑھے", title_hi:"दुआ १४) जब मस्जिद से निकले तो ये दुआ पढ़े", title_en:"Dua 14) Masjid se Nikalne ki Dua", ar:"اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ فَضْلِكَ", hi:"अल्लाहुम्मा इन्नी अस्अलुका मिन फ़ज़्लिक", en:"Allahumma inni as'aluka min fadlik", ur:"اے اللہ میں تجھ سے تیرے فضل کا سوال کرتا ہوں۔", tr_hi:"ऐ अल्लाह मैं तुझसे तेरे फ़ज़्ल का सवाल करता हूं।", tr_en:"Ae Allah main tujhse tere fazl ka sawal karta hoon." },
+  { id:"k22", title_ur:"دعا ۱۵) اذان کے بعد درود شریف پڑھ کر یہ دعا پڑھے", title_hi:"दुआ १५) अज़ान के बाद दुरूद शरीफ़ पढ़ कर ये दुआ पढ़े", title_en:"Dua 15) Azan ke Baad ki Dua", ar:"اَللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدَنِ الْوَسِيْلَةَ وَالْفَضِيْلَةَ وَابْعَثْهُ مَقَامًا مَّحْمُوْدَنِ الَّذِيْ وَعَدْتَّهٗ إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ", hi:"अल्लाहुम्मा रब्बा हाज़िहिद्दावतित्ताम्मति वस्सलातिल क़ाइमति आति मुहम्मदनिल वसीला वल्फ़ज़ीला वबअसहू मक़ामम महमूदनिल्लज़ी वअत्तहू इन्नका ला तुख़्लिफ़ुल मीआद", en:"Allahumma rabba hadhihid-da'watit-tammati was-salatil qa'imati ati Muhammadanil wasilata wal-fadilata wab'athhu maqamam mahmudanilladhi wa'adtahu innaka la tukhliful mi'ad", ur:"اے اللہ اس پوری پکار کے رب اور قائم ہونے والی نماز کے رب محمد (ﷺ) کو وسیلہ عطا فرما (جو جنت کا ایک درجہ ہے) اور ان کو فضیلت عطا فرما اور ان کو مقامِ محمود پر پہنچا جس کا تو نے ان سے وعدہ فرمایا ہے، بے شک تو وعدہ خلاف نہیں کرتا۔", tr_hi:"ऐ अल्लाह इस पूरी पुकार के रब और क़ायम होने वाली नमाज़ के रब मुहम्मद (ﷺ) को वसीला अता फ़रमा (जो जन्नत का एक दर्जा है) और उनको फ़ज़ीलत अता फ़रमा और उनको मक़ाम-ए-महमूद पर पहुंचा जिसका तूने उनसे वादा फ़रमाया है, बेशक तू वादा ख़िलाफ़ नहीं करता।", tr_en:"Ae Allah is puri pukar ke Rab aur qaim hone wali namaz ke Rab Muhammad (ﷺ) ko wasila ata farma (jo jannat ka ek darja hai) aur unko fazilat ata farma aur unko maqam-e-mahmood par pahuncha jiska tune unse wada farmaya hai, beshak tu wada khilaf nahi karta." },
+  { id:"k23", title_ur:"دعا ۱۶) نماز کے بعد یہ دعا پڑھے", title_hi:"दुआ १६) नमाज़ के बाद ये दुआ पढ़े", title_en:"Dua 16) Namaz ke Baad ki Dua", ar:"اَللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ", hi:"अल्लाहुम्मा अन्तस्सलाम व मिंकस्सलाम तबारक्ता या ज़ल जलालि वल इकराम", en:"Allahumma antas-salamu wa minkas-salamu tabarakta ya dhal jalali wal-ikram", ur:"اے اللہ تو سلامت رہنے والا ہے اور تجھ ہی سے سلامتی مل سکتی ہے تو با برکت ہے اے بزرگی اور عظمت والے۔", tr_hi:"ऐ अल्लाह तू सलामत रहने वाला है और तुझ ही से सलामती मिल सकती है तू बा बरकत है ऐ बुज़ुर्गी और अज़मत वाले।", tr_en:"Ae Allah tu salamat rehne wala hai aur tujh hi se salamati mil sakti hai tu ba barkat hai ae buzurgi aur azmat wale." },
+  { id:"k24", title_ur:"دعا ۱۷) نیا کپڑا پہنے تو یہ دعا پڑھے", title_hi:"दुआ १७) नया कपड़ा पहने तो ये दुआ पढ़े", title_en:"Dua 17) Naya Kapda Pehanne ki Dua", ar:"اَلْحَمْدُ لِلّٰهِ الَّذِيْ كَسَانِيْ مَا أُوَارِيْ بِهٖ عَوْرَتِيْ وَأَتَجَمَّلُ بِهٖ فِيْ حَيَاتِيْ", hi:"अल्हम्दु लिल्लाहिल्लज़ी कसानी मा उवारी बिही औरती व अतजम्मलु बिही फ़ी हयाती", en:"Alhamdu lillahilladhi kasani ma uwari bihi awrati wa atajammalu bihi fi hayati", ur:"سب تعریفیں اللہ ہی کے لیے ہیں جس نے مجھے کپڑا پہنایا جس سے میں اپنی شرم کی جگہ چھپاتا ہوں اور اپنی زندگی میں اس کے ذریعہ سے خوبصورتی حاصل کرتا ہوں۔", tr_hi:"सब तारीफ़ें अल्लाह ही के लिए हैं जिसने मुझे कपड़ा पहनाया जिससे मैं अपनी शर्म की जगह छुपाता हूं और अपनी ज़िंदगी में इसके ज़रिया से ख़ूबसूरती हासिल करता हूं।", tr_en:"Sab tarifein Allah hi ke liye hain jisne mujhe kapda pehnaya jisse main apni sharm ki jagah chhupata hoon aur apni zindagi mein iske zariya se khoobsurti hasil karta hoon." },
+  { id:"k25", title_ur:"دعا ۱۸) جب آئینہ دیکھے تو یہ دعا پڑھے", title_hi:"दुआ १८) जब आईना देखे तो ये दुआ पढ़े", title_en:"Dua 18) Aina Dekhne ki Dua", ar:"اَللّٰهُمَّ أَنْتَ حَسَّنْتَ خَلْقِيْ فَحَسِّنْ خُلُقِيْ", hi:"अल्लाहुम्मा अन्ता हस्सन्ता ख़ल्क़ी फ़हस्सिन ख़ुलुक़ी", en:"Allahumma anta hassanta khalqi fahassin khuluqi", ur:"اے اللہ جیسے تو نے میری صورت اچھی بنائی میرے اخلاق بھی اچھے کر دے۔", tr_hi:"ऐ अल्लाह जैसे तूने मेरी सूरत अच्छी बनाई मेरे अख़लाक़ भी अच्छे कर दे।", tr_en:"Ae Allah jaise tune meri soorat achchi banai mere akhlaq bhi achche kar de." },
+  { id:"k26", title_ur:"دعا ۱۹) چاند پر نظر پڑے تو پڑھے", title_hi:"दुआ १९) चांद पर नज़र पड़े तो पढ़े", title_en:"Dua 19) Chand Par Nazar Pade to Padhe", ar:"أَعُوْذُ بِاللّٰهِ مِنْ شَرِّ هٰذَا", hi:"अऊज़ु बिल्लाहि मिन शर्रि हाज़ा", en:"A'udhu billahi min sharri hadha", ur:"میں اللہ کی پناہ چاہتا ہوں اس کے شر سے۔", tr_hi:"मैं अल्लाह की पनाह चाहता हूं इसके शर से।", tr_en:"Main Allah ki panah chahta hoon iske shar se." },
+  { id:"k27", title_ur:"دعا ۲۰) نیا چاند دیکھے تو یہ دعا پڑھے", title_hi:"दुआ २०) नया चांद देखे तो ये दुआ पढ़े", title_en:"Dua 20) Naya Chand Dekhne ki Dua", ar:"اَللّٰهُمَّ أَهِلَّهٗ عَلَيْنَا بِالْيُمْنِ وَالْإِيْمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ وَالتَّوْفِيْقِ لِمَا تُحِبُّ وَتَرْضٰى رَبِّيْ وَرَبُّكَ اللّٰهُ", hi:"अल्लाहुम्मा अहिल्लहू अलैना बिल्युम्नि वल ईमानि वस्सलामति वल इस्लाम वत्तौफ़ीक़ि लिमा तुहिब्बु व तरज़ा रब्बी व रब्बुकल्लाह", en:"Allahumma ahillahu alaina bil-yumni wal-imani was-salamati wal-islami wat-taufiqi lima tuhibbu wa tarda rabbi wa rabbukallah", ur:"اے اللہ اس چاند کو ہمارے اوپر برکت اور ایمان اور سلامتی اور اسلام کے ساتھ اور ان اعمال کی توفیق کے ساتھ نکلا ہو کہ جو تجھے پسند ہیں اے چاند میرا اور تیرا رب اللہ ہے۔", tr_hi:"ऐ अल्लाह इस चांद को हमारे ऊपर बरकत और ईमान और सलामती और इस्लाम के साथ और उन अअमाल की तौफ़ीक़ के साथ निकला हो कि जो तुझे पसंद हैं ऐ चांद मेरा और तेरा रब अल्लाह है।", tr_en:"Ae Allah is chand ko hamare upar barkat aur iman aur salamati aur Islam ke saath aur un a'mal ki taufiq ke saath nikla ho ke jo tujhe pasand hain ae chand mera aur tera Rab Allah hai." },
+  { id:"k28", title_ur:"دعا ۲۱) گھر میں داخل ہو تو یہ دعا پڑھے", title_hi:"दुआ २१) घर में दाख़िल हो तो ये दुआ पढ़े", title_en:"Dua 21) Ghar mein Dakhil Hone ki Dua", ar:"اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ بِسْمِ اللّٰهِ وَلَجْنَا بِسْمِ اللّٰهِ خَرَجْنَا وَعَلٰى اللّٰهِ رَبِّنَا تَوَكَّلْنَا", hi:"अल्लाहुम्मा इन्नी अस्अलुका ख़ैरल मौलिजि व ख़ैरल मख़्रजि बिस्मिल्लाहि वलजना बिस्मिल्लाहि ख़रजना व अलल्लाहि रब्बिना तवक्कलना", en:"Allahumma inni as'aluka khairal mawliji wa khairal makhraji bismillahi walajna bismillahi kharajna wa alallahi rabbina tawakkalna", ur:"اے اللہ میں تجھ سے اچھا داخل ہونا اور اچھا باہر جانا مانگتا ہوں ہم اللہ کا نام لے کر داخل ہوئے اور اللہ کا نام لے کر نکلے اور ہم نے اللہ پر بھروسہ کیا جو ہمارا رب ہے۔", tr_hi:"ऐ अल्लाह मैं तुझसे अच्छा दाख़िल होना और अच्छा बाहर जाना मांगता हूं हम अल्लाह का नाम लेकर दाख़िल हुए और अल्लाह का नाम लेकर निकले और हमने अल्लाह पर भरोसा किया जो हमारा रब है।", tr_en:"Ae Allah main tujhse achcha dakhil hona aur achcha bahar jana mangta hoon ham Allah ka naam lekar dakhil hue aur Allah ka naam lekar nikle aur hamne Allah par bharosa kiya jo hamara Rab hai." },
+  { id:"k29", title_ur:"دعا ۲۲) جب گھر سے نکلے تو یہ دعا پڑھے", title_hi:"दुआ २२) जब घर से निकले तो ये दुआ पढ़े", title_en:"Dua 22) Ghar se Nikalne ki Dua", ar:"بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلٰى اللّٰهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ", hi:"बिस्मिल्लाहि तवक्कलतु अलल्लाहि ला हौला वला क़ुव्वता इल्ला बिल्लाह", en:"Bismillahi tawakkaltu alallahi la hawla wala quwwata illa billah", ur:"میں اللہ کا نام لے کر نکلا میں نے اللہ پر بھروسہ کیا گناہوں سے بچانا اور نیکیوں کی قوت دینا اللہ ہی کی طرف سے ہے۔", tr_hi:"मैं अल्लाह का नाम लेकर निकला मैंने अल्लाह पर भरोसा किया गुनाहों से बचाना और नेकियों की क़ुव्वत देना अल्लाह ही की तरफ़ से है।", tr_en:"Main Allah ka naam lekar nikla maine Allah par bharosa kiya gunahon se bachana aur nekiyon ki quwwat dena Allah hi ki taraf se hai." },
+  { id:"k30", title_ur:"دعا ۲۳) جب سفر کا ارادہ کرے تو یہ دعا پڑھے", title_hi:"दुआ २३) जब सफ़र का इरादा करे तो ये दुआ पढ़े", title_en:"Dua 23) Safar ka Irada Kare to Padhe", ar:"اَللّٰهُمَّ بِكَ أَصُوْلُ وَبِكَ أَحُوْلُ وَبِكَ أَسِيْرُ", hi:"अल्लाहुम्मा बिका असूलु व बिका अहूलु व बिका असीर", en:"Allahumma bika asulu wa bika ahulu wa bika asir", ur:"اے اللہ میں تیری ہی مدد سے (دشمنوں پر) حملہ کرتا ہوں اور تیری ہی مدد سے ان کے داؤ پر تنگی تدبیر کرتا ہوں اور تیری مدد سے چلتا ہوں۔", tr_hi:"ऐ अल्लाह मैं तेरी ही मदद से (दुश्मनों पर) हमला करता हूं और तेरी ही मदद से उनके दांव पर तंगी तदबीर करता हूं और तेरी मदद से चलता हूं।", tr_en:"Ae Allah main teri hi madad se (dushmanon par) hamla karta hoon aur teri hi madad se unke daon par tangi tadbeer karta hoon aur teri madad se chalta hoon." },
+  { id:"k31", title_ur:"دعا ۲۴) جب سوار ہونے لگے تو یہ دعا پڑھے", title_hi:"दुआ २४) जब सवार होने लगे तो ये दुआ पढ़े", title_en:"Dua 24) Sawar Hone ki Dua", ar:"سُبْحَانَ الَّذِيْ سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهٗ مُقْرِنِيْنَ وَإِنَّا إِلٰى رَبِّنَا لَمُنْقَلِبُوْنَ", hi:"सुब्हानल्लज़ी सख़्ख़रा लना हाज़ा व मा कुन्ना लहू मुक़रिनीन व इन्ना इला रब्बिना लमुनक़लिबून", en:"Subhanalladhi sakhkhara lana hadha wa ma kunna lahu muqrinin wa inna ila rabbina lamunqalibun", ur:"اللہ پاک ہے جس نے اس کو ہمارے قبضہ میں دے دیا اور ہم اس کی قدرت کے بغیر اسے قبضہ میں کرنے والے نہ تھے اور بلا شبہ ہم کو اپنے رب کی طرف جانا ہے۔", tr_hi:"अल्लाह पाक है जिसने इसको हमारे क़ब्ज़ा में दे दिया और हम इसकी क़ुदरत के बग़ैर इसे क़ब्ज़ा में करने वाले न थे और बिला शुबह हमको अपने रब की तरफ़ जाना है।", tr_en:"Allah pak hai jisne isko hamare qabza mein de diya aur ham iski qudrat ke baghair ise qabza mein karne wale na the aur bila shubha hamko apne Rab ki taraf jana hai." },
+  { id:"k32", title_ur:"دعا ۲۵) جب سفر سے واپس ہو تو یہ دعا پڑھے", title_hi:"दुआ २५) जब सफ़र से वापस हो तो ये दुआ पढ़े", title_en:"Dua 25) Safar se Wapas Hone ki Dua", ar:"آيِبُوْنَ تَائِبُوْنَ عَابِدُوْنَ لِرَبِّنَا حَامِدُوْنَ", hi:"आयिबून ताइबून आबिदून लिरब्बिना हामिदून", en:"Ayibuna ta'ibuna abiduna lirabbina hamidun", ur:"ہم لوٹنے والے ہیں توبہ کرنے والے ہیں اللہ کی بندگی کرنے والے ہیں اپنے رب کی حمد کرنے والے ہیں۔", tr_hi:"हम लौटने वाले हैं तौबा करने वाले हैं अल्लाह की बंदगी करने वाले हैं अपने रब की हम्द करने वाले हैं।", tr_en:"Ham lautne wale hain tauba karne wale hain Allah ki bandagi karne wale hain apne Rab ki hamd karne wale hain." },
+  { id:"k33", title_ur:"دعا ۲۶) جہاز یا کشتی میں سوار ہو تو یہ دعا پڑھے", title_hi:"दुआ २६) जहाज़ या कश्ती में सवार हो तो ये दुआ पढ़े", title_en:"Dua 26) Jahaz ya Kashti mein Sawar Hone ki Dua", ar:"بِسْمِ اللّٰهِ مَجْرٖهَا وَمُرْسٰهَا إِنَّ رَبِّيْ لَغَفُوْرٌ رَّحِيْمٌ وَمَا قَدَرُوا اللّٰهَ حَقَّ قَدْرِهٖ وَالْأَرْضُ جَمِيْعًا قَبْضَتُهٗ يَوْمَ الْقِيَامَةِ وَالسَّمٰوَاتُ مَطْوِيَّاتٌ بِيمِيْنِهٖ سُبْحَانَهٗ وَتَعَالٰى عَمَّا يُشْرِكُوْنَ", hi:"बिस्मिल्लाहि मजरेहा व मुर्साहा इन्ना रब्बी लग़फ़ूरुर रहीम व मा क़दरुल्लाहा हक़्क़ा क़दरिही वल अर्ज़ु जमीअन क़ब्ज़तुहू यौमल क़ियामति वस्समावातु मत्विय्यातुम बियमीनिही सुब्हानहू व तआला अम्मा युश्रिकून", en:"Bismillahi majreha wa mursaha inna rabbi laghafurur rahim wa ma qadarullaha haqqa qadrihi wal-ardu jami'an qabdatuhu yawmal qiyamati was-samawatu matwiyyatum bi-yaminihi subhanahu wa ta'ala amma yushrikun", ur:"اللہ کے نام سے اس کا چلنا اور ٹھہرنا ہے بے شک میرا پروردگار ضرور بخشنے والا اور مہربان ہے اور کافروں نے خدا کو نہ پہچانا جیسے کہ اسے پہچاننا چاہیے حالانکہ قیامت کے دن ساری زمین اس کی مٹھی میں ہوگی اور آسمان اس کے داہنے ہاتھ میں لپیٹے ہوئے ہوں گے وہ پاک ہے اور اس عقیدے سے برتر ہے جو مشرک شریک عقیدے رکھتے ہیں۔", tr_hi:"अल्लाह के नाम से इसका चलना और ठहरना है बेशक मेरा परवरदिगार ज़रूर बख़्शने वाला और मेहरबान है और काफ़िरों ने ख़ुदा को न पहचाना जैसे कि उसे पहचानना चाहिए हालांकि क़ियामत के दिन सारी ज़मीन उसकी मुट्ठी में होगी और आसमान उसके दाहिने हाथ में लपेटे हुए होंगे वो पाक है और इस अक़ीदे से बरतर है जो मुश्रिक शरीक अक़ीदे रखते हैं।", tr_en:"Allah ke naam se iska chalna aur theharna hai beshak mera Parwardigar zaroor bakhshne wala aur meherban hai aur kafiron ne Khuda ko na pehchana jaise ke use pehchanna chahiye halanke qiyamat ke din sari zameen uski mutthi mein hogi aur asman uske dahine haath mein lapete hue honge woh pak hai aur is aqeede se bartar hai jo mushrik shareek aqeede rakhte hain." },
+  { id:"k34", title_ur:"دعا ۲۷) جب کوئی احسان کرے تو یہ دعا دے", title_hi:"दुआ २७) जब कोई एहसान करे तो ये दुआ दे", title_en:"Dua 27) Jab Koi Ehsan Kare to Dua De", ar:"جَزَاكَ اللّٰهُ خَيْرًا", hi:"जज़ाकल्लाहु ख़ैरा", en:"Jazakallahu khaira", ur:"تجھے اللہ بدلے میں خیر دے۔", tr_hi:"तुझे अल्लाह बदले में ख़ैर दे।", tr_en:"Tujhe Allah badle mein khair de." },
+  { id:"k35", title_ur:"دعا ۲۸) قبرستان میں جائے تو یہ دعا پڑھے", title_hi:"दुआ २८) क़ब्रिस्तान में जाए तो ये दुआ पढ़े", title_en:"Dua 28) Qabristan mein Jane ki Dua", ar:"اَلسَّلَامُ عَلَيْكُمْ يَا أَهْلَ الْقُبُوْرِ يَغْفِرُ اللّٰهُ لَنَا وَلَكُمْ أَنْتُمْ سَلَفُنَا وَنَحْنُ بِالْأَثَرِ", hi:"अस्सलामु अलैकुम या अहलल क़ुबूर यग़फ़िरुल्लाहु लना व लकुम अन्तुम सलफ़ुना व नहनु बिल असर", en:"Assalamu alaikum ya ahlal qubur yaghfirullahu lana wa lakum antum salafuna wa nahnu bil-athar", ur:"اے قبر والو تم پر سلام ہو ہمیں اور تمہیں اللہ بخشے تم ہم سے پہلے چلے گئے اور ہم بعد میں آنے والے ہیں۔", tr_hi:"ऐ क़ब्र वालो तुम पर सलाम हो हमें और तुम्हें अल्लाह बख़्शे तुम हमसे पहले चले गए और हम बाद में आने वाले हैं।", tr_en:"Ae qabr walo tum par salam ho hamein aur tumhein Allah bakhshe tum hamse pehle chale gaye aur ham baad mein aane wale hain." },
+  { id:"k36", title_ur:"دعا ۲۹) میت کو قبر میں رکھتے وقت یہ دعا پڑھے", title_hi:"दुआ २९) मय्यत को क़ब्र में रखते वक़्त ये दुआ पढ़े", title_en:"Dua 29) Mayyat ko Qabr mein Rakhte Waqt", ar:"بِسْمِ اللّٰهِ وَبِاللّٰهِ وَعَلٰى مِلَّةِ رَسُوْلِ اللّٰهِ", hi:"बिस्मिल्लाहि व बिल्लाहि व अला मिल्लति रसूलिल्लाह", en:"Bismillahi wa billahi wa ala millati Rasulillah", ur:"میں اس کو اللہ کا نام لے کر اور اللہ کی مدد کے ساتھ اور رسول اللہ کے مذہب پر (قبر میں) رکھتا ہوں۔", tr_hi:"मैं इसको अल्लाह का नाम लेकर और अल्लाह की मदद के साथ और रसूलुल्लाह के मज़हब पर (क़ब्र में) रखता हूं।", tr_en:"Main isko Allah ka naam lekar aur Allah ki madad ke saath aur Rasulallah ke mazhab par (qabr mein) rakhta hoon." },
+  { id:"k37", title_ur:"دعا ۳۰) قبر پر مٹی ڈالتے وقت پڑھے", title_hi:"दुआ ३०) क़ब्र पर मिट्टी डालते वक़्त पढ़े", title_en:"Dua 30) Qabr Par Mitti Dalte Waqt", ar:"مِنْهَا خَلَقْنَاكُمْ وَفِيْهَا نُعِيْدُكُمْ وَمِنْهَا نُخْرِجُكُمْ تَارَةً أُخْرٰى", hi:"मिन्हा ख़लक़्नाकुम व फ़ीहा नुईदुकुम व मिन्हा नुख़्रिजुconstraints तारतन उख़्रा", en:"Minha khalaqnakum wa fiha nu'idukum wa minha nukhrijukum taratan ukhra", ur:"اسی زمین سے ہم نے تم کو بنایا اور اسی میں پھر تم کو پہنچا دیتے ہیں اور اسی سے نکالیں گے تم کو دوسری بار۔", tr_hi:"इसी ज़मीन से हमने तुमको बनाया और इसी में फिर तुमको पहुंचा देते हैं और इसी से निकालेंगे तुमको दूसरी बार।", tr_en:"Isi zameen se hamne tumko banaya aur isi mein phir tumko pahuncha dete hain aur isi se nikalenge tumko doosri baar." }
+];
+
+items[36].hi = "मिन्हा ख़लक़्नाकुम व फ़ीहा नुईदुकुम व मिन्हा नुख़्रिजुक्मु तारतन उख़्रा";
+
+const ui = {
+  ur: { dir:'rtl', home:'🏠 ہوم پیج', title:'🤲 ۷ کلمات و ۳۰ مسنون دعائیں', turn:'🔄 باری کی ترتیب', auto:'🎧 مسلسل خودکار تلاوت (۱ تا ۳۷ آٹو پلے)', qFirst:'👳 پہلے آپ کی آواز چلے ➔ پھر بچہ دہرائے', kFirst:'🗣️ پہلے بچہ پڑھے ➔ پھر آپ کی آواز سنائے', speed:'⚡ آواز کی رفتار', rep:'🔁 تکرار (فی کلمہ / دعا)', wait:'⏳ بچے کے پڑھنے / دہرانے کا وقت', start:'▶ شروع کریں', stop:'⏹ روکیں', ready:'🟢 تیار — آپ کی اصل آواز (ak3343696-boop) جڑ چکی ہے', play:'▶ سنیں / مشق' },
+  hi: { dir:'ltr', home:'🏠 होम पेज', title:'🤲 ७ कलिमात व ३० मसनून दुआएं', turn:'🔄 बारी की तरतीब', auto:'🎧 मुसलसल ख़ुदकार तिलावत (१ ता ३७ ऑटो प्ले)', qFirst:'👳 पहले आपकी आवाज़ चले ➔ फिर बच्चा दोहराए', kFirst:'🗣️ पहले बच्चा पढ़े ➔ फिर आपकी आवाज़ सुनाए', speed:'⚡ आवाज़ की रफ़्तार', rep:'🔁 तकरार (फ़ी कलिमा / दुआ)', wait:'⏳ बच्चे के पढ़ने / दोहराने का वक़्त', start:'▶ शुरू करें', stop:'⏹ रोकें', ready:'🟢 तैयार — आपकी असल आवाज़ (ak3343696-boop) जुड़ चुकी है', play:'▶ सुनें / मश्क़' },
+  en: { dir:'ltr', home:'🏠 Home Page', title:'🤲 7 Kalimat wa 30 Masnoon Duain', turn:'🔄 Bari ki Tartib', auto:'🎧 Musalsal Khudkar Tilawat (1 ta 37 Auto Play)', qFirst:'👳 Pehle Aapki Awaz Chale ➔ Phir Bachcha Dohraye', kFirst:'🗣️ Pehle Bachcha Padhe ➔ Phir Aapki Awaz Sunaye', speed:'⚡ Awaz ki Raftar', rep:'🔁 Takrar (Fi Kalima / Dua)', wait:'⏳ Bachche ke Padhne / Dohrane ka Waqt', start:'▶ Shuru Karein', stop:'⏹ Rokein', ready:'🟢 Taiyar — Aapki asal awaz (ak3343696-boop) jud chuki hai', play:'▶ Sunein / Mashq' }
+};
+
+let curLang = localStorage.getItem('shahi_lang') || 'ur';
+let isRunning = false, timer = null;
+const player = document.getElementById('player');
+
+function setLang(l) {
+  curLang = l; localStorage.setItem('shahi_lang', l);
+  const t = ui[l] || ui.ur;
+  document.documentElement.dir = t.dir;
+  document.body.className = t.dir === 'ltr' ? 'ltr' : '';
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + l).classList.add('active');
+  document.getElementById('homeBtn').innerText = t.home;
+  document.getElementById('pageTitle').innerText = t.title;
+  document.getElementById('lblTurn').innerText = t.turn;
+  document.getElementById('optAuto').innerText = t.auto;
+  document.getElementById('optQariFirst').innerText = t.qFirst;
+  document.getElementById('optKidFirst').innerText = t.kFirst;
+  document.getElementById('lblSpeed').innerText = t.speed;
+  document.getElementById('lblRepeat').innerText = t.rep;
+  document.getElementById('lblWait').innerText = t.wait;
+  document.getElementById('btnStart').innerText = t.start;
+  document.getElementById('btnStop').innerText = t.stop;
+  document.getElementById('statusBox').innerText = t.ready;
+  render();
+}
+
+function render() {
+  const box = document.getElementById('listBox');
+  box.innerHTML = '';
+  const t = ui[curLang] || ui.ur;
+  items.forEach((h, idx) => {
+    const div = document.createElement('div');
+    div.className = 'item-card'; div.id = 'it-' + idx;
+    const title = curLang === 'hi' ? h.title_hi : (curLang === 'en' ? h.title_en : h.title_ur);
+    const phon = curLang === 'hi' ? `<div class="phon">${h.hi}</div>` : (curLang === 'en' ? `<div class="phon">${h.en}</div>` : '');
+    const tr = curLang === 'hi' ? h.tr_hi : (curLang === 'en' ? h.tr_en : h.ur);
+    div.innerHTML = `<div class="item-title">${title}</div><div class="ar">${h.ar}</div>${phon}<div class="tr">${tr}</div>
+      <button class="mini-btn" onclick="startLoop(${idx})">${t.play}</button>`;
+    box.appendChild(div);
+  });
+}
+
+function stopAll() {
+  isRunning = false; clearTimeout(timer);
+  player.pause(); player.currentTime = 0;
+  document.querySelectorAll('.item-card').forEach(c => c.classList.remove('active'));
+}
+
+function startLoop(startIdx) {
+  stopAll(); isRunning = true;
+  let idx = startIdx;
+  const maxRep = parseInt(document.getElementById('repeatSelect').value);
+  const waitSec = parseInt(document.getElementById('waitSelect').value);
+  const turnOrder = document.getElementById('turnSelect').value;
+
+  function runItem() {
+    if (!isRunning || idx >= items.length) { stopAll(); return; }
+    document.querySelectorAll('.item-card').forEach(c => c.classList.remove('active'));
+    const el = document.getElementById('it-' + idx);
+    if (el) { el.classList.add('active'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    let rep = 0;
+
+    function cycle() {
+      if (!isRunning) return;
+      if (rep >= maxRep) { idx++; runItem(); return; }
+      rep++;
+      const url = AUDIO_BASE + items[idx].id + ".mp3";
+      const spd = parseFloat(document.getElementById('speedSelect').value) || 1.0;
+      const lbl = curLang === 'hi' ? items[idx].title_hi : (curLang === 'en' ? items[idx].title_en : items[idx].title_ur);
+      if (turnOrder === 'kidFirst') {
+        document.getElementById('statusBox').innerText = `🗣️ پہلے بچہ پڑھے: ${lbl} (${waitSec} سیکنڈ)...`;
+        timer = setTimeout(() => {
+          if (!isRunning) return;
+          document.getElementById('statusBox').innerText = `👳 اب آپ کی آواز چل رہی ہے: ${lbl}...`;
+          player.src = url; player.playbackRate = spd; player.play();
+          player.onended = () => { timer = setTimeout(cycle, 1000); };
+        }, waitSec * 1000);
+      } else if (turnOrder === 'qariFirst') {
+        document.getElementById('statusBox').innerText = `👳 آپ کی آواز چل رہی ہے: ${lbl} (${rep}/${maxRep})`;
+        player.src = url; player.playbackRate = spd; player.play();
+        player.onended = () => {
+          if (!isRunning) return;
+          document.getElementById('statusBox').innerText = `🗣️ اب بچہ دہرائے (${waitSec} سیکنڈ)...`;
+          timer = setTimeout(cycle, waitSec * 1000);
+        };
+      } else {
+        document.getElementById('statusBox').innerText = `🎧 آٹو پلے: ${lbl}`;
+        player.src = url; player.playbackRate = spd; player.play();
+        player.onended = () => { idx++; runItem(); };
+      }
+    }
+    cycle();
+  }
+  runItem();
+}
+
+setLang(curLang);
+</script>
+</body>
+</html>

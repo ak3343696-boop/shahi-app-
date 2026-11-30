@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061c14">
+<title>شاہی محمد لائف ٹائم کیلنڈر (3D HD)</title>
+<style>
+  :root {
+    --bg: #061c14;
+    --card: #0d3023;
+    --card2: #123f2e;
+    --gold: #e5b84b;
+    --text: #f3f7f4;
+    --muted: #b0cec2;
+    --accent: #10b981;
+  }
+  body.theme-blue { --bg: #07192c; --card: #0e2a47; --card2: #143a61; --gold: #f5c451; --accent: #38bdf8; }
+  body.theme-gold { --bg: #1e1607; --card: #2f230c; --card2: #423112; --gold: #ffd166; --accent: #f59e0b; }
+  body.theme-purple { --bg: #190c26; --card: #28143d; --card2: #381d54; --gold: #f4c44e; --accent: #c084fc; }
+  body.theme-dark { --bg: #0c0d10; --card: #181a20; --card2: #23262f; --gold: #e5b84b; --accent: #10b981; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 12px;
+    line-height: 1.7;
+  }
+  .top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid rgba(229,184,75,0.45);
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .btn {
+    background: var(--gold);
+    color: #051810;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-sub {
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid rgba(229,184,75,0.4);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.84rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .lang-bar {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid rgba(229,184,75,0.4);
+    border-radius: 12px;
+    padding: 6px;
+    margin-bottom: 12px;
+  }
+  .lang-btn {
+    flex: 1;
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid rgba(229,184,75,0.3);
+    border-radius: 8px;
+    padding: 7px 6px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .lang-btn.active { background: var(--gold); color: #061c14; }
+  .box {
+    background: var(--card);
+    border: 1px solid rgba(229,184,75,0.4);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+  }
+  .box h2 { color: var(--gold); font-size: 1.15rem; margin-bottom: 8px; text-align: center; }
+  .date-banner {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--card2);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .date-banner div span { display: block; color: var(--muted); font-size: 0.8rem; }
+  .date-banner div strong { color: var(--gold); font-size: 1rem; }
+  .cal-ctrl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+  }
+  .day-head {
+    background: var(--gold);
+    color: #061c14;
+    font-weight: bold;
+    font-size: 0.78rem;
+    padding: 6px 2px;
+    border-radius: 8px;
+  }
+  .day-cell {
+    background: var(--card2);
+    border: 1px solid rgba(229,184,75,0.25);
+    border-radius: 10px;
+    padding: 6px 2px;
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .day-cell.today {
+    border: 2px solid var(--gold);
+    background: rgba(229,184,75,0.22);
+  }
+  .day-cell.fri { border-color: #10b981; }
+  .g-num { font-size: 0.98rem; font-weight: bold; color: var(--text); }
+  .h-num { font-size: 0.72rem; color: var(--gold); }
+  .prayer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .p-card {
+    background: var(--card2);
+    border: 1px solid rgba(229,184,75,0.3);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .p-name { color: var(--gold); font-weight: bold; font-size: 0.95rem; }
+  .p-time { color: var(--text); font-weight: bold; font-size: 0.95rem; direction: ltr; }
+  .tasbih-box { text-align: center; }
+  .tasbih-count {
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: var(--gold);
+    background: var(--card2);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 10px 24px;
+    display: inline-block;
+    margin: 8px 0;
+  }
+  .qibla-box { text-align: center; }
+  .compass {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    margin: 8px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card2);
+    position: relative;
+  }
+  .needle {
+    font-size: 2rem;
+    transition: transform 0.3s;
+  }
+  .edit-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .edit-row input {
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--gold);
+    background: var(--bg);
+    color: var(--text);
+    width: 130px;
+    direction: ltr;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <button class="btn" id="homeBtn" onclick="location.href='index.html'">🏠 ہوم پیج</button>
+  <button class="btn-sub" id="quranBtn" onclick="location.href='quran.html'">📖 قرآن و مشق</button>
+  <button class="btn-sub" id="hadithBtn" onclick="location.href='hadith.html'">📜 چہل حدیث</button>
+  <button class="btn-sub" id="kalimaBtn" onclick="location.href='kalima.html'">🤲 ۷ کلمات</button>
+</div>
+
+<div class="lang-bar">
+  <button class="lang-btn" id="btn-ur" onclick="setLang('ur')">اردو</button>
+  <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिन्दी (اردو الفاظ)</button>
+  <button class="lang-btn" id="btn-en" onclick="setLang('en')">English (Roman)</button>
+</div>
+
+<div class="box">
+  <h2 id="mainTitle">🕌 شاہی محمد لائف ٹائم کیلنڈر (3D HD)</h2>
+  <p style="text-align:center; color:var(--muted); font-size:0.85rem; margin-bottom:8px;" id="locText">📍 کٹھورا بازار، تعلقہ بھوکردن، ضلع جالنہ، مہاراشٹر</p>
+  <div class="date-banner">
+    <div><span id="hLbl">ہجری تاریخ</span><strong id="hijriToday">--</strong></div>
+    <div><span id="gLbl">عیسوی تاریخ</span><strong id="gregToday">--</strong></div>
+  </div>
+  <div style="text-align:center; margin-top:6px;">
+    <button class="btn-sub" onclick="adjHijri(-1)" id="hMinus">ہجری -1 دن</button>
+    <button class="btn-sub" onclick="adjHijri(0)" id="hZero">0 دن</button>
+    <button class="btn-sub" onclick="adjHijri(1)" id="hPlus">ہجری +1 دن</button>
+  </div>
+</div>
+
+<div class="box">
+  <h2 id="calTitle">📅 ماہانہ 3D HD کیلنڈر</h2>
+  <div class="cal-ctrl">
+    <button class="btn-sub" id="prevM" onclick="changeMonth(-1)">◀ پچھلا مہینہ</button>
+    <strong id="monthLabel" style="color:var(--gold); font-size:1rem;">--</strong>
+    <button class="btn-sub" id="nextM" onclick="changeMonth(1)">اگلا مہینہ ▶</button>
+  </div>
+  <div style="text-align:center; margin-bottom:8px;">
+    <button class="btn" id="todayBtn" onclick="goToday()">📍 آج کی تاریخ</button>
+  </div>
+  <div class="cal-grid" id="calGrid"></div>
+</div>
+
+<div class="box">
+  <h2 id="prayTitle">🕌 اوقاتِ نماز (12 گھنٹے) — حنفی مسلک</h2>
+  <div style="text-align:center; margin-bottom:8px;">
+    <button class="btn-sub" id="editTimeBtn" onclick="toggleEdit()">✏ دستی وقت تبدیل کریں</button>
+  </div>
+  <div class="prayer-grid" id="prayerGrid"></div>
+  <div id="editBox" style="display:none; margin-top:12px; border-top:1px solid rgba(229,184,75,0.3); padding-top:10px;">
+    <div class="edit-row"><span id="eFajr">فجر:</span><input id="inFajr" value="05:18 AM"></div>
+    <div class="edit-row"><span id="eDhuhr">ظہر:</span><input id="inDhuhr" value="12:25 PM"></div>
+    <div class="edit-row"><span id="eAsr">عصر:</span><input id="inAsr" value="04:15 PM"></div>
+    <div class="edit-row"><span id="eMaghrib">مغرب:</span><input id="inMaghrib" value="06:02 PM"></div>
+    <div class="edit-row"><span id="eIsha">عشاء:</span><input id="inIsha" value="07:20 PM"></div>
+    <button class="btn" style="width:100%;" id="saveTimeBtn" onclick="saveTimes()">💾 تبدیل شدہ اوقات محفوظ کریں</button>
+  </div>
+</div>
+
+<div class="box qibla-box">
+  <h2 id="qiblaTitle">🧭 سمتِ قبلہ: 282° (مغرب شمال مغرب)</h2>
+  <div class="compass">
+    <div class="needle" id="needle" style="transform: rotate(282deg);">🕋</div>
+  </div>
+  <button class="btn-sub" id="compassBtn" onclick="startCompass()">📡 لائیو سینسر آن کریں</button>
+</div>
+
+<div class="box tasbih-box">
+  <h2 id="tasbihTitle">📿 ڈیجیٹل تسبیح</h2>
+  <div class="tasbih-count" id="tCount">0</div><br>
+  <button class="btn" id="tAddBtn" onclick="addTasbih()">➕ تسبیح پڑھیں</button>
+  <button class="btn-sub" id="tResetBtn" onclick="resetTasbih()">🔄 صفر کریں</button>
+</div>
+
+<script>
+const L = {
+  ur: {
+    dir: 'rtl',
+    homeBtn: '🏠 ہوم پیج', quranBtn: '📖 قرآن و مشق', hadithBtn: '📜 چہل حدیث', kalimaBtn: '🤲 ۷ کلمات',
+    mainTitle: '🕌 شاہی محمد لائف ٹائم کیلنڈر (3D HD)',
+    locText: '📍 کٹھورا بازار، تعلقہ بھوکردن، ضلع جالنہ، مہاراشٹر',
+    hLbl: 'ہجری تاریخ', gLbl: 'عیسوی تاریخ',
+    hMinus: 'ہجری -1 دن', hZero: '0 دن', hPlus: 'ہجری +1 دن',
+    calTitle: '📅 ماہانہ 3D HD کیلنڈر',
+    prevM: '◀ پچھلا مہینہ', nextM: 'اگلا مہینہ ▶', todayBtn: '📍 آج کی تاریخ',
+    days: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
+    months: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
+    prayTitle: '🕌 اوقاتِ نماز (12 گھنٹے) — حنفی مسلک',
+    editTimeBtn: '✏ دستی وقت تبدیل کریں',
+    saveTimeBtn: '💾 تبدیل شدہ اوقات محفوظ کریں',
+    prayers: ['فجر', 'ظہر', 'عصر', 'مغرب', 'عشاء'],
+    qiblaTitle: '🧭 سمتِ قبلہ: 282° (مغرب شمال مغرب)',
+    compassBtn: '📡 لائیو سینسر آن کریں',
+    tasbihTitle: '📿 ڈیجیٹل تسبیح',
+    tAddBtn: '➕ تسبیح پڑھیں', tResetBtn: '🔄 صفر کریں'
+  },
+  hi: {
+    dir: 'ltr',
+    homeBtn: '🏠 होम पेज', quranBtn: '📖 क़ुरआन व मश्क़', hadithBtn: '📜 चहल हदीस', kalimaBtn: '🤲 ७ कलिमात',
+    mainTitle: '🕌 शाही मुहम्मद लाइफ टाइम कैलेंडर (3D HD)',
+    locText: '📍 कठोरा बाज़ार, तालुका भोकरदन, ज़िला जालना, महाराष्ट्र',
+    hLbl: 'हिजरी तारीख़', gLbl: 'ईसवी तारीख़',
+    hMinus: 'हिजरी -1 दिन', hZero: '0 दिन', hPlus: 'हिजरी +1 दिन',
+    calTitle: '📅 माहाना 3D HD कैलेंडर',
+    prevM: '◀ पिछला महीना', nextM: 'अगला महीना ▶', todayBtn: '📍 आज की तारीख़',
+    days: ['इतवार', 'पीर', 'मंगल', 'बुध', 'जुमेरात', 'जुमा', 'हफ़्ता'],
+    months: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
+    prayTitle: '🕌 औक़ात-ए-नमाज़ (12 घंटे) — हनफ़ी मसलक',
+    editTimeBtn: '✏ दस्ती वक़्त तब्दील करें',
+    saveTimeBtn: '💾 तब्दील शुदा औक़ात महफ़ूज़ करें',
+    prayers: ['फ़ज्र', 'ज़ुहर', 'अस्र', 'मग़रिब', 'इशा'],
+    qiblaTitle: '🧭 सम्त-ए-क़िबला: 282° (मग़रिब शुमाल मग़रिब)',
+    compassBtn: '📡 लाइव सेंसर ऑन करें',
+    tasbihTitle: '📿 डिजिटल तस्बीह',
+    tAddBtn: '➕ तस्बीह पढ़ें', tResetBtn: '🔄 सिफ़र करें'
+  },
+  en: {
+    dir: 'ltr',
+    homeBtn: '🏠 Home Page', quranBtn: '📖 Quran wa Mashq', hadithBtn: '📜 Chahal Hadith', kalimaBtn: '🤲 7 Kalimat',
+    mainTitle: '🕌 Shahi Muhammad Lifetime Calendar (3D HD)',
+    locText: '📍 Kathora Bazar, Tq. Bhokardan, Dist. Jalna, Maharashtra',
+    hLbl: 'Hijri Tarikh', gLbl: 'Eiswi Tarikh',
+    hMinus: 'Hijri -1 Din', hZero: '0 Din', hPlus: 'Hijri +1 Din',
+    calTitle: '📅 Mahana 3D HD Calendar',
+    prevM: '◀ Pichla Mahina', nextM: 'Agla Mahina ▶', todayBtn: '📍 Aaj Ki Tarikh',
+    days: ['Itwar', 'Peer', 'Mangal', 'Budh', 'Jumerat', 'Juma', 'Hafta'],
+    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    prayTitle: '🕌 Auqat-e-Namaz (12 Ghante) — Hanafi Maslak',
+    editTimeBtn: '✏ Dasti Waqt Tabdeel Karein',
+    saveTimeBtn: '💾 Tabdeel Shuda Auqat Mahfooz Karein',
+    prayers: ['Fajr', 'Zuhr', 'Asr', 'Maghrib', 'Isha'],
+    qiblaTitle: '🧭 Samt-e-Qibla: 282° (Maghrib Shumal Maghrib)',
+    compassBtn: '📡 Live Sensor On Karein',
+    tasbihTitle: '📿 Digital Tasbih',
+    tAddBtn: '➕ Tasbih Padhein', tResetBtn: '🔄 Sifar Karein'
+  }
+};
+
+let viewDate = new Date();
+let hijriOffset = parseInt(localStorage.getItem('shahi_hijri_off') || '0', 10);
+let tasbih = parseInt(localStorage.getItem('shahi_tasbih') || '0', 10);
+
+function getHijriParts(dateObj) {
+  const d = new Date(dateObj.getTime() + hijriOffset * 86400000);
+  try {
+    const fmt = new Intl.DateTimeFormat('en-TN-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
+    return fmt.format(d);
+  } catch (e) {
+    return d.toDateString();
+  }
+}
+
+function getHijriDayNum(dateObj) {
+  const d = new Date(dateObj.getTime() + hijriOffset * 86400000);
+  try {
+    const fmt = new Intl.DateTimeFormat('en-TN-u-ca-islamic-umalqura', { day: 'numeric' });
+    return fmt.format(d);
+  } catch (e) {
+    return '';
+  }
+}
+
+function setLang(lang) {
+  localStorage.setItem('shahi_lang', lang);
+  const d = L[lang] || L.ur;
+  document.documentElement.dir = d.dir;
+  document.documentElement.lang = lang;
+
+  ['ur', 'hi', 'en'].forEach(k => {
+    document.getElementById('btn-' + k).classList.toggle('active', k === lang);
+  });
+
+  document.getElementById('homeBtn').textContent = d.homeBtn;
+  document.getElementById('quranBtn').textContent = d.quranBtn;
+  document.getElementById('hadithBtn').textContent = d.hadithBtn;
+  document.getElementById('kalimaBtn').textContent = d.kalimaBtn;
+  document.getElementById('mainTitle').textContent = d.mainTitle;
+  document.getElementById('locText').textContent = d.locText;
+  document.getElementById('hLbl').textContent = d.hLbl;
+  document.getElementById('gLbl').textContent = d.gLbl;
+  document.getElementById('hMinus').textContent = d.hMinus;
+  document.getElementById('hZero').textContent = d.hZero;
+  document.getElementById('hPlus').textContent = d.hPlus;
+  document.getElementById('calTitle').textContent = d.calTitle;
+  document.getElementById('prevM').textContent = d.prevM;
+  document.getElementById('nextM').textContent = d.nextM;
+  document.getElementById('todayBtn').textContent = d.todayBtn;
+  document.getElementById('prayTitle').textContent = d.prayTitle;
+  document.getElementById('editTimeBtn').textContent = d.editTimeBtn;
+  document.getElementById('saveTimeBtn').textContent = d.saveTimeBtn;
+  document.getElementById('qiblaTitle').textContent = d.qiblaTitle;
+  document.getElementById('compassBtn').textContent = d.compassBtn;
+  document.getElementById('tasbihTitle').textContent = d.tasbihTitle;
+  document.getElementById('tAddBtn').textContent = d.tAddBtn;
+  document.getElementById('tResetBtn').textContent = d.tResetBtn;
+
+  renderToday();
+  renderCalendar();
+  renderPrayers();
+}
+
+function renderToday() {
+  const now = new Date();
+  const lang = localStorage.getItem('shahi_lang') || 'ur';
+  const d = L[lang];
+  document.getElementById('gregToday').textContent = `${now.getDate()} ${d.months[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('hijriToday').textContent = getHijriParts(now);
+}
+
+function adjHijri(val) {
+  hijriOffset = val === 0 ? 0 : hijriOffset + val;
+  localStorage.setItem('shahi_hijri_off', hijriOffset);
+  renderToday();
+  renderCalendar();
+}
+
+function changeMonth(delta) {
+  viewDate.setMonth(viewDate.getMonth() + delta);
+  renderCalendar();
+}
+
+function goToday() {
+  viewDate = new Date();
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const lang = localStorage.getItem('shahi_lang') || 'ur';
+  const d = L[lang];
+  const y = viewDate.getFullYear();
+  const m = viewDate.getMonth();
+  document.getElementById('monthLabel').textContent = `${d.months[m]} ${y}`;
+
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  d.days.forEach(day => {
+    const el = document.createElement('div');
+    el.className = 'day-head';
+    el.textContent = day;
+    grid.appendChild(el);
+  });
+
+  const firstDay = new Date(y, m, 1).getDay();
+  const totalDays = new Date(y, m + 1, 0).getDate();
+  const today = new Date();
+
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement('div');
+    grid.appendChild(empty);
+  }
+
+  for (let day = 1; day <= totalDays; day++) {
+    const cellDate = new Date(y, m, day);
+    const cell = document.createElement('div');
+    const isToday = day === today.getDate() && m === today.getMonth() && y === today.getFullYear();
+    const isFri = cellDate.getDay() === 5;
+    cell.className = 'day-cell' + (isToday ? ' today' : '') + (isFri ? ' fri' : '');
+    cell.innerHTML = `<span class="g-num">${day}</span><span class="h-num">${getHijriDayNum(cellDate)}</span>`;
+    grid.appendChild(cell);
+  }
+}
+
+function renderPrayers() {
+  const lang = localStorage.getItem('shahi_lang') || 'ur';
+  const names = L[lang].prayers;
+  const saved = JSON.parse(localStorage.getItem('shahi_prayers') || 'null') || ['05:18 AM', '12:25 PM', '04:15 PM', '06:02 PM', '07:20 PM'];
+  const grid = document.getElementById('prayerGrid');
+  grid.innerHTML = '';
+  names.forEach((n, idx) => {
+    const div = document.createElement('div');
+    div.className = 'p-card';
+    div.innerHTML = `<span class="p-name">${n}</span><span class="p-time">${saved[idx]}</span>`;
+    grid.appendChild(div);
+  });
+  document.getElementById('inFajr').value = saved[0];
+  document.getElementById('inDhuhr').value = saved[1];
+  document.getElementById('inAsr').value = saved[2];
+  document.getElementById('inMaghrib').value = saved[3];
+  document.getElementById('inIsha').value = saved[4];
+}
+
+function toggleEdit() {
+  const b = document.getElementById('editBox');
+  b.style.display = b.style.display === 'none' ? 'block' : 'none';
+}
+
+function saveTimes() {
+  const arr = [
+    document.getElementById('inFajr').value,
+    document.getElementById('inDhuhr').value,
+    document.getElementById('inAsr').value,
+    document.getElementById('inMaghrib').value,
+    document.getElementById('inIsha').value
+  ];
+  localStorage.setItem('shahi_prayers', JSON.stringify(arr));
+  renderPrayers();
+  document.getElementById('editBox').style.display = 'none';
+}
+
+function addTasbih() {
+  tasbih++;
+  localStorage.setItem('shahi_tasbih', tasbih);
+  document.getElementById('tCount').textContent = tasbih;
+}
+
+function resetTasbih() {
+  tasbih = 0;
+  localStorage.setItem('shahi_tasbih', 0);
+  document.getElementById('tCount').textContent = 0;
+}
+
+function startCompass() {
+  if (window.DeviceOrientationEvent) {
+    window.addEventListener('deviceorientation', e => {
+      if (e.alpha !== null) {
+        const deg = Math.round(282 - e.alpha);
+        document.getElementById('needle').style.transform = `rotate(${deg}deg)`;
+      }
+    });
+  }
+}
+
+(function init() {
+  const savedTheme = localStorage.getItem('shahi_theme') || '';
+  if (savedTheme) document.body.className = savedTheme;
+  document.getElementById('tCount').textContent = tasbih;
+  const savedLang = localStorage.getItem('shahi_lang') || 'ur';
+  setLang(savedLang);
+})();
+</script>
+</body>
+</html>

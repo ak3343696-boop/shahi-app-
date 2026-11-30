@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061c14">
+<title>شاہی محمد لائف ٹائم کیلنڈر</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  :root {
+    --bg: #061c14;
+    --card: #0d3023;
+    --card2: #123f2e;
+    --gold: #e5b84b;
+    --text: #f3f7f4;
+    --muted: #b0cec2;
+    --accent: #10b981;
+  }
+  body.theme-blue { --bg: #07192c; --card: #0e2a47; --card2: #143a61; --gold: #f5c451; --accent: #38bdf8; }
+  body.theme-gold { --bg: #1e1607; --card: #2f230c; --card2: #423112; --gold: #ffd166; --accent: #f59e0b; }
+  body.theme-purple { --bg: #190c26; --card: #28143d; --card2: #381d54; --gold: #f4c44e; --accent: #c084fc; }
+  body.theme-dark { --bg: #0c0d10; --card: #181a20; --card2: #23262f; --gold: #e5b84b; --accent: #10b981; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 14px;
+    line-height: 1.85;
+    min-height: 100vh;
+  }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid rgba(229,184,75,0.45);
+    border-radius: 16px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+  .loc-text { color: var(--gold); font-size: 0.9rem; font-weight: bold; }
+  .lang-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: var(--card);
+    border: 1px solid rgba(229,184,75,0.4);
+    border-radius: 14px;
+    padding: 8px;
+    margin-bottom: 14px;
+  }
+  .lang-btn {
+    flex: 1;
+    min-width: 90px;
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid rgba(229,184,75,0.3);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.92rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .lang-btn.active {
+    background: var(--gold);
+    color: #061c14;
+    border-color: var(--gold);
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: #051810;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .hero {
+    text-align: center;
+    background: linear-gradient(145deg, var(--card), var(--card2));
+    border: 1.5px solid var(--gold);
+    border-radius: 20px;
+    padding: 20px 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  }
+  .hero h1 { color: var(--gold); font-size: 1.45rem; margin-bottom: 6px; }
+  .hero p { color: var(--muted); font-size: 0.92rem; }
+  .nav-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid rgba(229,184,75,0.4);
+    border-radius: 18px;
+    padding: 15px;
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transition: transform 0.15s;
+  }
+  .nav-card:active { transform: scale(0.98); }
+  .card-info { display: flex; align-items: center; gap: 12px; }
+  .icon-box {
+    font-size: 1.75rem;
+    background: rgba(229,184,75,0.14);
+    border: 1px solid rgba(229,184,75,0.35);
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+  }
+  .card-title { color: var(--gold); font-size: 1.1rem; font-weight: bold; margin-bottom: 2px; }
+  .card-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+  .arrow { color: var(--accent); font-size: 1.3rem; font-weight: bold; padding: 0 4px; }
+
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.78);
+    z-index: 999;
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .modal-box {
+    background: var(--card);
+    border: 1.5px solid var(--gold);
+    border-radius: 18px;
+    max-width: 480px;
+    margin: 20px auto;
+    padding: 18px;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-head h3 { color: var(--gold); font-size: 1.15rem; }
+  .close-btn { background: #ef4444; color: #fff; border: none; border-radius: 8px; padding: 4px 10px; font-weight: bold; cursor: pointer; }
+  .sec-label { color: var(--gold); font-size: 0.92rem; margin: 12px 0 6px; font-weight: bold; display: block; }
+  .chip-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid rgba(229,184,75,0.35);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .age-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .age-row input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--gold);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .age-res { margin-top: 8px; color: var(--accent); font-weight: bold; font-size: 0.92rem; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span class="loc-text" id="locLabel">📍 کٹھورا بازار، بھوکردن، جالنہ، مہاراشٹر</span>
+  <button class="btn-gold" id="settingsBtn" onclick="openSettings()">⚙ سیٹنگز</button>
+</div>
+
+<div class="lang-bar">
+  <button class="lang-btn" id="btn-ur" onclick="setLang('ur')">اردو</button>
+  <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिन्दी (اردو الفاظ)</button>
+  <button class="lang-btn" id="btn-en" onclick="setLang('en')">English (Roman)</button>
+</div>
+
+<div class="hero">
+  <h1 id="heroTitle">شاہی محمد لائف ٹائم کیلنڈر</h1>
+  <p id="heroSub">مکمل اسلامی کیلنڈر، قرآن، چہل حدیث و مسنون دعائیں</p>
+</div>
+
+<a href="calendar.html" class="nav-card">
+  <div class="card-info">
+    <div class="icon-box">📅</div>
+    <div>
+      <div class="card-title" id="c1Title">ماہانہ 3D HD لائف ٹائم کیلنڈر</div>
+      <div class="card-desc" id="c1Desc">ہجری و عیسوی کیلنڈر، اہم اسلامی ایام اور اوقاتِ نماز</div>
+    </div>
+  </div>
+  <div class="arrow" id="arr1">❮</div>
+</a>
+
+<a href="quran.html" class="nav-card">
+  <div class="card-info">
+    <div class="icon-box">📖</div>
+    <div>
+      <div class="card-title" id="c2Title">شاہی قرآن MP3 و اسمارٹ مشق</div>
+      <div class="card-desc" id="c2Desc">مکمل تلاوت، توڑ توڑ کر مشق اور مائیکرو چیکر</div>
+    </div>
+  </div>
+  <div class="arrow" id="arr2">❮</div>
+</a>
+
+<a href="hadith.html" class="nav-card">
+  <div class="card-info">
+    <div class="icon-box">📜</div>
+    <div>
+      <div class="card-title" id="c3Title">چہل حدیث (۴۰ احادیثِ نبوی ﷺ)</div>
+      <div class="card-desc" id="c3Desc">عربی متن، ترجمہ، آواز اور ٹرن بائی ٹرن اسمارٹ مشق</div>
+    </div>
+  </div>
+  <div class="arrow" id="arr3">❮</div>
+</a>
+
+<a href="kalima.html" class="nav-card">
+  <div class="card-info">
+    <div class="icon-box">🤲</div>
+    <div>
+      <div class="card-title" id="c4Title">۷ کلمات و ۳۰ مسنون دعائیں</div>
+      <div class="card-desc" id="c4Desc">پانچ کلمے، ایمانِ مجمل و مفصل اور روزمرہ کی ۳۰ مسنون دعائیں</div>
+    </div>
+  </div>
+  <div class="arrow" id="arr4">❮</div>
+</a>
+
+<div class="modal" id="settingsModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="mTitle">⚙ سیٹنگز اور ٹولز</h3>
+      <button class="close-btn" onclick="closeSettings()">✕</button>
+    </div>
+
+    <span class="sec-label" id="mLangLbl">🌐 مرکزی زبان منتخب کریں:</span>
+    <div class="chip-grid">
+      <button class="chip" onclick="setLang('ur')">اردو (Urdu)</button>
+      <button class="chip" onclick="setLang('hi')">हिन्दी (اردو الفاظ)</button>
+      <button class="chip" onclick="setLang('en')">English (Roman Urdu)</button>
+    </div>
+
+    <span class="sec-label" id="mThemeLbl">🎨 رنگین تھیم منتخب کریں:</span>
+    <div class="chip-grid">
+      <button class="chip" onclick="setTheme('')">🌿 سبز (Emerald)</button>
+      <button class="chip" onclick="setTheme('theme-blue')">🌊 نیلا (Blue)</button>
+      <button class="chip" onclick="setTheme('theme-gold')">✨ سنہری (Golden)</button>
+      <button class="chip" onclick="setTheme('theme-purple')">🍇 جامنی (Purple)</button>
+      <button class="chip" onclick="setTheme('theme-dark')">🌙 ڈارک (Dark)</button>
+    </div>
+
+    <span class="sec-label" id="mCityLbl">📍 شہر منتخب کریں:</span>
+    <div class="chip-grid">
+      <button class="chip" onclick="setCity('kathora')">کٹھورا بازار، بھوکردن</button>
+      <button class="chip" onclick="setCity('aurangabad')">اورنگ آباد، مہاراشٹر</button>
+      <button class="chip" onclick="setCity('jalna')">جالنہ، مہاراشٹر</button>
+      <button class="chip" onclick="setCity('mumbai')">ممبئی، مہاراشٹر</button>
+      <button class="chip" onclick="setCity('delhi')">نئی دہلی، بھارت</button>
+      <button class="chip" onclick="setCity('makkah')">مکہ مکرمہ</button>
+    </div>
+
+    <span class="sec-label" id="mAgeLbl">🎂 عمر کیلکولیٹر (Age Calculator):</span>
+    <div class="age-row">
+      <input type="date" id="dobInput">
+      <button class="btn-gold" id="calcAgeBtn" onclick="calcAge()">عمر معلوم کریں</button>
+    </div>
+    <div class="age-res" id="ageRes"></div>
+  </div>
+</div>
+
+<script>
+const T = {
+  ur: {
+    dir: 'rtl', arrow: '❮',
+    settingsBtn: '⚙ سیٹنگز',
+    heroTitle: 'شاہی محمد لائف ٹائم کیلنڈر',
+    heroSub: 'مکمل اسلامی کیلنڈر، قرآن، چہل حدیث و مسنون دعائیں',
+    c1Title: 'ماہانہ 3D HD لائف ٹائم کیلنڈر',
+    c1Desc: 'ہجری و عیسوی کیلنڈر، اہم اسلامی ایام اور اوقاتِ نماز',
+    c2Title: 'شاہی قرآن MP3 و اسمارٹ مشق',
+    c2Desc: 'مکمل تلاوت، توڑ توڑ کر مشق اور مائیکرو چیکر',
+    c3Title: 'چہل حدیث (۴۰ احادیثِ نبوی ﷺ)',
+    c3Desc: 'عربی متن، ترجمہ، آواز اور ٹرن بائی ٹرن اسمارٹ مشق',
+    c4Title: '۷ کلمات و ۳۰ مسنون دعائیں',
+    c4Desc: 'پانچ کلمے، ایمانِ مجمل و مفصل اور روزمرہ کی ۳۰ مسنون دعائیں',
+    mTitle: '⚙ سیٹنگز اور ٹولز',
+    mLangLbl: '🌐 مرکزی زبان منتخب کریں:',
+    mThemeLbl: '🎨 رنگین تھیم منتخب کریں:',
+    mCityLbl: '📍 شہر منتخب کریں:',
+    mAgeLbl: '🎂 عمر کیلکولیٹر (Age Calculator):',
+    calcAgeBtn: 'عمر معلوم کریں',
+    cities: {
+      kathora: '📍 کٹھورا بازار، بھوکردن، جالنہ، مہاراشٹر',
+      aurangabad: '📍 اورنگ آباد، مہاراشٹر',
+      jalna: '📍 جالنہ، مہاراشٹر',
+      mumbai: '📍 ممبئی، مہاراشٹر',
+      delhi: '📍 نئی دہلی، بھارت',
+      makkah: '📍 مکہ مکرمہ، سعودی عرب'
+    }
+  },
+  hi: {
+    dir: 'ltr', arrow: '❯',
+    settingsBtn: '⚙ सेटिंग्स',
+    heroTitle: 'शाही मुहम्मद लाइफ टाइम कैलेंडर',
+    heroSub: 'मुकम्मल इस्लामी कैलेंडर, क़ुरआन, चहल हदीस व मसनून दुआएं',
+    c1Title: 'माहाना 3D HD लाइफ टाइम कैलेंडर',
+    c1Desc: 'हिजरी व ईसवी कैलेंडर, अहम इस्लामी अय्याम और औक़ात-ए-नमाज़',
+    c2Title: 'शाही क़ुरआन MP3 व स्मार्ट मश्क़',
+    c2Desc: 'मुकम्मल तिलावत, तोड़ तोड़ कर मश्क़ और माइक्रो चेकर',
+    c3Title: 'चहल हदीस (४० अहादीस-ए-नबवी ﷺ)',
+    c3Desc: 'अरबी मतन, तर्जुमा, आवाज़ और टर्न बाई टर्न स्मार्ट मश्क़',
+    c4Title: '७ कलिमात व ३० मसनून दुआएं',
+    c4Desc: 'पांच कलमे, ईमान-ए-मुजमल व मुफ़स्सल और रोज़मर्रा की ३० मसनून दुआएं',
+    mTitle: '⚙ सेटिंग्स और टूल्स',
+    mLangLbl: '🌐 मरकज़ी ज़बान मुंतख़ब करें:',
+    mThemeLbl: '🎨 रंगीन थीम मुंतख़ब करें:',
+    mCityLbl: '📍 शहर मुंतख़ब करें:',
+    mAgeLbl: '🎂 उम्र कैलकुलेटर (Age Calculator):',
+    calcAgeBtn: 'उम्र मालूम करें',
+    cities: {
+      kathora: '📍 कठोरा बाज़ार, भोकरदन, जालना, महाराष्ट्र',
+      aurangabad: '📍 औरंगाबाद, महाराष्ट्र',
+      jalna: '📍 जालना, महाराष्ट्र',
+      mumbai: '📍 मुंबई, महाराष्ट्र',
+      delhi: '📍 नई दिल्ली, भारत',
+      makkah: '📍 मक्का मुकर्रमा, सऊदी अरब'
+    }
+  },
+  en: {
+    dir: 'ltr', arrow: '❯',
+    settingsBtn: '⚙ Settings',
+    heroTitle: 'Shahi Muhammad Lifetime Calendar',
+    heroSub: 'Mukammal Islami Calendar, Quran, Chahal Hadith wa Masnoon Duain',
+    c1Title: 'Mahana 3D HD Lifetime Calendar',
+    c1Desc: 'Hijri wa Eiswi Calendar, Aham Islami Ayyam aur Auqat-e-Namaz',
+    c2Title: 'Shahi Quran MP3 wa Smart Mashq',
+    c2Desc: 'Mukammal Tilawat, Tod Tod Kar Mashq aur Micro Checker',
+    c3Title: 'Chahal Hadith (40 Ahadith-e-Nabawi ﷺ)',
+    c3Desc: 'Arabi Matan, Tarjuma, Awaz aur Turn by Turn Smart Mashq',
+    c4Title: '7 Kalimat wa 30 Masnoon Duain',
+    c4Desc: 'Panch Kalme, Iman-e-Mujmal wa Mufassal aur Rozmarra ki 30 Masnoon Duain',
+    mTitle: '⚙ Settings aur Tools',
+    mLangLbl: '🌐 Markazi Zaban Muntakhab Karein:',
+    mThemeLbl: '🎨 Rangeen Theme Muntakhab Karein:',
+    mCityLbl: '📍 Shahar Muntakhab Karein:',
+    mAgeLbl: '🎂 Umar Calculator (Age Calculator):',
+    calcAgeBtn: 'Umar Maloom Karein',
+    cities: {
+      kathora: '📍 Kathora Bazar, Bhokardan, Jalna, Maharashtra',
+      aurangabad: '📍 Aurangabad, Maharashtra',
+      jalna: '📍 Jalna, Maharashtra',
+      mumbai: '📍 Mumbai, Maharashtra',
+      delhi: '📍 New Delhi, Bharat',
+      makkah: '📍 Makkah Mukarramah, Saudi Arabia'
+    }
+  }
+};
+
+function setLang(lang) {
+  localStorage.setItem('shahi_lang', lang);
+  const d = T[lang] || T.ur;
+  document.documentElement.dir = d.dir;
+  document.documentElement.lang = lang;
+
+  ['ur', 'hi', 'en'].forEach(k => {
+    document.getElementById('btn-' + k).classList.toggle('active', k === lang);
+  });
+
+  document.getElementById('settingsBtn').textContent = d.settingsBtn;
+  document.getElementById('heroTitle').textContent = d.heroTitle;
+  document.getElementById('heroSub').textContent = d.heroSub;
+  document.getElementById('c1Title').textContent = d.c1Title;
+  document.getElementById('c1Desc').textContent = d.c1Desc;
+  document.getElementById('c2Title').textContent = d.c2Title;
+  document.getElementById('c2Desc').textContent = d.c2Desc;
+  document.getElementById('c3Title').textContent = d.c3Title;
+  document.getElementById('c3Desc').textContent = d.c3Desc;
+  document.getElementById('c4Title').textContent = d.c4Title;
+  document.getElementById('c4Desc').textContent = d.c4Desc;
+  document.getElementById('mTitle').textContent = d.mTitle;
+  document.getElementById('mLangLbl').textContent = d.mLangLbl;
+  document.getElementById('mThemeLbl').textContent = d.mThemeLbl;
+  document.getElementById('mCityLbl').textContent = d.mCityLbl;
+  document.getElementById('mAgeLbl').textContent = d.mAgeLbl;
+  document.getElementById('calcAgeBtn').textContent = d.calcAgeBtn;
+
+  ['arr1', 'arr2', 'arr3', 'arr4'].forEach(id => {
+    document.getElementById(id).textContent = d.arrow;
+  });
+
+  const city = localStorage.getItem('shahi_city') || 'kathora';
+  document.getElementById('locLabel').textContent = d.cities[city] || d.cities.kathora;
+}
+
+function setTheme(cls) {
+  localStorage.setItem('shahi_theme', cls);
+  document.body.className = cls;
+}
+
+function setCity(city) {
+  localStorage.setItem('shahi_city', city);
+  const lang = localStorage.getItem('shahi_lang') || 'ur';
+  document.getElementById('locLabel').textContent = T[lang].cities[city];
+}
+
+function openSettings() { document.getElementById('settingsModal').style.display = 'block'; }
+function closeSettings() { document.getElementById('settingsModal').style.display = 'none'; }
+
+function calcAge() {
+  const val = document.getElementById('dobInput').value;
+  const lang = localStorage.getItem('shahi_lang') || 'ur';
+  if (!val) return;
+  const dob = new Date(val);
+  const now = new Date();
+  let y = now.getFullYear() - dob.getFullYear();
+  let m = now.getMonth() - dob.getMonth();
+  let d = now.getDate() - dob.getDate();
+  if (d < 0) { m--; d += 30; }
+  if (m < 0) { y--; m += 12; }
+  const out = lang === 'hi'
+    ? `आपकी उम्र: ${y} साल, ${m} महीने, ${d} दिन`
+    : lang === 'en'
+    ? `Aapki Umar: ${y} Saal, ${m} Mahine, ${d} Din`
+    : `آپ کی عمر: ${y} سال، ${m} مہینے، ${d} دن`;
+  document.getElementById('ageRes').textContent = out;
+}
+
+(function init() {
+  const savedTheme = localStorage.getItem('shahi_theme') || '';
+  if (savedTheme) document.body.className = savedTheme;
+  const savedLang = localStorage.getItem('shahi_lang') || 'ur';
+  setLang(savedLang);
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>

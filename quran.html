@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شاہی قرآن MP3 و اسمارٹ مشق</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  a[href*="netlify.com"], div[class*="netlify"], iframe[src*="netlify"] { display: none !important; }
+  :root { --bg: #061c14; --card: #0d3023; --gold: #e5b84b; --text: #f3f7f4; --muted: #a3c2b5; --accent: #10b981; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Nastaliq Urdu', 'Noto Sans Devanagari', sans-serif; background: var(--bg); color: var(--text); padding: 12px; line-height: 1.9; }
+  body.ltr { direction: ltr; text-align: left; }
+  .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; flex-wrap: wrap; }
+  .home-btn { background: var(--gold); color: #051810; border: none; border-radius: 10px; padding: 5px 12px; font-weight: bold; cursor: pointer; font-family: inherit; }
+  .lang-bar { display: flex; gap: 6px; }
+  .lang-btn { background: var(--card); color: var(--gold); border: 1px solid var(--gold); border-radius: 16px; padding: 3px 11px; font-family: inherit; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+  .lang-btn.active { background: var(--gold); color: #051810; }
+  .panel { background: var(--card); border: 1px solid rgba(229,184,75,0.45); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+  h1 { color: var(--gold); font-size: 1.3rem; text-align: center; margin-bottom: 6px; }
+  label { display: block; color: var(--gold); font-size: 0.88rem; margin-top: 8px; }
+  select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--gold); background: #051810; color: var(--text); font-family: inherit; margin-top: 4px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn { flex: 1; min-width: 110px; background: var(--accent); color: #04150e; border: none; border-radius: 10px; padding: 9px; font-weight: bold; cursor: pointer; font-family: inherit; }
+  .btn.gold { background: var(--gold); }
+  .btn.red { background: #ef4444; color: #fff; }
+  .status { margin-top: 10px; background: rgba(16,185,129,0.15); border: 1px solid var(--accent); border-radius: 10px; padding: 9px; font-size: 0.92rem; text-align: center; font-weight: bold; }
+  .ayah-card { background: var(--card); border: 1px solid rgba(229,184,75,0.3); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+  .ayah-card.active { border: 2px solid var(--gold); background: #123e2e; }
+  .ar { font-family: 'Amiri Quran', serif; font-size: 1.75rem; text-align: right; direction: rtl; color: #fff; line-height: 2.3; margin-bottom: 6px; }
+  .translit { color: #fde68a; font-size: 0.95rem; margin-bottom: 4px; }
+  .tr { color: var(--muted); font-size: 0.92rem; }
+  .ayah-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .mini-btn { background: rgba(229,184,75,0.2); color: var(--gold); border: 1px solid var(--gold); border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="top-nav">
+  <button class="home-btn" id="homeBtn" onclick="location.href='index.html'">🏠 ہوم پیج</button>
+  <div class="lang-bar">
+    <button class="lang-btn" id="btn-ur" onclick="setLang('ur')">اردو</button>
+    <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h1 id="pageTitle">📖 شاہی قرآن MP3 و اسمارٹ مشق</h1>
+  <label id="lblSurah">📚 سورت منتخب کریں (۱ تا ۱۱۴)</label>
+  <select id="surahSelect" onchange="loadSurah()"></select>
+
+  <label id="lblQari">👳 قاری منتخب کریں</label>
+  <select id="qariSelect">
+    <option value="Alafasy_128kbps">مشاري راشد العفاسي</option>
+    <option value="Abdul_Basit_Murattal_192kbps">عبدالباسط عبدالصمد</option>
+    <option value="Husary_128kbps">محمود خليل الحصري</option>
+    <option value="Minshawy_Murattal_128kbps">محمد صديق المنشاوي</option>
+    <option value="MaherAlMuaiqly128kbps">ماهر المعيقلي</option>
+  </select>
+
+  <label id="lblTurn">🔄 باری کی ترتیب (قاری اور بچہ)</label>
+  <select id="turnSelect">
+    <option value="qariFirst" id="optQariFirst">👳 پہلے قاری پڑھیں ➔ پھر بچہ دہرائے</option>
+    <option value="kidFirst" id="optKidFirst">🗣️ پہلے بچہ پڑھے ➔ پھر قاری آگے پڑھیں / سنائیں</option>
+  </select>
+
+  <label id="lblMode">✂ پڑھانے کا انداز</label>
+  <select id="modeSelect">
+    <option value="full" id="optFull">📖 پوری آیت یکبارگی</option>
+    <option value="split" id="optSplit">✂ آیت کو توڑ توڑ کر (حصوں میں)</option>
+  </select>
+
+  <label id="lblRepeat">🔁 تکرار (فی آیت)</label>
+  <select id="repeatSelect">
+    <option value="1">1 مرتبہ</option>
+    <option value="2" selected>2 مرتبہ</option>
+    <option value="3">3 مرتبہ</option>
+    <option value="5">5 مرتبہ</option>
+  </select>
+
+  <label id="lblWait">⏳ بچے کے پڑھنے / دہرانے کا وقت</label>
+  <select id="waitSelect">
+    <option value="4">4 سیکنڈ</option>
+    <option value="6" selected>6 سیکنڈ</option>
+    <option value="8">8 سیکنڈ</option>
+    <option value="12">12 سیکنڈ</option>
+  </select>
+
+  <div class="btn-row">
+    <button class="btn" id="btnStart" onclick="startPractice(0)">▶ اسمارٹ مشق</button>
+    <button class="btn gold" id="btnFullSurah" onclick="playFullSurah()">🎧 مکمل سورت عربی</button>
+    <button class="btn red" id="btnStop" onclick="stopAll()">⏹ روکیں</button>
+  </div>
+  <div class="status" id="statusBox">🟢 تیار — سورت منتخب کر کے مشق شروع کریں</div>
+</div>
+
+<div id="ayahContainer"></div>
+<audio id="player"></audio>
+
+<script>
+const ui = {
+  ur: { dir:'rtl', home:'🏠 ہوم پیج', title:'📖 شاہی قرآن MP3 و اسمارٹ مشق', surah:'📚 سورت منتخب کریں (۱ تا ۱۱۴)', qari:'👳 قاری منتخب کریں', turn:'🔄 باری کی ترتیب (قاری اور بچہ)', qFirst:'👳 پہلے قاری پڑھیں ➔ پھر بچہ دہرائے', kFirst:'🗣️ پہلے بچہ پڑھے ➔ پھر قاری آگے پڑھیں / سنائیں', mode:'✂ پڑھانے کا انداز', full:'📖 پوری آیت یکبارگی', split:'✂ آیت کو توڑ توڑ کر (حصوں میں)', rep:'🔁 تکرار (فی آیت)', wait:'⏳ بچے کے پڑھنے / دہرانے کا وقت', start:'▶ اسمارٹ مشق', all:'🎧 مکمل سورت عربی', stop:'⏹ روکیں', ready:'🟢 تیار — سورت منتخب کر کے مشق شروع کریں', mic:'🎤 مائیکرو چیکر', play:'▶ مشق' },
+  hi: { dir:'ltr', home:'🏠 होम पेज', title:'📖 शाही क़ुरआन MP3 व स्मार्ट मश्क़', surah:'📚 सूरत मुंतख़ब करें (१ ता ११४)', qari:'👳 क़ारी मुंतख़ब करें', turn:'🔄 बारी की तरतीब (क़ारी और बच्चा)', qFirst:'👳 पहले क़ारी पढ़ें ➔ फिर बच्चा दोहराए', kFirst:'🗣️ पहले बच्चा पढ़े ➔ फिर क़ारी आगे पढ़ें / सुनाएं', mode:'✂ पढ़ाने का अंदाज़', full:'📖 पूरी आयत यकबारगी', split:'✂ आयत को तोड़-तोड़ कर (हिस्सों में)', rep:'🔁 तकरार (फ़ी आयत)', wait:'⏳ बच्चे के पढ़ने / दोहराने का वक़्त', start:'▶ स्मार्ट मश्क़', all:'🎧 मुकम्मल सूरत अरबी', stop:'⏹ रोकें', ready:'🟢 तैयार — सूरत मुंतख़ब कर के मश्क़ शुरू करें', mic:'🎤 माइक्रो चेकर', play:'▶ मश्क़' },
+  en: { dir:'ltr', home:'🏠 Home Page', title:'📖 Shahi Quran MP3 wa Smart Mashq', surah:'📚 Surat Muntakhab Karein (1 ta 114)', qari:'👳 Qari Muntakhab Karein', turn:'🔄 Bari ki Tartib (Qari aur Bachcha)', qFirst:'👳 Pehle Qari Padhein ➔ Phir Bachcha Dohraye', kFirst:'🗣️ Pehle Bachcha Padhe ➔ Phir Qari Aage Padhein / Sunayein', mode:'✂ Padhane ka Andaz', full:'📖 Puri Ayah Yakbargi', split:'✂ Ayah ko Tod-Tod kar (Hisson mein)', rep:'🔁 Takrar (Fi Ayah)', wait:'⏳ Bachche ke Padhne / Dohrane ka Waqt', start:'▶ Smart Mashq', all:'🎧 Mukammal Surat Arabi', stop:'⏹ Rokein', ready:'🟢 Taiyar — Surat muntakhab kar ke mashq shuru karein', mic:'🎤 Micro Checker', play:'▶ Mashq' }
+};
+let curLang = localStorage.getItem('shahi_lang') || 'ur';
+let ayahs = [], isRunning = false, timer = null;
+const player = document.getElementById('player');
+
+function setLang(l) {
+  curLang = l; localStorage.setItem('shahi_lang', l);
+  const t = ui[l] || ui.ur;
+  document.documentElement.dir = t.dir;
+  document.body.className = t.dir === 'ltr' ? 'ltr' : '';
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + l).classList.add('active');
+  document.getElementById('homeBtn').innerText = t.home;
+  document.getElementById('pageTitle').innerText = t.title;
+  document.getElementById('lblSurah').innerText = t.surah;
+  document.getElementById('lblQari').innerText = t.qari;
+  document.getElementById('lblTurn').innerText = t.turn;
+  document.getElementById('optQariFirst').innerText = t.qFirst;
+  document.getElementById('optKidFirst').innerText = t.kFirst;
+  document.getElementById('lblMode').innerText = t.mode;
+  document.getElementById('optFull').innerText = t.full;
+  document.getElementById('optSplit').innerText = t.split;
+  document.getElementById('lblRepeat').innerText = t.rep;
+  document.getElementById('lblWait').innerText = t.wait;
+  document.getElementById('btnStart').innerText = t.start;
+  document.getElementById('btnFullSurah').innerText = t.all;
+  document.getElementById('btnStop').innerText = t.stop;
+  document.getElementById('statusBox').innerText = t.ready;
+  renderAyahs();
+}
+
+function arToPhonetic(ar, lang) {
+  const clean = ar.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+  const mapHi = {'ا':'अ','أ':'अ','إ':'इ','آ':'आ','ب':'ब','ت':'त','ة':'ह','ث':'स','ج':'ज','ح':'ह','خ':'ख़','د':'द','ذ':'ज़','ر':'र','ز':'ज़','س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़','ق':'क़','ك':'क','ल':'ल','ل':'ल','म':'म','م':'म','न':'न','ن':'न','ه':'ह','و':'व','ي':'य','ى':'आ',' ':' '};
+  const mapEn = {'ا':'a','أ':'a','إ':'i','آ':'aa','ب':'b','ت':'t','ة':'h','ث':'s','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'z','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'a',' ':' '};
+  const m = lang === 'hi' ? mapHi : mapEn;
+  return [...clean].map(c => m[c] || c).join('');
+}
+
+async function initSurahs() {
+  const res = await fetch('https://api.alquran.cloud/v1/surah');
+  const d = await res.json();
+  const sel = document.getElementById('surahSelect');
+  d.data.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s.number;
+    o.textContent = `${s.number}. ${s.name} (${s.englishName}) — ${s.numberOfAyahs} آیات`;
+    sel.appendChild(o);
+  });
+  loadSurah();
+}
+
+async function loadSurah() {
+  stopAll();
+  const num = document.getElementById('surahSelect').value || 1;
+  document.getElementById('statusBox').innerText = '⏳ لوڈ ہو رہا ہے...';
+  const [arRes, trRes] = await Promise.all([
+    fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`),
+    fetch(`https://api.alquran.cloud/v1/surah/${num}/${curLang === 'hi' ? 'hi.hindi' : (curLang === 'en' ? 'en.sahih' : 'ur.jalandhry')}`)
+  ]);
+  const arData = await arRes.json();
+  const trData = await trRes.json();
+  ayahs = arData.data.ayahs.map((a, i) => ({
+    numInSurah: a.numberInSurah,
+    surahNum: num,
+    ar: a.text,
+    tr: trData.data.ayahs[i] ? trData.data.ayahs[i].text : ''
+  }));
+  document.getElementById('statusBox').innerText = ui[curLang].ready;
+  renderAyahs();
+}
+
+function renderAyahs() {
+  const box = document.getElementById('ayahContainer');
+  box.innerHTML = '';
+  const t = ui[curLang] || ui.ur;
+  ayahs.forEach((a, idx) => {
+    const div = document.createElement('div');
+    div.className = 'ayah-card'; div.id = 'ayah-' + idx;
+    const phon = curLang !== 'ur' ? `<div class="translit">${arToPhonetic(a.ar, curLang)}</div>` : '';
+    div.innerHTML = `<div class="ar">${a.ar} ﴿${a.numInSurah}﴾</div>${phon}<div class="tr">${a.tr}</div>
+      <div class="ayah-actions">
+        <button class="mini-btn" onclick="startPractice(${idx})">${t.play}</button>
+        <button class="mini-btn" onclick="checkMic(${idx})">${t.mic}</button>
+      </div>`;
+    box.appendChild(div);
+  });
+}
+
+function getAudioUrl(s, a) {
+  const q = document.getElementById('qariSelect').value;
+  const s3 = String(s).padStart(3, '0'), a3 = String(a).padStart(3, '0');
+  return `https://everyayah.com/data/${q}/${s3}${a3}.mp3`;
+}
+
+function stopAll() {
+  isRunning = false; clearTimeout(timer);
+  player.pause(); player.currentTime = 0;
+  document.querySelectorAll('.ayah-card').forEach(c => c.classList.remove('active'));
+}
+
+function highlight(idx) {
+  document.querySelectorAll('.ayah-card').forEach(c => c.classList.remove('active'));
+  const el = document.getElementById('ayah-' + idx);
+  if (el) { el.classList.add('active'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+}
+
+function playFullSurah() {
+  stopAll(); isRunning = true;
+  let idx = 0;
+  function next() {
+    if (!isRunning || idx >= ayahs.length) { stopAll(); return; }
+    highlight(idx);
+    document.getElementById('statusBox').innerText = `🎧 آیت ${ayahs[idx].numInSurah} / ${ayahs.length}`;
+    player.src = getAudioUrl(ayahs[idx].surahNum, ayahs[idx].numInSurah);
+    player.play();
+    player.onended = () => { idx++; next(); };
+  }
+  next();
+}
+
+function startPractice(startIdx) {
+  stopAll(); isRunning = true;
+  let idx = startIdx;
+  const maxRep = parseInt(document.getElementById('repeatSelect').value);
+  const waitSec = parseInt(document.getElementById('waitSelect').value);
+  const isSplit = document.getElementById('modeSelect').value === 'split';
+  const turnOrder = document.getElementById('turnSelect').value;
+
+  function runAyah() {
+    if (!isRunning || idx >= ayahs.length) { stopAll(); return; }
+    highlight(idx);
+    let rep = 0;
+
+    function cycle() {
+      if (!isRunning) return;
+      if (rep >= maxRep) { idx++; runAyah(); return; }
+      rep++;
+
+      if (turnOrder === 'kidFirst') {
+        document.getElementById('statusBox').innerText = `🗣️ پہلے بچہ آیت ${ayahs[idx].numInSurah} پڑھے (${waitSec} سیکنڈ)...`;
+        timer = setTimeout(() => {
+          if (!isRunning) return;
+          document.getElementById('statusBox').innerText = `👳 اب قاری صاحب تلاوت سنا رہے ہیں (${rep}/${maxRep})...`;
+          player.src = getAudioUrl(ayahs[idx].surahNum, ayahs[idx].numInSurah);
+          player.playbackRate = isSplit ? 0.85 : 1.0;
+          player.play();
+          player.onended = () => {
+            if (!isRunning) return;
+            timer = setTimeout(cycle, 1200);
+          };
+        }, waitSec * 1000);
+      } else {
+        document.getElementById('statusBox').innerText = `👳 قاری تلاوت — آیت ${ayahs[idx].numInSurah} (${rep}/${maxRep})`;
+        player.src = getAudioUrl(ayahs[idx].surahNum, ayahs[idx].numInSurah);
+        player.playbackRate = isSplit ? 0.85 : 1.0;
+        player.play();
+        player.onended = () => {
+          if (!isRunning) return;
+          document.getElementById('statusBox').innerText = `🗣️ اب بچہ دہرائے (${waitSec} سیکنڈ)...`;
+          timer = setTimeout(cycle, waitSec * 1000);
+        };
+      }
+    }
+    cycle();
+  }
+  runAyah();
+}
+
+function checkMic(idx) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('مائیکرو چیکر کے لیے کروم یا نئی PWABuilder APK استعمال کریں'); return; }
+  const rec = new SR(); rec.lang = 'ar-SA';
+  document.getElementById('statusBox').innerText = `🎤 آیت ${ayahs[idx].numInSurah} تلاوت کریں...`;
+  rec.start();
+  rec.onresult = (e) => {
+    const said = e.results.transcript;
+    document.getElementById('statusBox').innerText = `✅ آپ نے پڑھا: ${said}`;
+  };
+  rec.onerror = () => { document.getElementById('statusBox').innerText = '⚠️ مائیک کی اجازت آن کریں'; };
+}
+
+setLang(curLang);
+initSurahs();
+</script>
+</body>
+</html>
