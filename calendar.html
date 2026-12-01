@@ -530,6 +530,39 @@ function startCompass() {
   const savedLang = localStorage.getItem('shahi_lang') || 'ur';
   setLang(savedLang);
 })();
+</script><div id="sehriIftarBox" style="max-width:600px;margin:14px auto;background:#0d3023;border:1.5px solid #e5b84b;border-radius:16px;padding:14px;text-align:center;color:#f3f7f4;">
+  <div style="color:#e5b84b;font-weight:bold;font-size:1.08rem;margin-bottom:8px;">🌙 روزانہ سحری و افطار کے اوقات (Sehri & Iftar)</div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+    <div style="flex:1;min-width:130px;background:#061c14;border:1px solid rgba(229,184,75,0.4);border-radius:12px;padding:10px;">
+      <div style="color:#a3c2b5;font-size:0.85rem;">🌙 ختمِ سحری (فجر)</div>
+      <div id="sehriTime" style="color:#fde68a;font-size:1.25rem;font-weight:bold;margin-top:4px;">--:--</div>
+    </div>
+    <div style="flex:1;min-width:130px;background:#061c14;border:1px solid rgba(229,184,75,0.4);border-radius:12px;padding:10px;">
+      <div style="color:#a3c2b5;font-size:0.85rem;">🌅 وقتِ افطار (مغرب)</div>
+      <div id="iftarTime" style="color:#10b981;font-size:1.25rem;font-weight:bold;margin-top:4px;">--:--</div>
+    </div>
+  </div>
+  <div style="color:#a3c2b5;font-size:0.82rem;margin-top:8px;">فجر (ختمِ سحری) اور مغرب (افطار) کے مطابق</div>
+</div>
+<script>
+function updateSehriIftar() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('shahi_prayers') || '[]');
+    if (saved.length >= 4) {
+      document.getElementById('sehriTime').innerText = saved[0].time || saved[0].t || '--:--';
+      document.getElementById('iftarTime').innerText = saved[3].time || saved[3].t || '--:--';
+      return;
+    }
+  } catch(e) {}
+  const times = document.body.innerText.match(/\b([0-2]?\d:[0-5]\d(\s?[AP]M)?)\b/gi);
+  if (times && times.length >= 4) {
+    document.getElementById('sehriTime').innerText = times[0];
+    document.getElementById('iftarTime').innerText = times[3];
+  }
+}
+setTimeout(updateSehriIftar, 800);
+setInterval(updateSehriIftar, 2500);
 </script>
+
 </body>
 </html>
