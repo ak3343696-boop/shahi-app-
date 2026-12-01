@@ -225,6 +225,43 @@ function startLoop(startIdx) {
 }
 
 setLang(curLang);
+</script><style>
+.hl-text { background: rgba(229,184,75,0.28); border-radius: 8px; padding: 4px 8px; }
+</style>
+<script>
+const k2 = items.find(x => x.id === "k2");
+if (k2) {
+  k2.ar = "أَشْهَدُ أَنْ لَّا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ";
+  k2.hi = "अशहदु अल्ला इलाहा इल्लल्लाहु व अशहदु अन्ना मुहम्मदन अब्दुहू व रसूलुहू";
+  k2.en = "Ashhadu alla ilaha illallahu wa ashhadu anna Muhammadan abduhu wa rasuluh";
+  if (typeof setLang === "function") setLang(curLang);
+}
+function speakPart(txt, lang, el) {
+  window.speechSynthesis.cancel();
+  document.querySelectorAll('.hl-text').forEach(x => x.classList.remove('hl-text'));
+  if (el) el.classList.add('hl-text');
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = lang;
+  u.rate = parseFloat(document.getElementById('speedSelect')?.value || 1);
+  u.onend = () => { if (el) el.classList.remove('hl-text'); };
+  window.speechSynthesis.speak(u);
+}
+function addReadBtns() {
+  document.querySelectorAll('.item-card').forEach(card => {
+    if (card.querySelector('.part-row')) return;
+    const row = document.createElement('div');
+    row.className = 'part-row';
+    row.style.cssText = 'display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;';
+    row.innerHTML = `
+      <button class="mini-btn" onclick="speakPart(this.closest('.item-card').querySelector('.ar').innerText,'ar-SA',this.closest('.item-card').querySelector('.ar'))">📖 صرف عربی</button>
+      <button class="mini-btn" onclick="speakPart(this.closest('.item-card').querySelector('.tr').innerText, curLang==='hi'?'hi-IN':curLang==='en'?'en-US':'ur-PK', this.closest('.item-card').querySelector('.tr'))">📝 صرف ترجمہ</button>
+    `;
+    card.appendChild(row);
+  });
+}
+addReadBtns();
+new MutationObserver(addReadBtns).observe(document.getElementById('listBox'), { childList: true });
 </script>
+
 </body>
 </html>
