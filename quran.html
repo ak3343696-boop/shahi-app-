@@ -289,9 +289,175 @@ setLang(curLang);
 initSurahs();
 </script><script>
 const pB=document.createElement('button');pB.innerHTML='🖨️ پرنٹ';pB.style.cssText='position:fixed;bottom:14px;left:14px;z-index:9999;background:#0d3023;color:#e5b84b;border:1.5px solid #e5b84b;border-radius:20px;padding:7px 14px;font-weight:bold;font-size:0.85rem;cursor:pointer;font-family:inherit;box-shadow:0 3px 10px rgba(0,0,0,0.4);';pB.onclick=()=>window.print();document.body.appendChild(pB);
+</script><div id="smartRecStudio" style="max-width:600px;margin:12px auto;background:#0d3023;border:1.5px solid #e5b84b;border-radius:16px;padding:12px;color:#f3f7f4;text-align:center;">
+  <div style="color:#e5b84b;font-weight:bold;font-size:1.05rem;margin-bottom:6px;">🎙️ اسمارٹ ریکارڈنگ اور قاری-شاگرد مشق</div>
+  <input type="text" id="recTitleInput" placeholder="نام لکھیں (مثلاً: سورۃ الفاتحہ / حدیث ۱ / دعا)..." style="width:100%;padding:8px;border-radius:10px;border:1px solid #e5b84b;background:#051810;color:#fff;font-family:inherit;margin-bottom:8px;">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;">
+    <button id="btnStartRec" onclick="startSmartRec()" style="background:#ef4444;color:#fff;border:none;border-radius:10px;padding:8px 12px;font-weight:bold;cursor:pointer;font-family:inherit;">🔴 ریکارڈنگ شروع</button>
+    <button id="btnStopRec" onclick="stopSmartRec()" disabled style="background:#64748b;color:#fff;border:none;border-radius:10px;padding:8px 12px;font-weight:bold;cursor:pointer;font-family:inherit;">⏹️ محفوظ کریں</button>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+    <label style="display:inline-flex;align-items:center;gap:5px;background:#051810;border:1px solid #10b981;padding:6px 10px;border-radius:10px;font-size:0.85rem;color:#6ee7b7;cursor:pointer;">
+      <input type="checkbox" id="teacherModeCheck" checked> 👨‍🏫 قاری صاحب رکیں جب تک بچہ نہ پڑھے
+    </label>
+    <label style="display:inline-flex;align-items:center;gap:5px;background:#051810;border:1px solid #e5b84b;padding:6px 10px;border-radius:10px;font-size:0.85rem;color:#fde68a;cursor:pointer;">
+      <input type="checkbox" id="loopSmartCheck"> 🔁 بار بار مشق (Loop)
+    </label>
+  </div>
+  <div id="recStatusMsg" style="font-size:0.88rem;color:#fde68a;margin-top:8px;font-weight:bold;">ریکارڈنگ کریں یا اسمارٹ مشق چلائیں—ہر وقفے پر بچے کا انتظار ہوگا</div>
+  <div id="savedRecList" style="margin-top:8px;display:grid;gap:6px;text-align:right;"></div>
+</div>
+
+<script>
+let mediaRec = null, recChunks = [], recAudio = new Audio(), smartTimer = null, micStream = null, hookedAudios = new WeakSet();
+const STORE_KEY = 'shahi_smart_recs_' + location.pathname.split('/').pop();
+
+function stopAllSmart() {
+  recAudio.pause();
+  if (smartTimer) { clearInterval(smartTimer); smartTimer = null; }
+  if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+}
+
+function startSmartRec() {
+  stopAllSmart();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return alert('مائیک دستیاب نہیں');
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+    recChunks = [];
+    mediaRec = new MediaRecorder(stream);
+    mediaRec.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+    mediaRec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(recChunks, { type: 'audio/webm' });
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const title = document.getElementById('recTitleInput').value.trim() || ('سبق ' + new Date().toLocaleTimeString());
+        const list = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+        list.unshift({ id: Date.now(), title: title, data: reader.result });
+        localStorage.setItem(STORE_KEY, JSON.stringify(list.slice(0, 15)));
+        document.getElementById('recTitleInput').value = '';
+        document.getElementById('recStatusMsg').innerText = '✅ ریکارڈنگ محفوظ ہو گئی! اب نیچے سے مشق شروع کریں';
+        renderSmartRecs();
+      };
+      reader.readAsDataURL(blob);
+    };
+    mediaRec.start();
+    document.getElementById('btnStartRec').disabled = true;
+    document.getElementById('btnStopRec').disabled = false;
+    document.getElementById('btnStopRec').style.background = '#10b981';
+    document.getElementById('recStatusMsg').innerText = '🎙️ قاری صاحب پڑھیں (ہر جملے کے بعد 1 سیکنڈ وقفہ دیں)...';
+  }).catch(() => alert('براہِ کرم مائیک کی اجازت Allow کریں'));
+}
+
+function stopSmartRec() {
+  if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+  document.getElementById('btnStartRec').disabled = false;
+  document.getElementById('btnStopRec').disabled = true;
+  document.getElementById('btnStopRec').style.background = '#64748b';
+}
+
+function playSmartRec(idx) {
+  const list = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+  if (!list[idx]) return;
+  stopAllSmart();
+  recAudio = new Audio(list[idx].data);
+  recAudio.loop = document.getElementById('loopSmartCheck').checked;
+  recAudio.play();
+}
+
+function delSmartRec(idx) {
+  stopAllSmart();
+  const list = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+  list.splice(idx, 1);
+  localStorage.setItem(STORE_KEY, JSON.stringify(list));
+  renderSmartRecs();
+}
+
+function renderSmartRecs() {
+  const box = document.getElementById('savedRecList');
+  if (!box) return;
+  const list = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+  box.innerHTML = list.map((item, i) => `
+    <div style="background:#051810;border:1px solid rgba(229,184,75,0.4);border-radius:10px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+      <span style="color:#fde68a;font-size:0.9rem;font-weight:bold;">🎧 ${item.title}</span>
+      <div style="display:flex;gap:5px;">
+        <button onclick="playSmartRec(${i})" style="background:#10b981;color:#04150e;border:none;border-radius:8px;padding:4px 10px;font-weight:bold;cursor:pointer;">▶️ مشق</button>
+        <button onclick="stopAllSmart()" style="background:#e5b84b;color:#051810;border:none;border-radius:8px;padding:4px 8px;font-weight:bold;cursor:pointer;">⏹️</button>
+        <a href="${item.data}" download="${item.title}.webm" style="background:#38bdf8;color:#04150e;border-radius:8px;padding:4px 8px;font-weight:bold;text-decoration:none;font-size:0.82rem;">⬇️</a>
+        <button onclick="delSmartRec(${i})" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:4px 8px;cursor:pointer;">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+renderSmartRecs();
+
+async function attachTeacherToAudio(aud) {
+  if (hookedAudios.has(aud)) return;
+  hookedAudios.add(aud);
+  try {
+    if (!micStream) micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const micSrc = ctx.createMediaStreamSource(micStream);
+    const micAn = ctx.createAnalyser();
+    micSrc.connect(micAn);
+
+    const audSrc = ctx.createMediaElementSource(aud);
+    const audAn = ctx.createAnalyser();
+    audSrc.connect(audAn);
+    audAn.connect(ctx.destination);
+
+    const aData = new Uint8Array(audAn.frequencyBinCount);
+    const mData = new Uint8Array(micAn.frequencyBinCount);
+    let state = 'QARI', sil = 0, spoke = false, cSil = 0;
+    const st = document.getElementById('recStatusMsg');
+
+    setInterval(() => {
+      const enabled = document.getElementById('teacherModeCheck')?.checked;
+      if (!enabled || aud.ended) return;
+
+      if (state === 'QARI' && !aud.paused) {
+        audAn.getByteFrequencyData(aData);
+        const v = aData.reduce((a, b) => a + b, 0) / aData.length;
+        if (v < 6 && aud.currentTime > 0.6) sil++;
+        else sil = 0;
+
+        if (sil >= 7) {
+          aud.pause();
+          state = 'CHILD';
+          spoke = false;
+          cSil = 0;
+          if (st) st.innerText = '🎤 اب بچے کی باری ہے... پڑھ کر دہرائیں!';
+        }
+      } else if (state === 'CHILD') {
+        micAn.getByteFrequencyData(mData);
+        const mv = mData.reduce((a, b) => a + b, 0) / mData.length;
+        if (mv > 14) {
+          spoke = true;
+          cSil = 0;
+          if (st) st.innerText = '👦 شاباش! بچہ پڑھ رہا ہے...';
+        } else if (spoke) {
+          cSil++;
+          if (cSil >= 8) {
+            state = 'QARI';
+            sil = 0;
+            if (st) st.innerText = '👨‍🏫 قاری صاحب آگے پڑھ رہے ہیں...';
+            aud.play();
+          }
+        }
+      }
+    }, 100);
+  } catch (e) {}
+}
+
+const origPlay = HTMLAudioElement.prototype.play;
+HTMLAudioElement.prototype.play = function() {
+  if (document.getElementById('teacherModeCheck')?.checked) {
+    attachTeacherToAudio(this);
+  }
+  return origPlay.apply(this, arguments);
+};
 </script>
-</body>
-</html>
 
 </body>
 </html>
+
+
