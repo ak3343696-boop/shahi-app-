@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 اسلامی دعوت نامہ میکر - شاہی محمد</title>
+<style>
+  :root { --bg:#061c14; --card:#0d3023; --gold:#e5b84b; --text:#f3f7f4; --muted:#a3c2b5; --accent:#10b981; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: system-ui, -apple-system, 'Noto Nastaliq Urdu', 'Noto Sans Devanagari', sans-serif; background:var(--bg); color:var(--text); padding:12px; line-height:1.9; }
+  body.ltr { direction:ltr; text-align:left; }
+  .top-nav { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .home-btn { background:var(--gold); color:#051810; border:none; border-radius:10px; padding:7px 14px; font-weight:bold; cursor:pointer; font-family:inherit; }
+  .lang-bar { display:flex; gap:6px; }
+  .lang-btn { background:var(--card); color:var(--gold); border:1px solid var(--gold); border-radius:16px; padding:4px 12px; font-weight:bold; cursor:pointer; font-family:inherit; }
+  .lang-btn.active { background:var(--gold); color:#051810; }
+  .panel { background:var(--card); border:1px solid rgba(229,184,75,0.45); border-radius:16px; padding:14px; margin-bottom:14px; }
+  h1 { color:var(--gold); font-size:1.3rem; text-align:center; margin-bottom:8px; }
+  label { display:block; color:var(--gold); font-size:0.88rem; margin-top:8px; }
+  select, input, textarea { width:100%; padding:9px; border-radius:10px; border:1px solid var(--gold); background:#051810; color:var(--text); font-family:inherit; margin-top:4px; font-size:0.95rem; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn { flex:1; min-width:120px; background:var(--accent); color:#04150e; border:none; border-radius:10px; padding:10px; font-weight:bold; cursor:pointer; font-family:inherit; font-size:0.95rem; }
+  .btn.gold { background:var(--gold); color:#051810; }
+  .btn.blue { background:#38bdf8; color:#04150e; }
+  .invite-card { background:linear-gradient(145deg, #072419, #0e3b2b); border:3px double var(--gold); border-radius:20px; padding:20px 16px; text-align:center; box-shadow:0 8px 25px rgba(0,0,0,0.45); position:relative; margin-top:10px; }
+  .bismillah { color:var(--gold); font-size:1.35rem; font-weight:bold; margin-bottom:6px; }
+  .card-badge { display:inline-block; background:rgba(229,184,75,0.18); border:1px solid var(--gold); color:var(--gold); border-radius:20px; padding:3px 14px; font-size:0.9rem; margin-bottom:10px; }
+  .card-body { font-size:1.05rem; color:#fff; white-space:pre-line; margin:10px 0; }
+  .card-meta { background:rgba(5,24,16,0.65); border:1px solid rgba(229,184,75,0.35); border-radius:12px; padding:10px; margin-top:10px; color:#fde68a; font-size:0.95rem; }
+  .card-footer { margin-top:12px; font-size:0.82rem; color:var(--muted); border-top:1px dashed rgba(229,184,75,0.35); padding-top:8px; }
+  @media print {
+    body { background:#fff !important; color:#000 !important; padding:0; }
+    .top-nav, .panel { display:none !important; }
+    .invite-card { background:#fff !important; color:#000 !important; border:4px double #b45309 !important; box-shadow:none !important; margin:0; }
+    .bismillah, .card-badge { color:#92400e !important; border-color:#b45309 !important; }
+    .card-body, .card-meta, .card-footer { color:#111 !important; background:#fefce8 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="top-nav">
+  <button class="home-btn" id="homeBtn" onclick="location.href='index.html'">🏠 ہوم پیج</button>
+  <div class="lang-bar">
+    <button class="lang-btn active" id="btn-ur" onclick="setLang('ur')">اردو</button>
+    <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h1 id="pageTitle">💌 اسلامی دعوت نامہ میکر</h1>
+  <label id="lblType">✨ دعوت کا موقع منتخب کریں</label>
+  <select id="typeSelect" onchange="updateCard()">
+    <option value="nikah">💍 شادی و ولیمہ (Nikah / Walima)</option>
+    <option value="aqiqah">👶 عقیقہ و خوشی کی تقریب (Aqiqah)</option>
+    <option value="majlis">🕌 دینی محفل / جلسہ / قرآن خوانی</option>
+    <option value="iftar">🌙 رمضان افطار دعوت (Iftar Party)</option>
+    <option value="app">📲 شاہی محمد ایپ شیئرنگ کارڈ</option>
+  </select>
+
+  <label id="lblHost">👤 میزبان / داعی کا نام (Host Name)</label>
+  <input type="text" id="hostInput" placeholder="مثلاً: محمد شاہی و اہلِ خانہ" oninput="updateCard()">
+
+  <label id="lblGuest">🌟 خاص نام / دولہا دلہن / بچے کا نام (اختیاری)</label>
+  <input type="text" id="guestInput" placeholder="مثلاً: عزیزم زید سلمہ / تقریبِ خاص" oninput="updateCard()">
+
+  <label id="lblDate">📅 تاریخ اور دن (Date & Day)</label>
+  <input type="text" id="dateInput" placeholder="مثلاً: اتوار، 15 رمضان المبارک / 2026" oninput="updateCard()">
+
+  <label id="lblTime">⏰ وقت (Time)</label>
+  <input type="text" id="timeInput" placeholder="مثلاً: بعد نمازِ مغرب / شام 7:00 بجے" oninput="updateCard()">
+
+  <label id="lblVenue">📍 مقام / پتہ (Venue / Address)</label>
+  <input type="text" id="venueInput" placeholder="مثلاً: شاہی منزل، مہاراشٹر" oninput="updateCard()">
+
+  <div class="btn-row">
+    <button class="btn" onclick="shareWhatsApp()">📲 واٹس ایپ پر بھیجیں</button>
+    <button class="btn gold" onclick="downloadImage()">🖼️ تصویر ڈاؤن لوڈ</button>
+    <button class="btn blue" onclick="window.print()">🖨️ پرنٹ / PDF</button>
+  </div>
+</div>
+
+<div class="invite-card" id="cardPreview">
+  <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  <div class="card-badge" id="cardBadge">دعوتِ ولیمہ و نکاح</div>
+  <div class="card-body" id="cardBody"></div>
+  <div class="card-meta" id="cardMeta"></div>
+  <div class="card-footer" id="cardFooter">شاہی محمد لائف ٹائم کیلنڈر و دینی ایپ</div>
+</div>
+
+<canvas id="cardCanvas" width="900" height="1150" style="display:none;"></canvas>
+
+<script>
+let curLang = 'ur';
+const templates = {
+  nikah: {
+    ur: { badge:"💍 دعوتِ نکاح و ولیمہ", body:"السلام علیکم ورحمۃ اللہ وبرکاتہ!\nاللہ تعالیٰ کے فضل و کرم سے ہمارے یہاں تقریبِ سعید (نکاح / ولیمہ) منعقد ہو رہی ہے۔\nآپ کی شرکت ہمارے لیے باعثِ مسرت و برکت ہوگی۔" },
+    hi: { badge:"💍 दावत-ए-निकाह व वलीमा", body:"अस्सलामु अलैकुम व रहमतुल्लाहि व बरकातुहु!\nअल्लाह तआला के फ़ज़्ल व करम से हमारे यहां निकाह / वलीमा की तक़रीब मुनअक़िद हो रही है।\nआपकी तशरीफ़ आवरी हमारे लिए बाइस-ए-बरकत होगी।" },
+    en: { badge:"💍 Nikah & Walima Invitation", body:"Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh!\nBy the grace of Almighty Allah, we cordially invite you and your family to grace the auspicious occasion of Nikah / Walima." }
+  },
+  aqiqah: {
+    ur: { badge:"👶 دعوتِ عقیقہ", body:"السلام علیکم ورحمۃ اللہ وبرکاتہ!\nاللہ تعالیٰ کی عطا کردہ نعمت پر شکرانے کے طور پر تقریبِ عقیقہ کا اہتمام کیا گیا ہے۔\nبراہِ کرم اہلِ خانہ کے ہمراہ تشریف لا کر بچے کو دعاؤں سے نوازیں۔" },
+    hi: { badge:"👶 दावत-ए-अक़ीक़ा", body:"अस्सलामु अलैकुम व रहमतुल्लाहि व बरकातुहु!\nअल्लाह की नेमत के शुक्राने में अक़ीक़ा की तक़रीब रखी गई है।\nआप सपरिवार तशरीफ़ लाकर बच्चे को दुआओं से नवाज़ें।" },
+    en: { badge:"👶 Aqiqah Invitation", body:"Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh!\nWith gratitude to Allah, we invite you to join us for the Aqiqah ceremony and bless our child with your prayers." }
+  },
+  majlis: {
+    ur: { badge:"🕌 دینی محفل و قرآن خوانی", body:"السلام علیکم ورحمۃ اللہ وبرکاتہ!\nایک روحانی محفلِ ذکر و قرآن خوانی کا انعقاد کیا جا رہا ہے۔\nآپ سے پُرخلوص گزارش ہے کہ وقت پر شریک ہو کر ثوابِ دارین حاصل کریں۔" },
+    hi: { badge:"🕌 दीनी महफ़िल व क़ुरआन ख़्वानी", body:"अस्सलामु अलैकुम व रहमतुल्लाहि व बरकातुहु!\nएक रूहानी महफ़िल व क़ुरआन ख़्वानी का एहतिमाम किया गया है।\nआपसे गुज़ारिश है कि वक़्त पर शरीक होकर सवाब हासिल करें।" },
+    en: { badge:"🕌 Islamic Gathering & Quran Khwani", body:"Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh!\nYou are cordially invited to attend a blessed Islamic gathering and Quran recitation." }
+  },
+  iftar: {
+    ur: { badge:"🌙 پُرخلوص دعوتِ افطار", body:"السلام علیکم ورحمۃ اللہ وبرکاتہ!\nرمضان المبارک کی بابرکت ساعتوں میں آپ کو افطار و طعام کی پُرخلوص دعوت دی جاتی ہے۔\nآپ کی آمد سے ہماری محفل کو رونق بخشے گی۔" },
+    hi: { badge:"🌙 दावत-ए-इफ़्तार", body:"अस्सलामु अलैकुम व रहमतुल्लाहि व बरकातुहु!\nमाह-ए-रमज़ान की बरकतों में आपको इफ़्तार की पुरख़ुलूस दावत दी जाती है।\nआपकी आमद से महफ़िल को रौनक़ मिलेगी।" },
+    en: { badge:"🌙 Ramadan Iftar Invitation", body:"Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh!\nIn the blessed month of Ramadan, we warmly invite you to join us for Iftar and dinner." }
+  },
+  app: {
+    ur: { badge:"📲 شاہی محمد اسلامی ایپ", body:"السلام علیکم ورحمۃ اللہ وبرکاتہ!\nلائف ٹائم کیلنڈر، نماز و افطار کے اوقات، قرآن، چہل حدیث، ۷ کلمات اور ۳۰ مسنون دعاؤں کی مکمل مفت ایپ:\nhttps://github.io" },
+    hi: { badge:"📲 शाही मुहम्मद इस्लामी ऐप", body:"अस्सलामु अलैकुम व रहमतुल्लाहि व बरकातुहु!\nलाइफटाइम कैलेंडर, नमाज़ व इफ़्तार वक़्त, क़ुरआन, 40 हदीस, 7 कलमात और 30 दुआओं की मुफ़्त ऐप:\nhttps://github.io" },
+    en: { badge:"📲 Shahi Muhammad Islamic App", body:"Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh!\nFree Lifetime Calendar, Prayer & Iftar Times, Quran, 40 Hadith, 7 Kalimas & 30 Duas App:\nhttps://github.io" }
+  }
+};
+
+function setLang(l) {
+  curLang = l;
+  document.body.className = l === 'en' ? 'ltr' : '';
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + l).classList.add('active');
+  document.getElementById('homeBtn').innerText = l==='hi'?'🏠 होम पेज':l==='en'?'🏠 Home':'🏠 ہوم پیج';
+  document.getElementById('pageTitle').innerText = l==='hi'?'💌 इस्लामी दावतनामा मेकर':l==='en'?'💌 Islamic Invitation Maker':'💌 اسلامی دعوت نامہ میکر';
+  updateCard();
+}
+
+function updateCard() {
+  const t = document.getElementById('typeSelect').value;
