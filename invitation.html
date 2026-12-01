@@ -142,4 +142,116 @@ const templates = {
     hi: { badge:"👶 दावत-ए-अक़ीक़ा", body:"अस्सलामु अलैकुम व रहमतुल्लाहि व बरकातुहु!\nअल्लाह की नेमत के शुक्राने में अक़ीक़ा की तक़रीब रखी गई है।\nआप सपरिवार तशरीफ़ लाकर बच्चे को दुआओं से नवाज़ें।" },
     en: { badge:"👶 Aqiqah Invitation", body:"Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh!\nWith gratitude to Allah, we invite you to join us for the Aqiqah ceremony and bless our child with your prayers." }
   },
-  majlis: {
+    majlis: {
+    ur: { badge:"🕌 دینی محفل و قرآن خوانی", body:"السلام علیکم ورحمۃ اللہ وبرکاتہ!\nایک روحانی محفلِ ذکر و قرآن خوانی کا انعقاد کیا جا رہا ہے۔\nآپ سے پُرخلوص گزارش ہے کہ وقت پر شریک ہو کر ثوابِ دارین حاصل کریں۔" },
+    hi: { badge:"🕌 दीनी महफ़िल व क़ुरआन ख़्वानी", body:"अस्सलामु अलैकुम व रहमतुल्लाहि व बरकातुहु!\nएक रूहानी महफ़िल व क़ुरआन ख़्वानी का एहतिमाम किया गया है।\nआपसे गुज़ारिश है कि वक़्त पर शरीक होकर सवाब हासिल करें।" },
+    en: { badge:"🕌 Islamic Gathering & Quran Khwani", body:"Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh!\nYou are cordially invited to attend a blessed Islamic gathering and Quran recitation." }
+  },
+  iftar: {
+    ur: { badge:"🌙 پُرخلوص دعوتِ افطار", body:"السلام علیکم ورحمۃ اللہ وبرکاتہ!\nرمضان المبارک کی بابرکت ساعتوں میں آپ کو افطار و طعام کی پُرخلوص دعوت دی جاتی ہے۔\nآپ کی آمد سے ہماری محفل کو رونق بخشے گی۔" },
+    hi: { badge:"🌙 दावत-ए-इफ़्तार", body:"अस्सलामु अलैकुम व रहमतुल्लाहि व बरकातुहु!\nमाह-ए-रमज़ान की बरकतों में आपको इफ़्तार की पुरख़ुलूस दावत दी जाती है।\nआपकी आमद से महफ़िल को रौनक़ मिलेगी।" },
+    en: { badge:"🌙 Ramadan Iftar Invitation", body:"Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh!\nIn the blessed month of Ramadan, we warmly invite you to join us for Iftar and dinner." }
+  },
+  app: {
+    ur: { badge:"📲 شاہی محمد اسلامی ایپ", body:"السلام علیکم ورحمۃ اللہ وبرکاتہ!\nلائف ٹائم کیلنڈر، نماز و افطار کے اوقات، قرآن، چہل حدیث، ۷ کلمات اور ۳۰ مسنون دعاؤں کی مکمل مفت ایپ:\nhttps://github.io" },
+    hi: { badge:"📲 शाही मुहम्मद इस्लामी ऐप", body:"अस्सलामु अलैकुम व रहमतुल्लाहि व बरकातुहु!\nलाइफटाइम कैलेंडर, नमाज़ व इफ़्तार वक़्त, क़ुरआन, 40 हदीस, 7 कलमात और 30 दुआओं की मुफ़्त ऐप:\nhttps://github.io" },
+    en: { badge:"📲 Shahi Muhammad Islamic App", body:"Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh!\nFree Lifetime Calendar, Prayer & Iftar Times, Quran, 40 Hadith, 7 Kalimas & 30 Duas App:\nhttps://github.io" }
+  }
+};
+
+function setLang(l) {
+  curLang = l;
+  document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+  document.body.className = l === 'en' ? 'ltr' : '';
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + l).classList.add('active');
+  const u = uiText[l];
+  document.getElementById('homeBtn').innerText = u.home;
+  document.getElementById('pageTitle').innerText = u.title;
+  document.getElementById('lblType').innerText = u.lblType;
+  document.getElementById('optNikah').innerText = u.nikah;
+  document.getElementById('optAqiqah').innerText = u.aqiqah;
+  document.getElementById('optMajlis').innerText = u.majlis;
+  document.getElementById('optIftar').innerText = u.iftar;
+  document.getElementById('optApp').innerText = u.app;
+  document.getElementById('lblHost').innerText = u.lblHost;
+  document.getElementById('hostInput').placeholder = u.phHost;
+  document.getElementById('lblGuest').innerText = u.lblGuest;
+  document.getElementById('guestInput').placeholder = u.phGuest;
+  document.getElementById('lblDate').innerText = u.lblDate;
+  document.getElementById('dateInput').placeholder = u.phDate;
+  document.getElementById('lblTime').innerText = u.lblTime;
+  document.getElementById('timeInput').placeholder = u.phTime;
+  document.getElementById('lblVenue').innerText = u.lblVenue;
+  document.getElementById('venueInput').placeholder = u.phVenue;
+  document.getElementById('btnWa').innerText = u.wa;
+  document.getElementById('btnImg').innerText = u.img;
+  document.getElementById('btnPr').innerText = u.pr;
+  document.getElementById('cardFooter').innerText = u.footer;
+  updateCard();
+}
+
+function updateCard() {
+  const t = document.getElementById('typeSelect').value;
+  const tpl = templates[t][curLang];
+  const host = document.getElementById('hostInput').value.trim();
+  const guest = document.getElementById('guestInput').value.trim();
+  const date = document.getElementById('dateInput').value.trim();
+  const time = document.getElementById('timeInput').value.trim();
+  const venue = document.getElementById('venueInput').value.trim();
+
+  document.getElementById('cardBadge').innerText = tpl.badge;
+  let bodyTxt = tpl.body;
+  if (guest) bodyTxt += "\n\n✨ " + guest;
+  document.getElementById('cardBody').innerText = bodyTxt;
+
+  let meta = [];
+  if (date) meta.push("📅 " + date);
+  if (time) meta.push("⏰ " + time);
+  if (venue) meta.push("📍 " + venue);
+  if (host) meta.push((curLang==='hi'?"👤 दाई: ":curLang==='en'?"👤 Host: ":"👤 منجانب: ") + host);
+  document.getElementById('cardMeta').innerText = meta.length ? meta.join("\n") : (curLang==='hi'?"ऊपर विवरण भरें...":curLang==='en'?"Fill details above...":"اوپر تفصیلات درج کریں...");
+}
+
+function shareWhatsApp() {
+  const msg = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\n*" + document.getElementById('cardBadge').innerText + "*\n\n" +
+    document.getElementById('cardBody').innerText + "\n\n" +
+    document.getElementById('cardMeta').innerText + "\n\n📲 https://github.io";
+  window.open("https://whatsapp.com" + encodeURIComponent(msg), "_blank");
+}
+
+function downloadImage() {
+  const c = document.getElementById('cardCanvas');
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = "#061c14"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.strokeStyle = "#e5b84b"; ctx.lineWidth = 10; ctx.strokeRect(28, 28, c.width - 56, c.height - 56);
+  ctx.lineWidth = 3; ctx.strokeRect(44, 44, c.width - 88, c.height - 88);
+
+  ctx.fillStyle = "#e5b84b"; ctx.textAlign = "center";
+  ctx.font = "bold 42px sans-serif";
+  ctx.fillText("بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", c.width / 2, 125);
+  ctx.font = "bold 36px sans-serif";
+  ctx.fillText(document.getElementById('cardBadge').innerText, c.width / 2, 200);
+
+  ctx.fillStyle = "#ffffff"; ctx.font = "30px sans-serif";
+  const lines = (document.getElementById('cardBody').innerText + "\n\n" + document.getElementById('cardMeta').innerText).split("\n");
+  let y = 290;
+  lines.forEach(line => {
+    ctx.fillText(line.slice(0, 52), c.width / 2, y);
+    y += 54;
+  });
+
+  ctx.fillStyle = "#a3c2b5"; ctx.font = "24px sans-serif";
+  ctx.fillText(document.getElementById('cardFooter').innerText, c.width / 2, c.height - 75);
+
+  const a = document.createElement('a');
+  a.download = "Shahi-Invitation-Card.png";
+  a.href = c.toDataURL("image/png");
+  a.click();
+}
+
+updateCard();
+</script>
+</body>
+</html>
+
