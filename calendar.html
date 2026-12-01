@@ -1074,6 +1074,41 @@ document.querySelectorAll('button').forEach(b => {
   if (txt === 'English') b.addEventListener('click', () => syncLocLang('en'));
 });
 </script>
+<script>
+(function(){
+  const dd = document.getElementById('cityDropdown');
+  if (dd && !dd.querySelector('option[value="Kathora Bazar"]')) {
+    const o4 = new Option('جالنہ (Jalna)', 'Jalna');
+    const o3 = new Option('بھوکردن، ضلع جالنہ (Bhokardan)', 'Bhokardan');
+    const o2 = new Option('داناپور، تعلقہ بھوکردن، ضلع جالنہ (Danapur)', 'Danapur');
+    const o1 = new Option('⭐ کٹھورا بازار، تعلقہ بھوکردن، ضلع جالنہ (Kathora Bazar)', 'Kathora Bazar');
+    dd.insertBefore(o4, dd.options[1]);
+    dd.insertBefore(o3, dd.options[1]);
+    dd.insertBefore(o2, dd.options[1]);
+    dd.insertBefore(o1, dd.options[1]);
+  }
+  const origGetCity = window.getCityPrayers;
+  window.getCityPrayers = function(city) {
+    if (city === 'Kathora Bazar' || city === 'Danapur') {
+      const sc = document.getElementById('maslakSelect')?.value || '1';
+      const st = document.getElementById('livePrayerStatus2');
+      if (st) st.innerText = '⏳ ' + city + ' کے اوقات لوڈ ہو رہے ہیں...';
+      const lat = city === 'Kathora Bazar' ? '20.24' : '20.21';
+      const lon = city === 'Kathora Bazar' ? '75.77' : '75.74';
+      fetch(API_BASE + 'timings?latitude=' + lat + '&longitude=' + lon + '&method=1&school=' + sc)
+        .then(r => r.json())
+        .then(d => { if (d.data && typeof showLiveTimings === 'function') showLiveTimings(d.data.timings, city + ' (بھوکردن، جالنہ)'); });
+      return;
+    }
+    if (typeof origGetCity === 'function') origGetCity(city);
+  };
+  const origLang = window.setLang;
+  window.setLang = function(l) {
+    if (typeof origLang === 'function') origLang(l);
+    if (typeof syncLocLang === 'function') syncLocLang(l);
+  };
+})();
+</script>
 
 </body>
 </html>
