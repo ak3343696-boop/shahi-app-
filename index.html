@@ -441,6 +441,22 @@ function calcAge() {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 })();
+</script><script>
+(function(){
+  const invBtn = document.createElement('button');
+  invBtn.innerHTML = '💌 اسلامی دعوت نامہ میکر (Invitation Maker)';
+  invBtn.style.cssText = 'display:block;width:92%;max-width:480px;margin:12px auto;padding:13px;background:linear-gradient(135deg,#e5b84b,#f59e0b);color:#051810;border:none;border-radius:14px;font-weight:bold;font-size:1.05rem;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(0,0,0,0.3);';
+  invBtn.onclick = () => location.href = 'invitation.html';
+  const target = document.querySelector('.grid, .cards, .menu, main') || document.body;
+  target.parentNode.insertBefore(invBtn, target.nextSibling);
+
+  const prBtn = document.createElement('button');
+  prBtn.innerHTML = '🖨️ پرنٹ (Print)';
+  prBtn.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:9999;background:#0d3023;color:#e5b84b;border:1.5px solid #e5b84b;border-radius:20px;padding:7px 14px;font-weight:bold;font-size:0.85rem;cursor:pointer;font-family:inherit;box-shadow:0 3px 10px rgba(0,0,0,0.4);';
+  prBtn.onclick = () => window.print();
+  document.body.appendChild(prBtn);
+})();
 </script>
+
 </body>
 </html>
