@@ -1240,6 +1240,94 @@ document.querySelectorAll('button').forEach(b => {
   }, 500);
 })();
 </script>
+<script>
+(function(){
+  const box = document.getElementById('indiaCitySelectBox');
+  if (box && !document.getElementById('boxLangBar')) {
+    const bar = document.createElement('div');
+    bar.id = 'boxLangBar';
+    bar.style.cssText = 'display:flex;justify-content:center;gap:6px;margin-bottom:8px;';
+    bar.innerHTML = `
+      <button type="button" onclick="setBoxLang('ur')" style="background:#e5b84b;color:#051810;border:none;border-radius:12px;padding:3px 12px;font-weight:bold;cursor:pointer;">اردو</button>
+      <button type="button" onclick="setBoxLang('hi')" style="background:#051810;color:#e5b84b;border:1px solid #e5b84b;border-radius:12px;padding:3px 12px;font-weight:bold;cursor:pointer;">हिन्दी</button>
+      <button type="button" onclick="setBoxLang('en')" style="background:#051810;color:#e5b84b;border:1px solid #e5b84b;border-radius:12px;padding:3px 12px;font-weight:bold;cursor:pointer;">English</button>
+    `;
+    box.insertBefore(bar, box.firstChild);
+  }
+
+  window.setBoxLang = function(l) {
+    const b = document.getElementById('indiaCitySelectBox');
+    const titleDiv = b ? b.children : null;
+    const vt = document.getElementById('vTitle');
+    const vi = document.getElementById('villageInput');
+    const vb = document.getElementById('vSearchBtn');
+    const st = document.getElementById('livePrayerStatus2');
+    const ms = document.getElementById('maslakSelect');
+    const dd = document.getElementById('cityDropdown');
+    const gps = b ? b.querySelector('button:not([onclick*="setBoxLang"])') : null;
+
+    if (l === 'hi') {
+      if (titleDiv) titleDiv.innerText = '📍 मसलक और भारत का शहर चुनें (या GPS दबाएं)';
+      if (gps) gps.innerText = '📡 या GPS से मेरा सही स्थान खोजें';
+      if (vt) vt.innerText = '🏡 अपने गांव / कस्बे / तहसील का नाम लिखकर औक़ात निकालें';
+      if (vi) vi.placeholder = 'जैसे: अपने गांव या ज़िले का नाम लिखें...';
+      if (vb) vb.innerText = '🔍 खोजें';
+      if (st) st.innerText = 'ऊपर सूची से अपना शहर चुनें या GPS बटन दबाएं';
+      if (ms && ms.options.length >= 2) {
+        ms.options.text = '🕌 मसलक: हनफ़ी (Hanafi)';
+        ms.options.text = '🕌 मसलक: शाफ़ई / मालिकी / हम्बली';
+      }
+      if (dd) {
+        const k = dd.querySelector('option[value="Kathora Bazar"]');
+        const d = dd.querySelector('option[value="Danapur"]');
+        if (k) k.text = '⭐ कठोरा बाज़ार, तह. भोकरदन, ज़िला जालना';
+        if (d) d.text = 'दानापुर, तह. भोकरदन, ज़िला जालना';
+      }
+    } else if (l === 'en') {
+      if (titleDiv) titleDiv.innerText = '📍 Select Maslak & Indian City (or Tap GPS)';
+      if (gps) gps.innerText = '📡 Or Detect My Exact Location via GPS';
+      if (vt) vt.innerText = '🏡 Search Any Village / Town / Tehsil in India';
+      if (vi) vi.placeholder = 'Enter your village or town name...';
+      if (vb) vb.innerText = '🔍 Search';
+      if (st) st.innerText = 'Select your city above or tap GPS button';
+      if (ms && ms.options.length >= 2) {
+        ms.options.text = '🕌 Maslak: Hanafi';
+        ms.options.text = '🕌 Maslak: Shafi’i / Maliki / Hanbali';
+      }
+      if (dd) {
+        const k = dd.querySelector('option[value="Kathora Bazar"]');
+        const d = dd.querySelector('option[value="Danapur"]');
+        if (k) k.text = '⭐ Kathora Bazar, Tq. Bhokardan, Dist. Jalna';
+        if (d) d.text = 'Danapur, Tq. Bhokardan, Dist. Jalna';
+      }
+    } else {
+      if (titleDiv) titleDiv.innerText = '📍 مسلک اور ہندوستان کا شہر منتخب کریں (یا GPS دبائیں)';
+      if (gps) gps.innerText = '📡 یا GPS سے میرا درست مقام تلاش کریں';
+      if (vt) vt.innerText = '🏡 اپنے گاؤں / قصبے / تحصیل کا نام لکھ کر اوقات نکالیں';
+      if (vi) vi.placeholder = 'مثلاً: اپنے گاؤں یا ضلع کا نام لکھیں...';
+      if (vb) vb.innerText = '🔍 تلاش کریں';
+      if (st) st.innerText = 'اوپر فہرست سے اپنا شہر چنیں یا GPS بٹن دبائیں';
+      if (ms && ms.options.length >= 2) {
+        ms.options.text = '🕌 مسلک: حنفی (Hanafi)';
+        ms.options.text = '🕌 مسلک: شافعی / مالکی / حنبلی';
+      }
+      if (dd) {
+        const k = dd.querySelector('option[value="Kathora Bazar"]');
+        const d = dd.querySelector('option[value="Danapur"]');
+        if (k) k.text = '⭐ کٹھورا بازار، تعلقہ بھوکردن، ضلع جالنہ';
+        if (d) d.text = 'داناپور، تعلقہ بھوکردن، ضلع جالنہ';
+      }
+    }
+  };
+
+  setInterval(function(){
+    const isLtr = document.documentElement.dir === 'ltr' || document.body.classList.contains('ltr');
+    const txt = document.body.innerText;
+    if (isLtr) setBoxLang('en');
+    else if (txt.includes('सहरी') || txt.includes('इफ़्तार') || txt.includes('नमाज़')) setBoxLang('hi');
+  }, 600);
+})();
+</script>
 
 </body>
 </html>
