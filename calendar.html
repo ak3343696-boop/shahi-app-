@@ -1109,6 +1109,59 @@ document.querySelectorAll('button').forEach(b => {
   };
 })();
 </script>
+<script>
+(function(){
+  const dd = document.getElementById('cityDropdown');
+  if (dd && !dd.querySelector('option[value="Kathora Bazar"]')) {
+    const o4 = new Option('جالنہ (Jalna)', 'Jalna');
+    const o3 = new Option('بھوکردن، ضلع جالنہ (Bhokardan)', 'Bhokardan');
+    const o2 = new Option('داناپور، تعلقہ بھوکردن، ضلع جالنہ (Danapur)', 'Danapur');
+    const o1 = new Option('⭐ کٹھورا بازار، تعلقہ بھوکردن، ضلع جالنہ (Kathora Bazar)', 'Kathora Bazar');
+    dd.prepend(o4);
+    dd.prepend(o3);
+    dd.prepend(o2);
+    dd.prepend(o1);
+    dd.selectedIndex = 0;
+  }
+
+  window.getCityPrayers = function(city) {
+    if (!city) return;
+    lastMode = 'city'; lastVal = city;
+    const sc = document.getElementById('maslakSelect')?.value || '1';
+    const st = document.getElementById('livePrayerStatus2');
+    if (st) st.innerText = '⏳ ' + city + ' کے اوقات لوڈ ہو رہے ہیں...';
+    let url = API_BASE + 'timingsByCity?city=' + encodeURIComponent(city) + '&country=India&method=1&school=' + sc;
+    if (city === 'Kathora Bazar') url = API_BASE + 'timings?latitude=20.24&longitude=75.77&method=1&school=' + sc;
+    if (city === 'Danapur') url = API_BASE + 'timings?latitude=20.21&longitude=75.74&method=1&school=' + sc;
+    fetch(url).then(r => r.json()).then(d => {
+      if (d.data && typeof showLiveTimings === 'function') showLiveTimings(d.data.timings, city);
+    });
+  };
+
+  function applyFullLang(l) {
+    if (typeof syncLocLang === 'function') syncLocLang(l);
+    const ms = document.getElementById('maslakSelect');
+    const ddEl = document.getElementById('cityDropdown');
+    if (ms && ms.options.length >= 2) {
+      ms.options.text = l === 'hi' ? '🕌 मसलक: हनफ़ी (Hanafi)' : l === 'en' ? '🕌 Maslak: Hanafi' : '🕌 مسلک: حنفی (Hanafi)';
+      ms.options.text = l === 'hi' ? '🕌 मसलक: शाफ़ई / मालिकी / हम्बली' : l === 'en' ? '🕌 Maslak: Shafi’i / Maliki / Hanbali' : '🕌 مسلک: شافعی / مالکی / حنبلی';
+    }
+    if (ddEl) {
+      const k = ddEl.querySelector('option[value="Kathora Bazar"]');
+      const d = ddEl.querySelector('option[value="Danapur"]');
+      if (k) k.text = l === 'hi' ? '⭐ कठोरा बाज़ार, तह. भोकरदन, ज़िला जालना' : l === 'en' ? '⭐ Kathora Bazar, Tq. Bhokardan, Dist. Jalna' : '⭐ کٹھورا بازار، تعلقہ بھوکردن، ضلع جالنہ';
+      if (d) d.text = l === 'hi' ? 'दानापुर, तह. भोकरदन, ज़िला जालना' : l === 'en' ? 'Danapur, Tq. Bhokardan, Dist. Jalna' : 'داناپور، تعلقہ بھوکردن، ضلع جالنہ';
+    }
+  }
+
+  document.addEventListener('click', function(e) {
+    const t = (e.target.innerText || '').trim();
+    if (t === 'اردو') setTimeout(() => applyFullLang('ur'), 80);
+    if (t === 'हिन्दी') setTimeout(() => applyFullLang('hi'), 80);
+    if (t === 'English') setTimeout(() => applyFullLang('en'), 80);
+  });
+})();
+</script>
 
 </body>
 </html>
