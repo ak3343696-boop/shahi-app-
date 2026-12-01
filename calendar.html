@@ -997,6 +997,83 @@ getGPSPrayers = function() {
 </script>
 <script>API_BASE = ['https:/','://aladhan.com','v1',''].join('/');</script>
 <script>API_BASE = 'https://' + 'api.' + 'aladhan' + '.com/v1/';</script>
+<div id="villageSearchWrap" style="max-width:600px;margin:10px auto;background:#0d3023;border:1.5px solid #e5b84b;border-radius:16px;padding:12px;color:#f3f7f4;">
+  <div id="vTitle" style="color:#e5b84b;font-weight:bold;font-size:0.98rem;text-align:center;margin-bottom:6px;">🏡 اپنے گاؤں / قصبے / تحصیل کا نام لکھ کر اوقات نکالیں</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+    <input type="text" id="villageInput" placeholder="مثلاً: اپنے گاؤں یا ضلع کا نام لکھیں..." style="flex:2;min-width:160px;padding:9px;border-radius:10px;border:1px solid #e5b84b;background:#051810;color:#fff;font-family:inherit;">
+    <button id="vSearchBtn" onclick="searchVillagePrayers()" style="flex:1;min-width:100px;background:#e5b84b;color:#051810;border:none;border-radius:10px;padding:9px;font-weight:bold;cursor:pointer;font-family:inherit;">🔍 تلاش کریں</button>
+  </div>
+</div>
+<script>
+(function(){
+  const dd = document.getElementById('cityDropdown');
+  if (dd) {
+    const grp = document.createElement('optgroup');
+    grp.label = '⭐ خاص مقامات (تعلقہ بھوکردن، ضلع جالنہ)';
+    grp.innerHTML = `
+      <option value="Kathora Bazar, Bhokardan, Jalna">کٹھورا بازار، تعلقہ بھوکردن، ضلع جالنہ (Kathora Bazar)</option>
+      <option value="Danapur, Bhokardan, Jalna">داناپور، تعلقہ بھوکردن، ضلع جالنہ (Danapur)</option>
+      <option value="Bhokardan, Jalna">بھوکردن، ضلع جالنہ (Bhokardan)</option>
+      <option value="Jalna, Maharashtra">جالنہ (Jalna)</option>
+    `;
+    dd.insertBefore(grp, dd.options[1] || null);
+  }
+})();
+
+const GEO_BASE = 'https://' + 'nominatim.' + 'openstreetmap' + '.org/search?format=json&limit=1&countrycodes=in&q=';
+function searchVillagePrayers() {
+  const q = document.getElementById('villageInput').value.trim();
+  if (!q) return;
+  const st = document.getElementById('livePrayerStatus2');
+  if (st) st.innerText = '⏳ ' + q + ' تلاش کیا جا رہا ہے...';
+  fetch(GEO_BASE + encodeURIComponent(q))
+    .then(r => r.json())
+    .then(arr => {
+      if (!arr || !arr.length) {
+        if (st) st.innerText = '⚠️ گاؤں نہیں ملا، ساتھ میں ضلع یا ریاست کا نام بھی لکھیں';
+        return;
+      }
+      const lat = arr[0].lat, lon = arr[0].lon;
+      const sc = document.getElementById('maslakSelect')?.value || '1';
+      fetch(API_BASE + 'timings?latitude=' + lat + '&longitude=' + lon + '&method=1&school=' + sc)
+        .then(r => r.json())
+        .then(d => { if (d.data && typeof showLiveTimings === 'function') showLiveTimings(d.data.timings, q); });
+    });
+}
+
+function syncLocLang(l) {
+  const box = document.getElementById('indiaCitySelectBox');
+  const vt = document.getElementById('vTitle');
+  const vi = document.getElementById('villageInput');
+  const vb = document.getElementById('vSearchBtn');
+  const gps = document.querySelector('#indiaCitySelectBox button');
+  if (l === 'hi') {
+    if (box) box.firstElementChild.innerText = '📍 मसलक और भारत का शहर चुनें (या GPS दबाएं)';
+    if (gps) gps.innerText = '📡 या GPS से मेरा सही स्थान खोजें';
+    if (vt) vt.innerText = '🏡 अपने गांव / कस्बे / तहसील का नाम लिखकर औक़ात निकालें';
+    if (vi) vi.placeholder = 'जैसे: अपने गांव या ज़िले का नाम लिखें...';
+    if (vb) vb.innerText = '🔍 खोजें';
+  } else if (l === 'en') {
+    if (box) box.firstElementChild.innerText = '📍 Select Maslak & Indian City (or Tap GPS)';
+    if (gps) gps.innerText = '📡 Or Detect My Exact Location via GPS';
+    if (vt) vt.innerText = '🏡 Search Any Village / Town / Tehsil in India';
+    if (vi) vi.placeholder = 'Enter your village or town name...';
+    if (vb) vb.innerText = '🔍 Search';
+  } else {
+    if (box) box.firstElementChild.innerText = '📍 مسلک اور ہندوستان کا شہر منتخب کریں (یا GPS دبائیں)';
+    if (gps) gps.innerText = '📡 یا GPS سے میرا درست مقام تلاش کریں';
+    if (vt) vt.innerText = '🏡 اپنے گاؤں / قصبے / تحصیل کا نام لکھ کر اوقات نکالیں';
+    if (vi) vi.placeholder = 'مثلاً: اپنے گاؤں یا ضلع کا نام لکھیں...';
+    if (vb) vb.innerText = '🔍 تلاش کریں';
+  }
+}
+document.querySelectorAll('button').forEach(b => {
+  const txt = b.innerText.trim();
+  if (txt === 'اردو') b.addEventListener('click', () => syncLocLang('ur'));
+  if (txt === 'हिन्दी') b.addEventListener('click', () => syncLocLang('hi'));
+  if (txt === 'English') b.addEventListener('click', () => syncLocLang('en'));
+});
+</script>
 
 </body>
 </html>
