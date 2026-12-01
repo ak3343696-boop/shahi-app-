@@ -1,12 +1,12 @@
-const CACHE_NAME = 'shahi-muhammad-v2';
+const CACHE_NAME = 'shahi-muhammad-v3';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/calendar.html',
-  '/quran.html',
-  '/hadith.html',
-  '/kalima.html',
-  '/manifest.json'
+  '/shahi-app-/',
+  '/shahi-app-/index.html',
+  '/shahi-app-/calendar.html',
+  '/shahi-app-/quran.html',
+  '/shahi-app-/hadith.html',
+  '/shahi-app-/kalima.html',
+  '/shahi-app-/manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
