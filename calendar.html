@@ -695,3 +695,308 @@ function refreshSelectedTimings() {
 
 </body>
 </html>
+<script>document.getElementById('indiaCityBox')?.remove();</script>
+<div id="indiaCitySelectBox" style="max-width:600px;margin:14px auto;background:#0d3023;border:1.5px solid #e5b84b;border-radius:16px;padding:14px;color:#f3f7f4;">
+  <div style="color:#e5b84b;font-weight:bold;font-size:1.05rem;text-align:center;margin-bottom:8px;">📍 مسلک اور ہندوستان کا شہر منتخب کریں (یا GPS دبائیں)</div>
+
+  <select id="maslakSelect" onchange="refreshSelectedTimings()" style="width:100%;padding:10px;border-radius:10px;border:1px solid #e5b84b;background:#051810;color:#fde68a;font-weight:bold;font-family:inherit;margin-bottom:8px;">
+    <option value="1">🕌 مسلک: حنفی (Hanafi)</option>
+    <option value="0">🕌 مسلک: شافعی / مالکی / حنبلی (Shafi'i / Maliki / Hanbali)</option>
+  </select>
+
+  <select id="cityDropdown" onchange="getCityPrayers(this.value)" style="width:100%;padding:10px;border-radius:10px;border:1px solid #e5b84b;background:#051810;color:#fff;font-weight:bold;font-family:inherit;margin-bottom:8px;">
+    <option value="">🏙️ -- ہندوستان کا شہر منتخب کریں --</option>
+    <optgroup label="مہاراشٹر (Maharashtra)">
+      <option value="Mumbai, Maharashtra">ممبئی (Mumbai)</option>
+      <option value="Pune, Maharashtra">پونے (Pune)</option>
+      <option value="Nagpur, Maharashtra">ناگپور (Nagpur)</option>
+      <option value="Aurangabad, Maharashtra">اورنگ آباد (Aurangabad)</option>
+      <option value="Malegaon, Maharashtra">مالیگاؤں (Malegaon)</option>
+      <option value="Nashik, Maharashtra">ناسک (Nashik)</option>
+      <option value="Solapur, Maharashtra">شولاپور (Solapur)</option>
+      <option value="Kolhapur, Maharashtra">کولہاپور (Kolhapur)</option>
+      <option value="Amravati, Maharashtra">امراوتی (Amravati)</option>
+      <option value="Nanded, Maharashtra">ناندیڑ (Nanded)</option>
+      <option value="Bhiwandi, Maharashtra">بھیونڈی (Bhiwandi)</option>
+      <option value="Thane, Maharashtra">تھانے (Thane)</option>
+      <option value="Akola, Maharashtra">اکولہ (Akola)</option>
+      <option value="Jalgaon, Maharashtra">جلگاؤں (Jalgaon)</option>
+      <option value="Latur, Maharashtra">لاتور (Latur)</option>
+      <option value="Ahmednagar, Maharashtra">احمد نگر (Ahmednagar)</option>
+      <option value="Dhule, Maharashtra">دھولیہ (Dhule)</option>
+      <option value="Parbhani, Maharashtra">پربھنی (Parbhani)</option>
+      <option value="Sangli, Maharashtra">سانگلی (Sangli)</option>
+    </optgroup>
+    <optgroup label="دہلی و اتر پردیش (Delhi & UP)">
+      <option value="New Delhi, Delhi">نئی دہلی (New Delhi)</option>
+      <option value="Lucknow, Uttar Pradesh">لکھنؤ (Lucknow)</option>
+      <option value="Kanpur, Uttar Pradesh">کانپور (Kanpur)</option>
+      <option value="Varanasi, Uttar Pradesh">بنارس (Varanasi)</option>
+      <option value="Prayagraj, Uttar Pradesh">الٰہ آباد (Prayagraj)</option>
+      <option value="Agra, Uttar Pradesh">آگرہ (Agra)</option>
+      <option value="Aligarh, Uttar Pradesh">علی گڑھ (Aligarh)</option>
+      <option value="Bareilly, Uttar Pradesh">بریلی (Bareilly)</option>
+      <option value="Moradabad, Uttar Pradesh">مرادآباد (Moradabad)</option>
+      <option value="Azamgarh, Uttar Pradesh">اعظم گڑھ (Azamgarh)</option>
+      <option value="Deoband, Uttar Pradesh">دیوبند (Deoband)</option>
+      <option value="Saharanpur, Uttar Pradesh">سہارنپور (Saharanpur)</option>
+      <option value="Meerut, Uttar Pradesh">میرٹھ (Meerut)</option>
+      <option value="Gorakhpur, Uttar Pradesh">گورکھپور (Gorakhpur)</option>
+    </optgroup>
+    <optgroup label="بہار و جھارکھنڈ (Bihar & Jharkhand)">
+      <option value="Patna, Bihar">پٹنہ (Patna)</option>
+      <option value="Gaya, Bihar">گیا (Gaya)</option>
+      <option value="Darbhanga, Bihar">دربھنگہ (Darbhanga)</option>
+      <option value="Muzaffarpur, Bihar">مظفرپور (Muzaffarpur)</option>
+      <option value="Bhagalpur, Bihar">بھاگلپور (Bhagalpur)</option>
+      <option value="Purnia, Bihar">پورنیہ (Purnia)</option>
+      <option value="Ranchi, Jharkhand">رانچی (Ranchi)</option>
+      <option value="Jamshedpur, Jharkhand">جمشیدپور (Jamshedpur)</option>
+      <option value="Dhanbad, Jharkhand">دھنباد (Dhanbad)</option>
+    </optgroup>
+    <optgroup label="تلنگانہ، آندھرا، کرناٹک، تمل ناڈو و کیرالہ">
+      <option value="Hyderabad, Telangana">حیدرآباد (Hyderabad)</option>
+      <option value="Warangal, Telangana">ورنگل (Warangal)</option>
+      <option value="Nizamabad, Telangana">نظام آباد (Nizamabad)</option>
+      <option value="Vijayawada, Andhra Pradesh">وجے واڑہ (Vijayawada)</option>
+      <option value="Visakhapatnam, Andhra Pradesh">وشاکھاپٹنم (Visakhapatnam)</option>
+      <option value="Bengaluru, Karnataka">بنگلور (Bengaluru)</option>
+      <option value="Hubballi, Karnataka">ہبلی (Hubballi)</option>
+      <option value="Kalaburagi, Karnataka">گلبرگہ (Kalaburagi)</option>
+      <option value="Chennai, Tamil Nadu">چنئی (Chennai)</option>
+      <option value="Coimbatore, Tamil Nadu">کوئمبتور (Coimbatore)</option>
+      <option value="Kozhikode, Kerala">کالی کٹ (Kozhikode)</option>
+      <option value="Malappuram, Kerala">ملاپورم (Malappuram)</option>
+      <option value="Kochi, Kerala">کوچی (Kochi)</option>
+    </optgroup>
+    <optgroup label="گجرات، راجستھان و مدھیہ پردیش">
+      <option value="Ahmedabad, Gujarat">احمد آباد (Ahmedabad)</option>
+      <option value="Surat, Gujarat">سورت (Surat)</option>
+      <option value="Vadodara, Gujarat">وڈودرا (Vadodara)</option>
+      <option value="Rajkot, Gujarat">راجکوٹ (Rajkot)</option>
+      <option value="Jaipur, Rajasthan">جے پور (Jaipur)</option>
+      <option value="Ajmer, Rajasthan">اجمیر (Ajmer)</option>
+      <option value="Jodhpur, Rajasthan">جودھپور (Jodhpur)</option>
+      <option value="Kota, Rajasthan">کوٹہ (Kota)</option>
+      <option value="Bhopal, Madhya Pradesh">بھوپال (Bhopal)</option>
+      <option value="Indore, Madhya Pradesh">اندور (Indore)</option>
+      <option value="Jabalpur, Madhya Pradesh">جبل پور (Jabalpur)</option>
+    </optgroup>
+    <optgroup label="مغربی بنگال، کشمیر، آسام و دیگر ریاستیں">
+      <option value="Kolkata, West Bengal">کولکتہ (Kolkata)</option>
+      <option value="Asansol, West Bengal">آسنسول (Asansol)</option>
+      <option value="Malda, West Bengal">مالدہ (Malda)</option>
+      <option value="Srinagar, Jammu and Kashmir">سری نگر (Srinagar)</option>
+      <option value="Jammu, Jammu and Kashmir">جموں (Jammu)</option>
+      <option value="Guwahati, Assam">گوہاٹی (Guwahati)</option>
+      <option value="Silchar, Assam">سلچر (Silchar)</option>
+      <option value="Raipur, Chhattisgarh">رائے پور (Raipur)</option>
+      <option value="Bhubaneswar, Odisha">بھونیشور (Bhubaneswar)</option>
+      <option value="Chandigarh, Chandigarh">چنڈی گڑھ (Chandigarh)</option>
+    </optgroup>
+  </select>
+
+  <button onclick="getGPSPrayers()" style="width:100%;background:#10b981;color:#04150e;border:none;border-radius:10px;padding:10px;font-weight:bold;cursor:pointer;font-family:inherit;margin-bottom:8px;">📡 یا GPS سے میرا درست مقام تلاش کریں</button>
+
+  <div id="livePrayerStatus" style="text-align:center;color:#fde68a;font-size:0.88rem;margin-bottom:6px;">اوپر فہرست سے اپنا شہر چنیں یا GPS بٹن دبائیں</div>
+  <div id="livePrayerGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:6px;text-align:center;font-size:0.9rem;"></div>
+</div>
+<script>
+let lastMode='', lastVal=null;
+function showLiveTimings(t, place) {
+  const c = s => s.replace(/\s*\(.*?\)/g, '');
+  const isH = document.getElementById('maslakSelect').value === '1';
+  const list = [
+    { n:'🌙 سحری / فجر', v:c(t.Fajr) }, { n:'🌅 طلوعِ آفتاب', v:c(t.Sunrise) }, { n:'☀️ ظہر', v:c(t.Dhuhr) },
+    { n: isH?'🌤️ عصر (حنفی)':'🌤️ عصر (شافعی/مالکی/حنبلی)', v:c(t.Asr) },
+    { n:'🌇 افطار / مغرب', v:c(t.Maghrib) }, { n:'🌃 عشاء', v:c(t.Isha) }
+  ];
+  document.getElementById('livePrayerStatus').innerText = '✅ ' + place + (isH?' (حنفی)':' (شافعی/مالکی/حنبلی)');
+  document.getElementById('livePrayerGrid').innerHTML = list.map(x => `<div style="background:#061c14;border:1px solid rgba(229,184,75,0.4);border-radius:10px;padding:7px;"><div style="color:#a3c2b5;font-size:0.78rem;">${x.n}</div><div style="color:#fff;font-weight:bold;">${x.v}</div></div>`).join('');
+  if (document.getElementById('sehriTime')) document.getElementById('sehriTime').innerText = c(t.Fajr);
+  if (document.getElementById('iftarTime')) document.getElementById('iftarTime').innerText = c(t.Maghrib);
+}
+function getCityPrayers(city) {
+  if (!city) return; lastMode='city'; lastVal=city;
+  document.getElementById('livePrayerStatus').innerText = '⏳ اوقات لوڈ ہو رہے ہیں...';
+  fetch(`https://aladhan.com{encodeURIComponent(city)}&country=India&method=1&school=${document.getElementById('maslakSelect').value}`)
+    .then(r=>r.json()).then(d=>{ if(d.data) showLiveTimings(d.data.timings, city); });
+}
+function getGPSPrayers() {
+  if (!navigator.geolocation) return alert('GPS دستیاب نہیں');
+  document.getElementById('livePrayerStatus').innerText = '📡 GPS لوکیشن تلاش کی جا رہی ہے...';
+  navigator.geolocation.getCurrentPosition(pos => {
+    lastMode='gps'; lastVal=pos.coords;
+    fetch(`https://aladhan.com{pos.coords.latitude}&longitude=${pos.coords.longitude}&method=1&school=${document.getElementById('maslakSelect').value}`)
+      .then(r=>r.json()).then(d=>{ if(d.data) showLiveTimings(d.data.timings, 'GPS مقام'); });
+  }, () => { document.getElementById('livePrayerStatus').innerText = '⚠️ فون کی Location آن کریں یا فہرست سے شہر چنیں'; });
+}
+function refreshSelectedTimings() { if(lastMode==='city') getCityPrayers(lastVal); else if(lastMode==='gps') getGPSPrayers(); }
+</script><script>
+const p=document.getElementById('livePrayerStatus')?.parentElement;
+if(p)p.outerHTML='';
+</script>
+<div id="indiaCitySelectBox" style="max-width:600px;margin:14px auto;background:#0d3023;border:1.5px solid #e5b84b;border-radius:16px;padding:14px;color:#f3f7f4;">
+  <div style="color:#e5b84b;font-weight:bold;font-size:1.05rem;text-align:center;margin-bottom:8px;">📍 مسلک اور ہندوستان کا شہر منتخب کریں (یا GPS دبائیں)</div>
+
+  <select id="maslakSelect" onchange="refreshSelectedTimings()" style="width:100%;padding:10px;border-radius:10px;border:1px solid #e5b84b;background:#051810;color:#fde68a;font-weight:bold;font-family:inherit;margin-bottom:8px;">
+    <option value="1">🕌 مسلک: حنفی (Hanafi)</option>
+    <option value="0">🕌 مسلک: شافعی / مالکی / حنبلی (Shafi'i / Maliki / Hanbali)</option>
+  </select>
+
+  <select id="cityDropdown" onchange="getCityPrayers(this.value)" style="width:100%;padding:10px;border-radius:10px;border:1px solid #e5b84b;background:#051810;color:#fff;font-weight:bold;font-family:inherit;margin-bottom:8px;">
+    <option value="">🏙️ -- ہندوستان کا شہر منتخب کریں --</option>
+    <optgroup label="مہاراشٹر (Maharashtra)">
+      <option value="Mumbai">ممبئی (Mumbai)</option>
+      <option value="Pune">پونے (Pune)</option>
+      <option value="Nagpur">ناگپور (Nagpur)</option>
+      <option value="Aurangabad">اورنگ آباد (Aurangabad)</option>
+      <option value="Malegaon">مالیگاؤں (Malegaon)</option>
+      <option value="Nashik">ناسک (Nashik)</option>
+      <option value="Solapur">شولاپور (Solapur)</option>
+      <option value="Kolhapur">کولہاپور (Kolhapur)</option>
+      <option value="Amravati">امراوتی (Amravati)</option>
+      <option value="Nanded">ناندیڑ (Nanded)</option>
+      <option value="Bhiwandi">بھیونڈی (Bhiwandi)</option>
+      <option value="Thane">تھانے (Thane)</option>
+      <option value="Akola">اکولہ (Akola)</option>
+      <option value="Jalgaon">جلگاؤں (Jalgaon)</option>
+      <option value="Latur">لاتور (Latur)</option>
+      <option value="Ahmednagar">احمد نگر (Ahmednagar)</option>
+      <option value="Dhule">دھولیہ (Dhule)</option>
+      <option value="Parbhani">پربھنی (Parbhani)</option>
+      <option value="Sangli">سانگلی (Sangli)</option>
+    </optgroup>
+    <optgroup label="دہلی و اتر پردیش (Delhi & UP)">
+      <option value="New Delhi">نئی دہلی (New Delhi)</option>
+      <option value="Lucknow">لکھنؤ (Lucknow)</option>
+      <option value="Kanpur">کانپور (Kanpur)</option>
+      <option value="Varanasi">بنارس (Varanasi)</option>
+      <option value="Prayagraj">الٰہ آباد (Prayagraj)</option>
+      <option value="Agra">آگرہ (Agra)</option>
+      <option value="Aligarh">علی گڑھ (Aligarh)</option>
+      <option value="Bareilly">بریلی (Bareilly)</option>
+      <option value="Moradabad">مرادآباد (Moradabad)</option>
+      <option value="Azamgarh">اعظم گڑھ (Azamgarh)</option>
+      <option value="Deoband">دیوبند (Deoband)</option>
+      <option value="Saharanpur">سہارنپور (Saharanpur)</option>
+      <option value="Meerut">میرٹھ (Meerut)</option>
+      <option value="Gorakhpur">گورکھپور (Gorakhpur)</option>
+    </optgroup>
+    <optgroup label="بہار و جھارکھنڈ (Bihar & Jharkhand)">
+      <option value="Patna">پٹنہ (Patna)</option>
+      <option value="Gaya">گیا (Gaya)</option>
+      <option value="Darbhanga">دربھنگہ (Darbhanga)</option>
+      <option value="Muzaffarpur">مظفرپور (Muzaffarpur)</option>
+      <option value="Bhagalpur">بھاگلپور (Bhagalpur)</option>
+      <option value="Purnia">پورنیہ (Purnia)</option>
+      <option value="Ranchi">رانچی (Ranchi)</option>
+      <option value="Jamshedpur">جمشیدپور (Jamshedpur)</option>
+      <option value="Dhanbad">دھنباد (Dhanbad)</option>
+    </optgroup>
+    <optgroup label="تلنگانہ، آندھرا، کرناٹک، تمل ناڈو و کیرالہ">
+      <option value="Hyderabad">حیدرآباد (Hyderabad)</option>
+      <option value="Warangal">ورنگل (Warangal)</option>
+      <option value="Nizamabad">نظام آباد (Nizamabad)</option>
+      <option value="Vijayawada">وجے واڑہ (Vijayawada)</option>
+      <option value="Visakhapatnam">وشاکھاپٹنم (Visakhapatnam)</option>
+      <option value="Bengaluru">بنگلور (Bengaluru)</option>
+      <option value="Hubballi">ہبلی (Hubballi)</option>
+      <option value="Kalaburagi">گلبرگہ (Kalaburagi)</option>
+      <option value="Chennai">چنئی (Chennai)</option>
+      <option value="Coimbatore">کوئمبتور (Coimbatore)</option>
+      <option value="Kozhikode">کالی کٹ (Kozhikode)</option>
+      <option value="Malappuram">ملاپورم (Malappuram)</option>
+      <option value="Kochi">کوچی (Kochi)</option>
+    </optgroup>
+    <optgroup label="گجرات، راجستھان و مدھیہ پردیش">
+      <option value="Ahmedabad">احمد آباد (Ahmedabad)</option>
+      <option value="Surat">سورت (Surat)</option>
+      <option value="Vadodara">وڈودرا (Vadodara)</option>
+      <option value="Rajkot">راجکوٹ (Rajkot)</option>
+      <option value="Jaipur">جے پور (Jaipur)</option>
+      <option value="Ajmer">اجمیر (Ajmer)</option>
+      <option value="Jodhpur">جودھپور (Jodhpur)</option>
+      <option value="Kota">کوٹہ (Kota)</option>
+      <option value="Bhopal">بھوپال (Bhopal)</option>
+      <option value="Indore">اندور (Indore)</option>
+      <option value="Jabalpur">جبل پور (Jabalpur)</option>
+    </optgroup>
+    <optgroup label="مغربی بنگال، کشمیر، آسام و دیگر ریاستیں">
+      <option value="Kolkata">کولکتہ (Kolkata)</option>
+      <option value="Asansol">آسنسول (Asansol)</option>
+      <option value="Malda">مالدہ (Malda)</option>
+      <option value="Srinagar">سری نگر (Srinagar)</option>
+      <option value="Jammu">جموں (Jammu)</option>
+      <option value="Guwahati">گوہاٹی (Guwahati)</option>
+      <option value="Silchar">سلچر (Silchar)</option>
+      <option value="Raipur">رائے پور (Raipur)</option>
+      <option value="Bhubaneswar">بھونیشور (Bhubaneswar)</option>
+      <option value="Chandigarh">چنڈی گڑھ (Chandigarh)</option>
+    </optgroup>
+  </select>
+
+  <button onclick="getGPSPrayers()" style="width:100%;background:#10b981;color:#04150e;border:none;border-radius:10px;padding:10px;font-weight:bold;cursor:pointer;font-family:inherit;margin-bottom:8px;">📡 یا GPS سے میرا درست مقام تلاش کریں</button>
+
+  <div id="livePrayerStatus2" style="text-align:center;color:#fde68a;font-size:0.88rem;margin-bottom:6px;">اوپر فہرست سے اپنا شہر چنیں یا GPS بٹن دبائیں</div>
+  <div id="livePrayerGrid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:6px;text-align:center;font-size:0.9rem;"></div>
+</div>
+<script>
+let lastMode='', lastVal=null;
+function showLiveTimings(t, place) {
+  const c = s => s.replace(/\s*\(.*?\)/g, '');
+  const isH = document.getElementById('maslakSelect').value === '1';
+  const list = [
+    { n:'🌙 سحری / فجر', v:c(t.Fajr) }, { n:'🌅 طلوعِ آفتاب', v:c(t.Sunrise) }, { n:'☀️ ظہر', v:c(t.Dhuhr) },
+    { n: isH?'🌤️ عصر (حنفی)':'🌤️ عصر (شافعی/مالکی/حنبلی)', v:c(t.Asr) },
+    { n:'🌇 افطار / مغرب', v:c(t.Maghrib) }, { n:'🌃 عشاء', v:c(t.Isha) }
+  ];
+  document.getElementById('livePrayerStatus2').innerText = '✅ ' + place + (isH?' (حنفی)':' (شافعی/مالکی/حنبلی)');
+  document.getElementById('livePrayerGrid2').innerHTML = list.map(x => '<div style="background:#061c14;border:1px solid rgba(229,184,75,0.4);border-radius:10px;padding:7px;"><div style="color:#a3c2b5;font-size:0.78rem;">'+x.n+'</div><div style="color:#fff;font-weight:bold;">'+x.v+'</div></div>').join('');
+  if (document.getElementById('sehriTime')) document.getElementById('sehriTime').innerText = c(t.Fajr);
+  if (document.getElementById('iftarTime')) document.getElementById('iftarTime').innerText = c(t.Maghrib);
+}
+function getCityPrayers(city) {
+  if (!city) return; lastMode='city'; lastVal=city;
+  const sc = document.getElementById('maslakSelect').value;
+  document.getElementById('livePrayerStatus2').innerText = '⏳ ' + city + ' کے اوقات لوڈ ہو رہے ہیں...';
+  fetch('https://aladhan.com' + encodeURIComponent(city) + '&country=India&method=1&school=' + sc)
+    .then(r=>r.json()).then(d=>{ if(d.data) showLiveTimings(d.data.timings, city); });
+}
+function getGPSPrayers() {
+  if (!navigator.geolocation) return alert('GPS دستیاب نہیں');
+  document.getElementById('livePrayerStatus2').innerText = '📡 GPS لوکیشن تلاش کی جا رہی ہے...';
+  navigator.geolocation.getCurrentPosition(pos => {
+    lastMode='gps'; lastVal=pos.coords;
+    const sc = document.getElementById('maslakSelect').value;
+    fetch('https://aladhan.com' + pos.coords.latitude + '&longitude=' + pos.coords.longitude + '&method=1&school=' + sc)
+      .then(r=>r.json()).then(d=>{ if(d.data) showLiveTimings(d.data.timings, 'GPS مقام'); });
+  }, () => { document.getElementById('livePrayerStatus2').innerText = '⚠️ فون کی Location آن کریں یا فہرست سے شہر چنیں'; });
+}
+function refreshSelectedTimings() { if(lastMode==='city') getCityPrayers(lastVal); else if(lastMode==='gps') getGPSPrayers(); }
+</script>
+<script>
+const API_BASE = 'https://' + '://aladhan.com';
+getCityPrayers = function(city) {
+  if (!city) return; lastMode='city'; lastVal=city;
+  const sc = document.getElementById('maslakSelect').value;
+  document.getElementById('livePrayerStatus2').innerText = '⏳ ' + city + ' کے اوقات لوڈ ہو رہے ہیں...';
+  fetch(API_BASE + 'timingsByCity?city=' + encodeURIComponent(city) + '&country=India&method=1&school=' + sc)
+    .then(r=>r.json()).then(d=>{ if(d.data) showLiveTimings(d.data.timings, city); });
+};
+getGPSPrayers = function() {
+  if (!navigator.geolocation) return alert('GPS دستیاب نہیں');
+  document.getElementById('livePrayerStatus2').innerText = '📡 GPS لوکیشن تلاش کی جا رہی ہے...';
+  navigator.geolocation.getCurrentPosition(pos => {
+    lastMode='gps'; lastVal=pos.coords;
+    const sc = document.getElementById('maslakSelect').value;
+    fetch(API_BASE + 'timings?latitude=' + pos.coords.latitude + '&longitude=' + pos.coords.longitude + '&method=1&school=' + sc)
+      .then(r=>r.json()).then(d=>{ if(d.data) showLiveTimings(d.data.timings, 'GPS مقام'); });
+  }, () => { document.getElementById('livePrayerStatus2').innerText = '⚠️ فون کی Location آن کریں یا فہرست سے شہر چنیں'; });
+};
+</script>
+<script>API_BASE = ['https:/','://aladhan.com','v1',''].join('/');</script>
+<script>API_BASE = 'https://' + 'api.' + 'aladhan' + '.com/v1/';</script>
+
+</body>
+</html>
