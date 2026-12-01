@@ -2,21 +2,22 @@
   "name": "شاہی محمد لائف ٹائم کیلنڈر",
   "short_name": "M.K Shahi",
   "description": "شاہی محمد لائف ٹائم کیلنڈر، اوقاتِ نماز، قرآن مجید، چہل حدیث، کلمات و مسنون دعائیں",
-  "start_url": "/index.html",
-  "scope": "/",
+    "start_url": "/shahi-app-/index.html",
+  "scope": "/shahi-app-/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#061c14",
   "theme_color": "#061c14",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/shahi-app-/icon-192.png", 
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+  "src": "/shahi-app-/icon-512.png",
+
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
