@@ -457,6 +457,172 @@ function calcAge() {
   document.body.appendChild(prBtn);
 })();
 </script>
+<script>
+(function(){
+  document.getElementById('smartRecStudio')?.remove();
+  document.getElementById('globalSmartTeacherBar')?.remove();
+
+  const box = document.createElement('div');
+  box.id = 'smartRecStudio';
+  box.style.cssText = 'max-width:600px;margin:10px auto;background:#0d3023;border:1.5px solid #e5b84b;border-radius:16px;padding:12px;color:#f3f7f4;text-align:center;';
+  box.innerHTML = `
+    <div style="color:#e5b84b;font-weight:bold;font-size:1.05rem;margin-bottom:6px;">🎙️ اپنی ریکارڈنگ اور توڑ کر مشق اسٹوڈیو</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;">
+      <label style="display:inline-flex;align-items:center;gap:5px;background:#051810;border:1px solid #10b981;padding:6px 10px;border-radius:10px;font-size:0.84rem;color:#6ee7b7;cursor:pointer;">
+        <input type="checkbox" id="teacherModeCheck" checked> 👨‍🏫 توڑ کر پڑھائیں (بچے کا انتظار)
+      </label>
+      <select id="chunkSecSelect" style="background:#051810;color:#fde68a;border:1px solid #e5b84b;border-radius:10px;padding:5px 8px;font-size:0.84rem;font-family:inherit;">
+        <option value="3">ہر 3 سیکنڈ پر وقفہ</option>
+        <option value="4" selected>ہر 4 سیکنڈ پر وقفہ</option>
+        <option value="6">ہر 6 سیکنڈ پر وقفہ</option>
+      </select>
+    </div>
+    <input type="text" id="recTitleInput" placeholder="اپنی ریکارڈنگ کا نام لکھیں (مثلاً: حدیث ۱ / دعا)..." style="width:100%;padding:8px;border-radius:10px;border:1px solid #e5b84b;background:#051810;color:#fff;font-family:inherit;margin-bottom:8px;">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:6px;">
+      <button id="btnStartRec" onclick="startSmartRec()" style="background:#ef4444;color:#fff;border:none;border-radius:10px;padding:7px 12px;font-weight:bold;cursor:pointer;font-family:inherit;">🔴 ریکارڈنگ شروع</button>
+      <button id="btnStopRec" onclick="stopSmartRec()" disabled style="background:#64748b;color:#fff;border:none;border-radius:10px;padding:7px 12px;font-weight:bold;cursor:pointer;font-family:inherit;">⏹️ محفوظ کریں</button>
+      <button id="btnResumeNext" onclick="resumeNextChunk()" style="display:none;background:#10b981;color:#04150e;border:none;border-radius:10px;padding:7px 12px;font-weight:bold;cursor:pointer;font-family:inherit;">⏭️ آگے پڑھائیں</button>
+    </div>
+    <div id="recStatusMsg" style="font-size:0.86rem;color:#fde68a;font-weight:bold;">ریکارڈنگ کریں یا تلاوت/حدیث چلائیں—توڑ کر مشق ہوگی</div>
+    <div id="savedRecList" style="margin-top:8px;display:grid;gap:6px;text-align:right;"></div>
+  `;
+  document.body.insertBefore(box, document.body.firstChild);
+
+  let mediaRec = null, recChunks = [], recAudio = new Audio(), activeAud = null, micStream = null, micWatch = null;
+  const STORE_KEY = 'shahi_smart_recs_' + location.pathname.split('/').pop();
+
+  window.resumeNextChunk = function() {
+    if (micWatch) { clearInterval(micWatch); micWatch = null; }
+    document.getElementById('btnResumeNext').style.display = 'none';
+    if (activeAud) {
+      activeAud._lastStop = activeAud.currentTime;
+      document.getElementById('recStatusMsg').innerText = '👨‍🏫 اگلا حصہ پڑھا جا رہا ہے...';
+      activeAud.play();
+    }
+  };
+
+  async function waitChildAndResume(aud) {
+    activeAud = aud;
+    document.getElementById('btnResumeNext').style.display = 'inline-block';
+    const st = document.getElementById('recStatusMsg');
+    st.innerText = '🎤 اب بچے کی باری ہے... دہرائیں (یا "آگے پڑھائیں" دبائیں)';
+    try {
+      if (!micStream) micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = ctx.createMediaStreamSource(micStream);
+      const an = ctx.createAnalyser();
+      src.connect(an);
+      const data = new Uint8Array(an.frequencyBinCount);
+      let spoke = false, sil = 0;
+      if (micWatch) clearInterval(micWatch);
+      micWatch = setInterval(() => {
+        an.getByteFrequencyData(data);
+        const v = data.reduce((a, b) => a + b, 0) / data.length;
+        if (v > 14) { spoke = true; sil = 0; st.innerText = '👦 شاباش! بچہ پڑھ رہا ہے...'; }
+        else if (spoke) {
+          sil++;
+          if (sil >= 8) { window.resumeNextChunk(); }
+        }
+      }, 100);
+    } catch (e) {}
+  }
+
+  const f = document.createElement('iframe');
+  f.style.display = 'none';
+  document.body.appendChild(f);
+  const nativePlay = f.contentWindow.HTMLAudioElement.prototype.play;
+  f.remove();
+
+  HTMLAudioElement.prototype.play = function() {
+    const aud = this;
+    if (!aud._chunkHooked) {
+      aud._chunkHooked = true;
+      aud._lastStop = 0;
+      aud.addEventListener('loadeddata', () => { aud._lastStop = 0; });
+      aud.addEventListener('ended', () => { aud._lastStop = 0; document.getElementById('btnResumeNext').style.display = 'none'; });
+      aud.addEventListener('timeupdate', () => {
+        if (!document.getElementById('teacherModeCheck')?.checked) return;
+        const step = parseFloat(document.getElementById('chunkSecSelect')?.value || '4');
+        if (!aud.paused && (aud.currentTime - aud._lastStop >= step) && (aud.duration - aud.currentTime > 1.2)) {
+          aud.pause();
+          aud._lastStop = aud.currentTime;
+          waitChildAndResume(aud);
+        }
+      });
+    }
+    return nativePlay.apply(this, arguments);
+  };
+
+  window.startSmartRec = function() {
+    if (!navigator.mediaDevices?.getUserMedia) return alert('مائیک دستیاب نہیں');
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+      recChunks = [];
+      mediaRec = new MediaRecorder(stream);
+      mediaRec.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+      mediaRec.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        const blob = new Blob(recChunks, { type: 'audio/webm' });
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const title = document.getElementById('recTitleInput').value.trim() || ('ریکارڈنگ ' + new Date().toLocaleTimeString());
+          const list = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+          list.unshift({ title, data: reader.result });
+          localStorage.setItem(STORE_KEY, JSON.stringify(list.slice(0, 15)));
+          document.getElementById('recTitleInput').value = '';
+          document.getElementById('recStatusMsg').innerText = '✅ ریکارڈنگ محفوظ ہو گئی! نیچے سے مشق چلائیں';
+          renderSmartRecs();
+        };
+        reader.readAsDataURL(blob);
+      };
+      mediaRec.start();
+      document.getElementById('btnStartRec').disabled = true;
+      document.getElementById('btnStopRec').disabled = false;
+      document.getElementById('btnStopRec').style.background = '#10b981';
+      document.getElementById('recStatusMsg').innerText = '🎙️ ریکارڈنگ جاری ہے... پڑھیں';
+    }).catch(() => alert('براہِ کرم مائیک کی اجازت Allow کریں'));
+  };
+
+  window.stopSmartRec = function() {
+    if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+    document.getElementById('btnStartRec').disabled = false;
+    document.getElementById('btnStopRec').disabled = true;
+    document.getElementById('btnStopRec').style.background = '#64748b';
+  };
+
+  window.playSmartRec = function(idx) {
+    const list = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+    if (!list[idx]) return;
+    recAudio.pause();
+    recAudio = new Audio(list[idx].data);
+    recAudio.play();
+  };
+
+  window.delSmartRec = function(idx) {
+    recAudio.pause();
+    const list = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+    list.splice(idx, 1);
+    localStorage.setItem(STORE_KEY, JSON.stringify(list));
+    renderSmartRecs();
+  };
+
+  function renderSmartRecs() {
+    const el = document.getElementById('savedRecList');
+    if (!el) return;
+    const list = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+    el.innerHTML = list.map((item, i) => `
+      <div style="background:#051810;border:1px solid rgba(229,184,75,0.4);border-radius:10px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;">
+        <span style="color:#fde68a;font-size:0.88rem;font-weight:bold;">🎧 ${item.title}</span>
+        <div style="display:flex;gap:5px;">
+          <button onclick="playSmartRec(${i})" style="background:#10b981;color:#04150e;border:none;border-radius:8px;padding:4px 9px;font-weight:bold;cursor:pointer;">▶️ مشق</button>
+          <a href="${item.data}" download="${item.title}.webm" style="background:#38bdf8;color:#04150e;border-radius:8px;padding:4px 8px;font-weight:bold;text-decoration:none;font-size:0.8rem;">⬇️</a>
+          <button onclick="delSmartRec(${i})" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:4px 8px;cursor:pointer;">🗑️</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderSmartRecs();
+})();
+</script>
 
 </body>
 </html>
