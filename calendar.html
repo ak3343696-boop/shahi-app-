@@ -1402,6 +1402,60 @@ document.querySelectorAll('button').forEach(b => {
   };
 })();
 </script>
+<script>
+(function(){
+  const cityCoords = {
+    'Kathora Bazar': [20.24, 75.77], 'Danapur': [20.21, 75.74], 'Bhokardan': [20.24, 75.77], 'Jalna': [19.84, 75.88],
+    'Mumbai': [19.07, 72.87], 'Pune': [18.52, 73.85], 'Nagpur': [21.14, 79.08], 'Aurangabad': [19.87, 75.34],
+    'Malegaon': [20.55, 74.52], 'Nashik': [19.99, 73.78], 'Solapur': [17.65, 75.90], 'Kolhapur': [16.70, 74.24],
+    'Amravati': [20.93, 77.75], 'Nanded': [19.13, 77.32], 'Bhiwandi': [19.28, 73.06], 'Thane': [19.21, 72.97],
+    'Akola': [20.70, 77.00], 'Jalgaon': [21.00, 75.56], 'Latur': [18.40, 76.56], 'Ahmednagar': [19.09, 74.74],
+    'Dhule': [20.90, 74.77], 'Parbhani': [19.26, 76.77], 'Sangli': [16.85, 74.58], 'New Delhi': [28.61, 77.20],
+    'Lucknow': [26.84, 80.94], 'Kanpur': [26.44, 80.33], 'Varanasi': [25.31, 82.97], 'Prayagraj': [25.43, 81.84],
+    'Agra': [27.17, 78.00], 'Aligarh': [27.89, 78.08], 'Bareilly': [28.36, 79.43], 'Moradabad': [28.83, 78.77],
+    'Azamgarh': [26.07, 83.18], 'Deoband': [29.69, 77.68], 'Saharanpur': [29.96, 77.55], 'Meerut': [28.98, 77.70],
+    'Gorakhpur': [26.76, 83.37], 'Patna': [25.59, 85.13], 'Gaya': [24.79, 85.00], 'Darbhanga': [26.15, 85.89],
+    'Muzaffarpur': [26.12, 85.39], 'Bhagalpur': [25.24, 86.98], 'Purnia': [25.77, 87.47], 'Ranchi': [23.34, 85.30],
+    'Jamshedpur': [22.80, 86.20], 'Dhanbad': [23.79, 86.43], 'Hyderabad': [17.38, 78.48], 'Warangal': [17.96, 79.59],
+    'Nizamabad': [18.67, 78.09], 'Vijayawada': [16.50, 80.64], 'Visakhapatnam': [17.68, 83.21], 'Bengaluru': [12.97, 77.59],
+    'Hubballi': [15.36, 75.12], 'Kalaburagi': [17.32, 76.83], 'Chennai': [13.08, 80.27], 'Coimbatore': [11.01, 76.95],
+    'Kozhikode': [11.25, 75.78], 'Malappuram': [11.05, 76.07], 'Kochi': [9.93, 76.26], 'Ahmedabad': [23.02, 72.57],
+    'Surat': [21.17, 72.83], 'Vadodara': [22.30, 73.18], 'Rajkot': [22.30, 70.80], 'Jaipur': [26.91, 75.78],
+    'Ajmer': [26.44, 74.63], 'Jodhpur': [26.23, 73.02], 'Kota': [25.21, 75.86], 'Bhopal': [23.25, 77.41],
+    'Indore': [22.71, 75.85], 'Jabalpur': [23.18, 79.98], 'Kolkata': [22.57, 88.36], 'Asansol': [23.67, 86.95],
+    'Malda': [25.01, 88.14], 'Srinagar': [34.08, 74.79], 'Jammu': [32.72, 74.85], 'Guwahati': [26.14, 91.73],
+    'Silchar': [24.83, 92.77], 'Raipur': [21.25, 81.62], 'Bhubaneswar': [20.29, 85.82], 'Chandigarh': [30.73, 76.77]
+  };
+
+  function syncQiblaForCoords(lat, lon, label) {
+    const kLat = 21.422487 * Math.PI / 180;
+    const kLon = 39.826206 * Math.PI / 180;
+    const uLat = lat * Math.PI / 180;
+    const uLon = lon * Math.PI / 180;
+    const y = Math.sin(kLon - uLon);
+    const x = Math.cos(uLat) * Math.tan(kLat) - Math.sin(uLat) * Math.cos(kLon - uLon);
+    const deg = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    const needle = document.getElementById('qiblaNeedle');
+    const info = document.getElementById('qiblaDegInfo');
+    if (needle) needle.style.transform = `rotate(${deg}deg)`;
+    if (info) info.innerText = `✅ مقام: ${label} (قبلہ زاویہ: ${deg.toFixed(1)}°)`;
+  }
+
+  const oldGetCity = window.getCityPrayers;
+  window.getCityPrayers = function(city) {
+    if (typeof oldGetCity === 'function') oldGetCity(city);
+    if (cityCoords[city]) {
+      syncQiblaForCoords(cityCoords[city], cityCoords[city], city);
+    } else if (city) {
+      fetch('https://' + 'nominatim.' + 'openstreetmap' + '.org/search?format=json&limit=1&countrycodes=in&q=' + encodeURIComponent(city))
+        .then(r => r.json())
+        .then(arr => {
+          if (arr && arr.length) syncQiblaForCoords(parseFloat(arr.lat), parseFloat(arr.lon), city);
+        });
+    }
+  };
+})();
+</script>
 
 </body>
 </html>
