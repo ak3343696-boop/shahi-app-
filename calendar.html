@@ -1456,6 +1456,38 @@ document.querySelectorAll('button').forEach(b => {
   };
 })();
 </script>
+<script>
+(function(){
+  function hideOldQibla() {
+    document.querySelectorAll('[id*="qibla" i], [class*="qibla" i]').forEach(el => {
+      if (el.id === 'exactQiblaBox' || el.closest('#exactQiblaBox')) return;
+      if (el.querySelector('#exactQiblaBox') || el.querySelector('#indiaCitySelectBox')) return;
+      const card = el.closest('div, section') || el;
+      if (card && !card.querySelector('#exactQiblaBox') && card.innerText.length < 600) {
+        card.style.display = 'none';
+      }
+    });
+
+    document.querySelectorAll('h1, h2, h3, h4, div, span, p').forEach(el => {
+      if (el.closest('#exactQiblaBox') || el.closest('#indiaCitySelectBox') || el.closest('#villageSearchWrap')) return;
+      const txt = (el.textContent || '').trim();
+      if (txt.length > 0 && txt.length < 60 && (txt.includes('قبلہ') || /qibla/i.test(txt) || txt.includes('क़िब्ला'))) {
+        let box = el.parentElement;
+        while (box && box !== document.body) {
+          if (box.querySelector('#exactQiblaBox') || box.querySelector('#indiaCitySelectBox') || box.innerText.length > 600) break;
+          if (box.tagName === 'DIV' || box.tagName === 'SECTION') {
+            box.style.display = 'none';
+            break;
+          }
+          box = box.parentElement;
+        }
+      }
+    });
+  }
+  hideOldQibla();
+  setTimeout(hideOldQibla, 500);
+})();
+</script>
 
 </body>
 </html>
