@@ -678,6 +678,84 @@ if (typeof origPlay === 'function') HTMLAudioElement.prototype.play = origPlay;
   }
 })();
 </script>
+<script>
+(function(){
+  const dbName = 'ShahiAudioDB', storeName = 'audios';
+  function openDB() {
+    return new Promise((res, rej) => {
+      const req = indexedDB.open(dbName, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(storeName, { keyPath: 'id' });
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+  }
+  async function saveBigAudio(title, blob) {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).put({ id: Date.now(), page: location.pathname, title, blob });
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  }
+  async function renderBigAudios() {
+    const el = document.getElementById('savedRecList');
+    if (!el) return;
+    const db = await openDB();
+    const tx = db.transaction(storeName, 'readonly');
+    const req = tx.objectStore(storeName).getAll();
+    req.onsuccess = () => {
+      const items = (req.result || []).filter(x => x.page === location.pathname).reverse();
+      if (!items.length) return;
+      el.innerHTML = items.map(item => `
+        <div style="background:#051810;border:1px solid rgba(229,184,75,0.4);border-radius:10px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;">
+          <span style="color:#fde68a;font-size:0.88rem;font-weight:bold;">🎧 ${item.title}</span>
+          <div style="display:flex;gap:5px;">
+            <button onclick="playBigAudio(${item.id})" style="background:#10b981;color:#04150e;border:none;border-radius:8px;padding:4px 9px;font-weight:bold;cursor:pointer;">▶️ مشق</button>
+            <button onclick="delBigAudio(${item.id})" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:4px 8px;cursor:pointer;">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    };
+  }
+  let bigAud = new Audio();
+  window.playBigAudio = async function(id) {
+    const db = await openDB();
+    const req = db.transaction(storeName, 'readonly').objectStore(storeName).get(id);
+    req.onsuccess = () => {
+      if (!req.result) return;
+      bigAud.pause();
+      bigAud = new Audio(URL.createObjectURL(req.result.blob));
+      bigAud.play();
+    };
+  };
+  window.delBigAudio = async function(id) {
+    bigAud.pause();
+    const db = await openDB();
+    const tx = db.transaction(storeName, 'readwrite');
+    tx.objectStore(storeName).delete(id);
+    tx.oncomplete = () => renderBigAudios();
+  };
+  const inp = document.getElementById('audioFileInput');
+  if (inp) {
+    inp.onchange = async function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 50 * 1024 * 1024) {
+        alert('براہ کرم 50 MB سے چھوٹی آڈیو فائل منتخب کریں');
+        return;
+      }
+      const title = document.getElementById('recTitleInput')?.value.trim() || file.name.replace(/\.[^/.]+$/, '');
+      await saveBigAudio(title, file);
+      if (document.getElementById('recTitleInput')) document.getElementById('recTitleInput').value = '';
+      const st = document.getElementById('recStatusMsg');
+      if (st) st.innerText = '✅ بڑی آڈیو فائل محفوظ ہو گئی! نیچے سے مشق چلائیں';
+      renderBigAudios();
+    };
+  }
+  renderBigAudios();
+})();
+</script>
 
 </body>
 </html>
