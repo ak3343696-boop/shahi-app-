@@ -792,6 +792,16 @@ const pB=document.createElement('button');pB.innerHTML='🖨️ پرنٹ';pB.sty
   stopBtn.parentNode.appendChild(inp);
 })();
 </script>
+<script>
+(function(){
+  const sel = document.getElementById('chunkSecSelect');
+  if (sel && !sel.querySelector('option[value="10"]')) {
+    [8, 10, 12, 15, 20, 30].forEach(sec => {
+      sel.appendChild(new Option('ہر ' + sec + ' سیکنڈ پر وقفہ', sec));
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
