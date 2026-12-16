@@ -751,6 +751,47 @@ const pB=document.createElement('button');pB.innerHTML='🖨️ پرنٹ';pB.sty
   renderSmartRecs();
 })();
 </script>
+<script>
+(function(){
+  const stopBtn = document.getElementById('btnStopRec');
+  if (!stopBtn || document.getElementById('btnUploadRec')) return;
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.id = 'audioFileInput';
+  inp.accept = 'audio/*';
+  inp.style.display = 'none';
+  const upBtn = document.createElement('button');
+  upBtn.id = 'btnUploadRec';
+  upBtn.type = 'button';
+  upBtn.innerText = 'فائل شامل کریں';
+  upBtn.style.cssText = 'background:#38bdf8;color:#04150e;border:none;border-radius:10px;padding:7px 12px;font-weight:bold;cursor:pointer;font-family:inherit;';
+  upBtn.onclick = () => inp.click();
+  inp.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 3.5 * 1024 * 1024) {
+      alert('براہ کرم 3.5 MB سے چھوٹی آڈیو فائل منتخب کریں');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const title = document.getElementById('recTitleInput')?.value.trim() || file.name.replace(/\.[^/.]+$/, '');
+      const key = location.pathname.includes('hadith') ? 'shahi_smart_recs_hadith' : ('shahi_smart_recs_' + location.pathname.split('/').pop());
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      list.unshift({ title, data: reader.result });
+      try {
+        localStorage.setItem(key, JSON.stringify(list.slice(0, 15)));
+        location.reload();
+      } catch (err) {
+        alert('میموری بھر گئی ہے، پہلے کوئی پرانی ریکارڈنگ ڈیلیٹ کریں');
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+  stopBtn.parentNode.insertBefore(upBtn, stopBtn.nextSibling);
+  stopBtn.parentNode.appendChild(inp);
+})();
+</script>
 
 </body>
 </html>
