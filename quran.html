@@ -457,6 +457,10 @@ HTMLAudioElement.prototype.play = function() {
 };
 </script>
 <script>HTMLAudioElement.prototype.play = function(){ return Object.getPrototypeOf(this).play.apply(this, arguments); };</script>
+<script>
+attachTeacherToAudio = function(){};
+if (typeof origPlay === 'function') HTMLAudioElement.prototype.play = origPlay;
+</script>
 
 </body>
 </html>
