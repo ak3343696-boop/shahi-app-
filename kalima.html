@@ -669,6 +669,114 @@ const pB=document.createElement('button');pB.innerHTML='🖨️ پرنٹ';pB.sty
   };
 })();
 </script>
+<script>
+(function(){
+  const oldSel = document.getElementById('chunkSecSelect');
+  if (oldSel) oldSel.remove();
+
+  const lbl = document.getElementById('teacherModeCheck')?.parentElement;
+  if (lbl) {
+    lbl.innerHTML = '<input type="checkbox" id="teacherModeCheck" checked> 👨‍🏫 جملہ / وقف مکمل ہونے پر رکیں (مائیک + بٹن دونوں)';
+  }
+
+  let activeAud = null, micStream = null, micWatch = null;
+
+  window.resumeNextChunk = function() {
+    if (micWatch) { clearInterval(micWatch); micWatch = null; }
+    const btn = document.getElementById('btnResumeNext');
+    if (btn) btn.style.display = 'none';
+    const st = document.getElementById('recStatusMsg');
+    if (st) st.innerText = '👨‍🏫 قاری صاحب اگلا جملہ پڑھ رہے ہیں...';
+    if (activeAud && activeAud.paused) activeAud.play();
+  };
+
+  async function listenChildAndButtons(aud) {
+    activeAud = aud;
+    const btn = document.getElementById('btnResumeNext');
+    if (btn) btn.style.display = 'inline-block';
+    const st = document.getElementById('recStatusMsg');
+    if (st) st.innerText = '🎤 جملہ مکمل—اب بچہ بولے (خودکار آگے بڑھے گا یا بٹن دبائیں)';
+
+    try {
+      if (!micStream) micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = ctx.createMediaStreamSource(micStream);
+      const an = ctx.createAnalyser();
+      src.connect(an);
+      const data = new Uint8Array(an.frequencyBinCount);
+      let spoke = false, sil = 0;
+      if (micWatch) clearInterval(micWatch);
+      micWatch = setInterval(() => {
+        an.getByteFrequencyData(data);
+        const v = data.reduce((a, b) => a + b, 0) / data.length;
+        if (v > 14) {
+          spoke = true;
+          sil = 0;
+          if (st) st.innerText = '👦 شاباش! بچہ پڑھ رہا ہے...';
+        } else if (spoke) {
+          sil++;
+          if (sil >= 9) { window.resumeNextChunk(); }
+        }
+      }, 100);
+    } catch (e) {}
+  }
+
+  function getSmartStops(duration) {
+    if (!duration || isNaN(duration) || duration <= 6.5) return [];
+    const activeEl = document.querySelector('.playing, .active-ayah, .current-ayah, [style*="border-color: rgb(16, 185, 129)"]');
+    const txt = activeEl ? (activeEl.innerText || '') : '';
+    const waqfMatches = txt.match(/[\u06D6-\u06DC\u06DD۔،؟!]/g);
+    let parts = waqfMatches ? (waqfMatches.length + 1) : Math.ceil(duration / 6.5);
+    if (parts < 2 && duration > 8) parts = Math.ceil(duration / 6);
+    if (parts > 6) parts = 6;
+    const stops = [];
+    for (let i = 1; i < parts; i++) {
+      stops.push((duration * i) / parts);
+    }
+    return stops;
+  }
+
+  const f = document.createElement('iframe');
+  f.style.display = 'none';
+  document.body.appendChild(f);
+  const cleanPlay = f.contentWindow.HTMLAudioElement.prototype.play;
+  f.remove();
+
+  HTMLAudioElement.prototype.play = function() {
+    const aud = this;
+    const freshAud = aud.cloneNode(true);
+    aud._stops = [];
+    aud._nextIdx = 0;
+
+    aud.onloadedmetadata = () => {
+      aud._stops = getSmartStops(aud.duration);
+      aud._nextIdx = 0;
+    };
+
+    aud.onended = () => {
+      aud._nextIdx = 0;
+      if (micWatch) { clearInterval(micWatch); micWatch = null; }
+      const btn = document.getElementById('btnResumeNext');
+      if (btn) btn.style.display = 'none';
+    };
+
+    aud.ontimeupdate = () => {
+      if (!document.getElementById('teacherModeCheck')?.checked) return;
+      if (!aud._stops.length && aud.duration > 6.5) {
+        aud._stops = getSmartStops(aud.duration);
+      }
+      const target = aud._stops[aud._nextIdx];
+      if (target && !aud.paused && aud.currentTime >= target && (aud.duration - aud.currentTime > 1.5)) {
+        aud.pause();
+        aud._nextIdx++;
+        listenChildAndButtons(aud);
+      }
+    };
+
+    return cleanPlay.apply(this, arguments);
+  };
+})();
+</script>
 
 </body>
 </html>
