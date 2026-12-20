@@ -1488,6 +1488,99 @@ document.querySelectorAll('button').forEach(b => {
   setTimeout(hideOldQibla, 500);
 })();
 </script>
+<div id="directAgeCalcBox" style="max-width:600px;margin:14px auto;background:#0d3023;border:1.5px solid #e5b84b;border-radius:16px;padding:14px;color:#f3f7f4;text-align:center;">
+  <div style="color:#e5b84b;font-weight:bold;font-size:1.08rem;margin-bottom:8px;">🎂 آسان عمر کیلکولیٹر (تاریخِ پیدائش ٹائپ کریں)</div>
+  <div style="font-size:0.85rem;color:#a3c2b5;margin-bottom:8px;">کیلنڈر ڈھونڈنے کی ضرورت نہیں—سیدھا دن، مہینہ اور سال لکھیں:</div>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;">
+    <input type="number" id="dobDay" min="1" max="31" placeholder="دن (مثلاً 15)" oninput="calcDirectAge()" style="width:110px;padding:10px;border-radius:10px;border:1px solid #e5b84b;background:#051810;color:#fff;text-align:center;font-size:1rem;font-family:inherit;">
+    <select id="dobMonth" onchange="calcDirectAge()" style="width:145px;padding:10px;border-radius:10px;border:1px solid #e5b84b;background:#051810;color:#fde68a;font-weight:bold;font-size:0.95rem;font-family:inherit;">
+      <option value="">مہینہ چنیں</option>
+      <option value="1">1 - جنوری (Jan)</option>
+      <option value="2">2 - فروری (Feb)</option>
+      <option value="3">3 - مارچ (Mar)</option>
+      <option value="4">4 - اپریل (Apr)</option>
+      <option value="5">5 - مئی (May)</option>
+      <option value="6">6 - جون (Jun)</option>
+      <option value="7">7 - جولائی (Jul)</option>
+      <option value="8">8 - اگست (Aug)</option>
+      <option value="9">9 - ستمبر (Sep)</option>
+      <option value="10">10 - اکتوبر (Oct)</option>
+      <option value="11">11 - نومبر (Nov)</option>
+      <option value="12">12 - دسمبر (Dec)</option>
+    </select>
+    <input type="number" id="dobYear" min="1900" max="2026" placeholder="سال (مثلاً 1995)" oninput="calcDirectAge()" style="width:135px;padding:10px;border-radius:10px;border:1px solid #e5b84b;background:#051810;color:#fff;text-align:center;font-size:1rem;font-family:inherit;">
+  </div>
+  <div id="directAgeResult" style="background:#051810;border:1px solid rgba(229,184,75,0.45);border-radius:12px;padding:10px;color:#6ee7b7;font-weight:bold;font-size:0.98rem;">اپنی تاریخِ پیدائش درج کریں—فوراً مکمل عمر سامنے آ جائے گی</div>
+</div>
+
+<script>
+function calcDirectAge() {
+  const d = parseInt(document.getElementById('dobDay').value, 10);
+  const m = parseInt(document.getElementById('dobMonth').value, 10);
+  const y = parseInt(document.getElementById('dobYear').value, 10);
+  const out = document.getElementById('directAgeResult');
+  if (!d || !m || !y || y < 1900 || y > new Date().getFullYear() || d < 1 || d > 31) {
+    out.innerText = 'دن (1-31)، مہینہ اور پورا سال (مثلاً 1992) درج کریں';
+    return;
+  }
+  const dob = new Date(y, m - 1, d);
+  const now = new Date();
+  if (dob > now) { out.innerText = '⚠️ تاریخِ پیدائش آج کی تاریخ سے پہلے کی لکھیں'; return; }
+
+  let years = now.getFullYear() - dob.getFullYear();
+  let months = now.getMonth() - dob.getMonth();
+  let days = now.getDate() - dob.getDate();
+
+  if (days < 0) {
+    months--;
+    const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    days += prevMonthDays;
+  }
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  const totalDays = Math.floor((now - dob) / (1000 * 60 * 60 * 24));
+  let hijriStr = '';
+  try {
+    hijriStr = ' | 🌙 ہجری پیدائش: ' + new Intl.DateTimeFormat('ur-u-ca-islamic', { day:'numeric', month:'long', year:'numeric' }).format(dob);
+  } catch (e) {}
+
+  out.innerHTML = `✅ آپ کی موجودہ عمر: <span style="color:#fde68a;font-size:1.1rem;">${years} سال، ${months} ماہ، ${days} دن</span><div style="color:#a3c2b5;font-size:0.84rem;margin-top:4px;">کل دن: ${totalDays.toLocaleString()}${hijriStr}</div>`;
+}
+
+(function(){
+  function hideOldAgeCalc() {
+    document.querySelectorAll('[id*="age" i], [class*="age" i]').forEach(el => {
+      if (el.id === 'directAgeCalcBox' || el.id === 'directAgeResult' || el.closest('#directAgeCalcBox')) return;
+      if (el.querySelector('#directAgeCalcBox') || el.querySelector('#exactQiblaBox') || el.querySelector('#indiaCitySelectBox')) return;
+      const card = el.closest('div, section') || el;
+      if (card && !card.querySelector('#directAgeCalcBox') && card.innerText.length < 700) {
+        card.style.display = 'none';
+      }
+    });
+
+    document.querySelectorAll('h1, h2, h3, h4, div, span, p, label').forEach(el => {
+      if (el.closest('#directAgeCalcBox') || el.closest('#exactQiblaBox') || el.closest('#indiaCitySelectBox')) return;
+      const txt = (el.textContent || '').trim();
+      if (txt.length > 0 && txt.length < 65 && (txt.includes('عمر') || /age\s*calc/i.test(txt) || txt.includes('उम्र') || txt.includes('آیو'))) {
+        let box = el.parentElement;
+        while (box && box !== document.body) {
+          if (box.querySelector('#directAgeCalcBox') || box.querySelector('#exactQiblaBox') || box.innerText.length > 700) break;
+          if (box.tagName === 'DIV' || box.tagName === 'SECTION') {
+            box.style.display = 'none';
+            break;
+          }
+          box = box.parentElement;
+        }
+      }
+    });
+  }
+  hideOldAgeCalc();
+  setTimeout(hideOldAgeCalc, 500);
+})();
+</script>
 
 </body>
 </html>
